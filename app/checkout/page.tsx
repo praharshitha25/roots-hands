@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, ChevronRight, Circle, CreditCard, MapPin, Plus } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import ToastNotification from "@/components/ToastNotification";
 import { checkoutAddress, deliveryMethods, paymentOptions, products, type DeliveryMethod } from "@/lib/mockData";
 
 export default function CheckoutPage() {
@@ -12,6 +13,7 @@ export default function CheckoutPage() {
   const [delivery, setDelivery] = useState<DeliveryMethod>(deliveryMethods[0]);
   const [payment, setPayment] = useState<string>("upi");
   const [success, setSuccess] = useState<boolean>(false);
+  const [toast, setToast] = useState<string>("");
   const product = products[0];
   const quantity = 1;
   const total = useMemo(() => product.price * quantity + delivery.fee, [delivery.fee, product.price]);
@@ -58,13 +60,13 @@ export default function CheckoutPage() {
                 <Circle className="mt-1 h-4 w-4 fill-primary text-primary" />
                 <div>
                   <p className="font-bold text-textPrimary">Saved Addresses</p>
-                  <p className="mt-2 text-sm font-semibold text-textPrimary">{checkoutAddress.label} â€¢ {checkoutAddress.name}</p>
+                  <p className="mt-2 text-sm font-semibold text-textPrimary">{checkoutAddress.label} • {checkoutAddress.name}</p>
                   <p className="mt-1 text-sm leading-6 text-textSecondary">{checkoutAddress.address}</p>
                   <p className="mt-1 text-sm text-textSecondary">{checkoutAddress.phone}</p>
                 </div>
               </div>
             </article>
-            <button type="button" className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border px-4 py-3 font-semibold text-textPrimary transition hover:border-primary hover:bg-primaryLight">
+            <button type="button" onClick={() => setToast("Address form opened")} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border px-4 py-3 font-semibold text-textPrimary transition hover:border-primary hover:bg-primaryLight">
               <Plus className="h-4 w-4" /> Add New Address
             </button>
             <ContinueButton onClick={() => setStep(2)} />
@@ -109,15 +111,15 @@ export default function CheckoutPage() {
               <div className="mt-3 space-y-2 text-sm">
                 <div className="flex justify-between gap-3">
                   <span>{product.title} x {quantity}</span>
-                  <span>â‚¹{product.price.toLocaleString("en-IN")}</span>
+                  <span>₹{product.price.toLocaleString("en-IN")}</span>
                 </div>
                 <div className="flex justify-between gap-3 text-textSecondary">
                   <span>Delivery</span>
-                  <span>â‚¹{delivery.fee}</span>
+                  <span>₹{delivery.fee}</span>
                 </div>
                 <div className="flex justify-between gap-3 border-t border-border pt-2 font-bold text-textPrimary">
                   <span>Total</span>
-                  <span>â‚¹{total.toLocaleString("en-IN")}</span>
+                  <span>₹{total.toLocaleString("en-IN")}</span>
                 </div>
               </div>
             </article>
@@ -137,11 +139,12 @@ export default function CheckoutPage() {
               ))}
             </div>
             <button type="button" onClick={() => setSuccess(true)} className="w-full cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-violet-700">
-              Pay Securely â‚¹{total.toLocaleString("en-IN")}
+              Pay Securely ₹{total.toLocaleString("en-IN")}
             </button>
           </>
         ) : null}
       </section>
+      {toast ? <ToastNotification message={toast} onDismiss={() => setToast("")} /> : null}
     </AppShell>
   );
 }

@@ -1,11 +1,111 @@
 ﻿"use client";
 import { useState } from "react";
-import { Bell, Building2, ChevronRight, CreditCard, KeyRound, MapPin, Palette, Store } from "lucide-react";
+import { Bell, Building2, ChevronRight, CreditCard, KeyRound, LogOut, MapPin, Palette, Store } from "lucide-react";
 import { useRouter } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import AvatarBubble from "@/components/AvatarBubble";
 import ToastNotification from "@/components/ToastNotification";
 import { artisans, products, shopSettings } from "@/lib/mockData";
-export default function ArtisanProfilePage(){const router=useRouter();const[toast,setToast]=useState(false);const artisan=artisans[0];const icons={shop:Store,bank:CreditCard,location:MapPin,palette:Palette,notification:Bell,password:KeyRound};return <AppShell role="artisan"><header className="border-b border-border p-4"><h1 className="text-xl font-bold">Artisan Profile</h1></header><section className="p-4"><article className="rounded-md border border-border bg-surface p-4"><div className="flex items-center gap-3"><AvatarBubble initials={artisan.avatar} size="lg" ring/><div><h2 className="text-lg font-bold">{artisan.shopName}</h2><p className="text-sm text-textSecondary">{artisan.craftType} • {artisan.city}</p></div></div><div className="mt-4 grid grid-cols-3 border-t border-border pt-4 text-center"><Stat value={products.filter(p=>p.artisanId===artisan.id).length.toString()} label="Products"/><Stat value={artisan.followers.toLocaleString("en-IN")} label="Followers"/><Stat value="98%" label="Positive"/></div><button onClick={()=>router.push(`/shop/${artisan.id}`)} className="mt-4 w-full cursor-pointer rounded-md bg-primary py-2.5 font-semibold text-white hover:bg-violet-700">View Shop</button></article><div className="mt-5 overflow-hidden rounded-md border border-border">{shopSettings.map(setting=>{const Icon=icons[setting.icon]??Building2;return <button key={setting.id} onClick={()=>setToast(true)} className="flex w-full cursor-pointer items-center gap-3 border-b border-border p-4 text-left last:border-0 hover:bg-primaryLight"><Icon className="h-5 w-5 text-primary"/><span className="flex-1 text-sm font-semibold">{setting.label}</span><ChevronRight className="h-4 w-4 text-textSecondary"/></button>})}</div></section>{toast?<ToastNotification message="Coming soon" onDismiss={()=>setToast(false)}/>:null}</AppShell>}
-function Stat({value,label}:{value:string;label:string}){return <div><p className="font-bold">{value}</p><p className="text-[10px] text-textSecondary">{label}</p></div>}
+import { useAuth } from "@/context/AuthContext";
+
+const artisanSettings = [
+    { id: "shop", label: "Shop Information", icon: Store },
+    { id: "bank", label: "Bank Details", icon: CreditCard },
+    { id: "location", label: "Pickup Address", icon: MapPin },
+    { id: "palette", label: "Storefront Customization", icon: Palette },
+    { id: "notification", label: "Notification Settings", icon: Bell },
+    { id: "password", label: "Change Password", icon: KeyRound },
+];
+
+export default function ArtisanProfilePage() {
+    const router = useRouter();
+    const [toast, setToast] = useState("");
+    const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+    const { user, signOut } = useAuth();
+    const artisan = artisans[0];
+
+    const handleLogout = async () => {
+        await signOut();
+        router.push("/login");
+    };
+
+    return (
+        <AppShell role="artisan">
+            <header className="border-b border-border p-4">
+                <h1 className="text-xl font-bold">Artisan Profile</h1>
+            </header>
+            <section className="p-4">
+                <article className="rounded-md border border-border bg-surface p-4">
+                    <div className="flex items-center gap-3">
+                        <AvatarBubble initials={artisan.avatar} size="lg" ring />
+                        <div>
+                            <h2 className="text-lg font-bold">{artisan.shopName}</h2>
+                            <p className="text-sm text-textSecondary">{artisan.craftType} • {artisan.city}</p>
+                        </div>
+                    </div>
+                    <div className="mt-4 grid grid-cols-3 border-t border-border pt-4 text-center">
+                        <Stat value={products.filter((product) => product.artisanId === artisan.id).length.toString()} label="Products" />
+                        <Stat value={artisan.followers.toLocaleString("en-IN")} label="Followers" />
+                        <Stat value="98%" label="Positive" />
+                    </div>
+                    <button onClick={() => router.push(`/shop/${artisan.id}`)} className="mt-4 w-full cursor-pointer rounded-md bg-primary py-2.5 font-semibold text-white hover:bg-violet-700">
+                        View Shop
+                    </button>
+                </article>
+
+                <div className="mt-5 overflow-hidden rounded-md border border-border">
+                    {artisanSettings.map((setting) => {
+                        const Icon = setting.icon ?? Building2;
+                        return (
+                            <button key={setting.id} onClick={() => setToast("Coming soon")} className="flex w-full cursor-pointer items-center gap-3 border-b border-border p-4 text-left last:border-0 hover:bg-primaryLight">
+                                <Icon className="h-5 w-5 text-primary" />
+                                <span className="flex-1 text-sm font-semibold">{setting.label}</span>
+                                <ChevronRight className="h-4 w-4 text-textSecondary" />
+                            </button>
+                        );
+                    })}
+                </div>
+
+                <section className="mt-6 border-t border-border bg-surface/70 px-4 py-5">
+                    <div className="rounded-xl border border-border bg-white p-2">
+                        <button type="button" onClick={() => setShowLogoutConfirm(true)} className="flex w-full items-center justify-between px-3 py-3 text-left text-red-500 hover:bg-red-50">
+                            <span className="flex items-center gap-3">
+                                <LogOut className="h-4 w-4" />
+                                <span className="text-sm font-semibold">Log Out</span>
+                            </span>
+                        </button>
+                    </div>
+                </section>
+            </section>
+
+            {showLogoutConfirm ? (
+                <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 px-4">
+                    <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-soft">
+                        <h2 className="text-lg font-bold text-textPrimary">Log out?</h2>
+                        <p className="mt-2 text-sm leading-6 text-textSecondary">Are you sure you want to log out?</p>
+                        <div className="mt-5 flex gap-3">
+                            <button type="button" onClick={() => setShowLogoutConfirm(false)} className="flex-1 rounded-md border border-border px-4 py-2.5 font-semibold text-textSecondary">
+                                Cancel
+                            </button>
+                            <button type="button" onClick={handleLogout} className="flex-1 rounded-md bg-red-500 px-4 py-2.5 font-semibold text-white">
+                                Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            ) : null}
+
+            {toast ? <ToastNotification message={toast} onDismiss={() => setToast("")} /> : null}
+        </AppShell>
+    );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+    return (
+        <div>
+            <p className="font-bold">{value}</p>
+            <p className="text-[10px] text-textSecondary">{label}</p>
+        </div>
+    );
+}
 

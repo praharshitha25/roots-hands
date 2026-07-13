@@ -39,13 +39,19 @@ export interface Product {
   artisanId: string;
   title: string;
   price: number;
+  compareAtPrice?: number;
+  description?: string;
   images: string[];
   category: string;
   materials: string[];
   heritage_info: string;
+  dimensions?: string;
+  weight?: string;
+  shippingDays?: number;
   stock: number;
   rating: number;
   reviewCount: number;
+  isPublished?: boolean;
 }
 
 export interface Post {
@@ -244,176 +250,383 @@ export const artisans: Artisan[] = [
   },
 ];
 
-export const products: Product[] = [
+export let products: Product[] = [
   {
     id: "p1",
     artisanId: "a1",
     title: "Blue Glazed Terracotta Vase",
     price: 1890,
+    compareAtPrice: 2290,
+    description: "A hand-thrown terracotta vase finished with signature Jaipur blue glaze and a soft matte sheen.",
     images: ["vase-blue-1", "vase-blue-2", "vase-blue-3"],
     category: "Vases",
     materials: ["Terracotta", "Mineral glaze", "Natural clay"],
     heritage_info:
       "Jaipur blue pottery draws from Persian glazing traditions and local clay craft. This vase is shaped by hand, sun dried, and fired in a small batch kiln.",
+    dimensions: "24 x 14 cm",
+    weight: "780 g",
+    shippingDays: 4,
     stock: 8,
     rating: 4.8,
     reviewCount: 124,
+    isPublished: true,
   },
   {
     id: "p2",
     artisanId: "a1",
     title: "Marigold Table Vase",
     price: 1450,
+    description: "A compact tabletop vase painted with marigold motifs inspired by temple offerings.",
     images: ["vase-marigold-1", "vase-marigold-2", "vase-marigold-3"],
     category: "Vases",
     materials: ["Clay", "Lead-free glaze"],
     heritage_info:
       "Inspired by temple flower offerings, this piece carries soft hand-painted marigold petals over wheel-thrown clay.",
+    dimensions: "18 x 12 cm",
+    weight: "620 g",
+    shippingDays: 4,
     stock: 12,
     rating: 4.6,
     reviewCount: 89,
+    isPublished: true,
   },
   {
     id: "p3",
+    artisanId: "a1",
+    title: "Moonlit Pottery Bowl",
+    price: 1680,
+    compareAtPrice: 1980,
+    description: "A shallow serving bowl shaped on the wheel with a soft ivory finish and a subtle moonlit sheen.",
+    images: ["bowl-ivory-1", "bowl-ivory-2", "bowl-ivory-3"],
+    category: "Serveware",
+    materials: ["Terracotta", "Stoneware glaze"],
+    heritage_info: "The bowl reflects the calm symmetry of Jaipur pottery forms used for ritual tea service.",
+    dimensions: "20 cm diameter",
+    weight: "710 g",
+    shippingDays: 5,
+    stock: 9,
+    rating: 4.7,
+    reviewCount: 42,
+    isPublished: true,
+  },
+  {
+    id: "p4",
     artisanId: "a2",
     title: "Banarasi Cotton Silk Stole",
     price: 2490,
+    compareAtPrice: 2990,
+    description: "A soft cotton-silk stole with a handwoven zari border inspired by old Banaras motifs.",
     images: ["stole-silk-1", "stole-silk-2", "stole-silk-3"],
     category: "Stoles",
     materials: ["Cotton silk", "Zari thread"],
     heritage_info:
       "The stole uses a small jacquard motif adapted from Banarasi borders, woven slowly on a handloom over two days.",
+    dimensions: "180 x 70 cm",
+    weight: "320 g",
+    shippingDays: 3,
     stock: 6,
     rating: 4.9,
     reviewCount: 156,
+    isPublished: true,
   },
   {
-    id: "p4",
+    id: "p5",
     artisanId: "a2",
     title: "Indigo Handloom Stole",
     price: 1990,
+    description: "A lightweight stole dyed with natural indigo and woven with a traditional extra-weft pattern.",
     images: ["stole-indigo-1", "stole-indigo-2", "stole-indigo-3"],
     category: "Stoles",
     materials: ["Organic cotton", "Natural indigo"],
     heritage_info:
       "Natural indigo dyeing gives each stole gentle tonal variation, while the weave follows a traditional extra-weft pattern.",
+    dimensions: "180 x 70 cm",
+    weight: "300 g",
+    shippingDays: 3,
     stock: 9,
     rating: 4.7,
     reviewCount: 73,
+    isPublished: true,
   },
   {
-    id: "p5",
+    id: "p6",
+    artisanId: "a2",
+    title: "Saffron Weave Dupatta",
+    price: 2190,
+    compareAtPrice: 2590,
+    description: "A festive dupatta with a narrow woven border and dry-finish cotton texture.",
+    images: ["dupatta-saffron-1", "dupatta-saffron-2", "dupatta-saffron-3"],
+    category: "Dupattas",
+    materials: ["Cotton", "Zari"],
+    heritage_info: "The motifs echo zari work once prized in courtly Banaras dressing traditions.",
+    dimensions: "220 x 90 cm",
+    weight: "340 g",
+    shippingDays: 4,
+    stock: 7,
+    rating: 4.6,
+    reviewCount: 38,
+    isPublished: true,
+  },
+  {
+    id: "p7",
     artisanId: "a3",
     title: "Bagru Block Print Wall Art",
     price: 1280,
+    description: "A hand-printed wall panel made with teak blocks and natural dyes.",
     images: ["wall-bagru-1", "wall-bagru-2", "wall-bagru-3"],
     category: "Wall Art",
     materials: ["Cotton canvas", "Natural dye", "Teak block print"],
     heritage_info:
       "Bagru printing is known for mud resist, natural dye baths, and hand-carved blocks. This panel layers three classic floral blocks.",
+    dimensions: "60 x 45 cm",
+    weight: "410 g",
+    shippingDays: 4,
     stock: 15,
     rating: 4.5,
     reviewCount: 61,
+    isPublished: true,
   },
   {
-    id: "p6",
+    id: "p8",
     artisanId: "a3",
     title: "Madder Red Block Print Tote",
     price: 980,
+    description: "A sturdy everyday tote printed in Bagru with madder red and black blocks.",
     images: ["bag-block-1", "bag-block-2", "bag-block-3"],
     category: "Bags",
     materials: ["Cotton", "Madder dye", "Wood block print"],
     heritage_info:
       "Printed by hand in Bagru using madder and iron-rich black, each repeat carries the small variations of human pressure.",
+    dimensions: "40 x 35 cm",
+    weight: "320 g",
+    shippingDays: 3,
     stock: 22,
     rating: 4.4,
     reviewCount: 47,
+    isPublished: true,
   },
   {
-    id: "p7",
+    id: "p9",
+    artisanId: "a3",
+    title: "Bagru Cushion Cover Set",
+    price: 1470,
+    compareAtPrice: 1790,
+    description: "A pair of block-printed cushion covers with a soft hand-feel and earthy palette.",
+    images: ["cushion-bagru-1", "cushion-bagru-2", "cushion-bagru-3"],
+    category: "Home Textiles",
+    materials: ["Cotton", "Natural dye"],
+    heritage_info: "The pattern is adapted from the repeated floral motifs used in Bagru homespun textiles.",
+    dimensions: "45 x 45 cm",
+    weight: "260 g",
+    shippingDays: 4,
+    stock: 11,
+    rating: 4.6,
+    reviewCount: 33,
+    isPublished: true,
+  },
+  {
+    id: "p10",
     artisanId: "a4",
     title: "Madhubani Fish Painting",
     price: 3200,
+    description: "A vibrant fish painting rendered with dense linework and natural pigments.",
     images: ["painting-fish-1", "painting-fish-2", "painting-fish-3"],
     category: "Paintings",
     materials: ["Handmade paper", "Natural pigment", "Ink"],
     heritage_info:
       "Fish symbolize fertility and prosperity in Mithila art. The dense linework is drawn freehand and filled with natural pigments.",
+    dimensions: "40 x 60 cm",
+    weight: "480 g",
+    shippingDays: 6,
     stock: 4,
     rating: 4.9,
     reviewCount: 112,
+    isPublished: true,
   },
   {
-    id: "p8",
+    id: "p11",
     artisanId: "a4",
     title: "Tree of Life Wall Painting",
     price: 4100,
+    description: "A large-format Mithila painting with the symbolic tree of life at its center.",
     images: ["painting-tree-1", "painting-tree-2", "painting-tree-3"],
     category: "Paintings",
     materials: ["Lokta paper", "Vegetable pigment"],
     heritage_info:
       "The tree of life is a recurring Mithila motif representing continuity, shelter, and community memory.",
+    dimensions: "60 x 90 cm",
+    weight: "720 g",
+    shippingDays: 6,
     stock: 3,
     rating: 5,
     reviewCount: 94,
+    isPublished: true,
   },
   {
-    id: "p9",
+    id: "p12",
+    artisanId: "a4",
+    title: "Lotus Mandala Poster",
+    price: 1850,
+    compareAtPrice: 2200,
+    description: "A bold mandala poster printed on handmade paper with botanical contour lines.",
+    images: ["poster-lotus-1", "poster-lotus-2", "poster-lotus-3"],
+    category: "Prints",
+    materials: ["Handmade paper", "Natural ink"],
+    heritage_info: "The lotus motif is a Mithila emblem of purity, renewal, and ceremonial celebration.",
+    dimensions: "42 x 59 cm",
+    weight: "260 g",
+    shippingDays: 5,
+    stock: 8,
+    rating: 4.5,
+    reviewCount: 24,
+    isPublished: true,
+  },
+  {
+    id: "p13",
     artisanId: "a5",
     title: "Handwoven Bamboo Basket",
     price: 1190,
+    description: "A practical basket woven from bamboo strips and finished with a reinforced rim.",
     images: ["basket-cane-1", "basket-cane-2", "basket-cane-3"],
     category: "Baskets",
     materials: ["Bamboo", "Cane binding"],
     heritage_info:
       "The basket uses a hill weave pattern from Sikkim, combining flexible bamboo strips with a reinforced rim.",
+    dimensions: "32 x 24 cm",
+    weight: "540 g",
+    shippingDays: 4,
     stock: 18,
     rating: 4.6,
     reviewCount: 58,
+    isPublished: true,
   },
   {
-    id: "p10",
+    id: "p14",
     artisanId: "a5",
     title: "Cane Storage Hamper",
     price: 2250,
+    description: "A roomy cane hamper designed for organizing linens or pantry staples.",
     images: ["basket-hamper-1", "basket-hamper-2", "basket-hamper-3"],
     category: "Baskets",
     materials: ["Cane", "Bamboo", "Cotton liner"],
     heritage_info:
       "Made with split cane and a cross-lock base, this hamper adapts regional carrying basket techniques for modern homes.",
+    dimensions: "48 x 34 x 28 cm",
+    weight: "980 g",
+    shippingDays: 5,
     stock: 7,
     rating: 4.7,
     reviewCount: 36,
+    isPublished: true,
   },
   {
-    id: "p11",
+    id: "p15",
+    artisanId: "a5",
+    title: "Bamboo Planter Stand",
+    price: 1490,
+    compareAtPrice: 1790,
+    description: "A compact bamboo planter stand that brings warmth to indoor plant corners.",
+    images: ["planter-bamboo-1", "planter-bamboo-2", "planter-bamboo-3"],
+    category: "Homeware",
+    materials: ["Bamboo", "Natural rope"],
+    heritage_info: "The stand uses lightweight split-bamboo weaving seen in highland homes across the region.",
+    dimensions: "32 x 32 x 45 cm",
+    weight: "760 g",
+    shippingDays: 4,
+    stock: 10,
+    rating: 4.5,
+    reviewCount: 19,
+    isPublished: true,
+  },
+  {
+    id: "p16",
     artisanId: "a6",
     title: "Kutch Leather Sling Bag",
     price: 2890,
+    description: "A durable everyday sling bag stitched by hand and decorated with mirrorwork.",
     images: ["bag-leather-1", "bag-leather-2", "bag-leather-3"],
     category: "Bags",
     materials: ["Vegetable-tanned leather", "Cotton thread", "Mirrorwork"],
     heritage_info:
       "Kutch leatherwork blends sturdy saddle stitching with embroidered mirror accents, historically used on travel and pastoral gear.",
+    dimensions: "34 x 24 x 8 cm",
+    weight: "640 g",
+    shippingDays: 4,
     stock: 10,
     rating: 4.8,
     reviewCount: 81,
+    isPublished: true,
   },
   {
-    id: "p12",
+    id: "p17",
     artisanId: "a6",
     title: "Embossed Leather Journal",
     price: 1350,
+    description: "A handcrafted journal with embossed detailing and stitched binding.",
     images: ["journal-leather-1", "journal-leather-2", "journal-leather-3"],
     category: "Leather Work",
     materials: ["Leather", "Recycled cotton paper"],
     heritage_info:
       "The embossed border is pressed by hand using brass tools, echoing the ornate frames seen in Kutch craft objects.",
+    dimensions: "20 x 14 cm",
+    weight: "420 g",
+    shippingDays: 3,
     stock: 14,
     rating: 4.5,
     reviewCount: 29,
+    isPublished: true,
+  },
+  {
+    id: "p18",
+    artisanId: "a6",
+    title: "Leather Key Pouch",
+    price: 980,
+    compareAtPrice: 1290,
+    description: "A compact leather pouch with hand-stitched edges and a small mirrorwork accent.",
+    images: ["pouch-leather-1", "pouch-leather-2", "pouch-leather-3"],
+    category: "Accessories",
+    materials: ["Vegetable-tanned leather", "Cotton thread"],
+    heritage_info: "The pouch carries the simple utility and durable finish prized in Kutch travel goods.",
+    dimensions: "12 x 8 cm",
+    weight: "180 g",
+    shippingDays: 3,
+    stock: 16,
+    rating: 4.4,
+    reviewCount: 17,
+    isPublished: true,
   },
 ];
+
+const productListeners = new Set<() => void>();
+
+export function getProductsSnapshot(): Product[] {
+  return products;
+}
+
+export function subscribeProducts(listener: () => void) {
+  productListeners.add(listener);
+  return () => productListeners.delete(listener);
+}
+
+export function setProducts(nextProducts: Product[]) {
+  products = nextProducts;
+  productListeners.forEach((listener) => listener());
+}
+
+export function addProduct(product: Product) {
+  setProducts([product, ...products]);
+  return product;
+}
+
+export function updateProduct(productId: string, updates: Partial<Product>) {
+  const nextProducts = products.map((product) => (product.id === productId ? { ...product, ...updates } : product));
+  setProducts(nextProducts);
+  return nextProducts.find((product) => product.id === productId);
+}
+
+export function removeProduct(productId: string) {
+  setProducts(products.filter((product) => product.id !== productId));
+}
 
 export const posts: Post[] = [
   {
@@ -699,17 +912,17 @@ export const deliveryMethods: DeliveryMethod[] = [
   {
     id: "delivery",
     title: "Bring It to Me",
-    icon: "ðŸ›µ",
+    icon: "🛵",
     subtitle: "Hyper-Local Delivery",
-    details: ["Distance: 5.2 km", "ETA: 45 mins", "Delivery partner: Swiggy Genie", "Delivery fee: â‚¹65"],
+    details: ["Distance: 5.2 km", "ETA: 45 mins", "Delivery partner: Swiggy Genie", "Delivery fee: ₹65"],
     fee: 65,
   },
   {
     id: "pickup",
     title: "I'll Pick It Up",
-    icon: "ðŸš¶",
-    subtitle: "Click & Collect â€” Free",
-    details: ["Mitti Mahal, Civil Lines, Jaipur", "â‚¹0 delivery charges", "Pickup PIN: 7321", "PIN valid for 48 hours"],
+    icon: "🚶",
+    subtitle: "Click & Collect - Free",
+    details: ["Mitti Mahal, Civil Lines, Jaipur", "₹0 delivery charges", "Pickup PIN: 7321", "PIN valid 48 hrs"],
     fee: 0,
   },
 ];
@@ -723,10 +936,10 @@ export const paymentOptions: PaymentOption[] = [
 
 export const orderSteps: OrderStep[] = [
   { key: "ordered", label: "Ordered" },
-  { key: "being_made", label: "Being Made ðŸŽ¨" },
-  { key: "packed", label: "Packed ðŸ“¦" },
-  { key: "out_for_delivery", label: "Out for Delivery ðŸ›µ" },
-  { key: "delivered", label: "Delivered ðŸŽ‰" },
+  { key: "being_made", label: "Being Made 🎨" },
+  { key: "packed", label: "Packed 📦" },
+  { key: "out_for_delivery", label: "Out for Delivery 🛵" },
+  { key: "delivered", label: "Delivered 🎉" },
 ];
 
 export const topBarActions: LucideIcon[] = [Bell];
@@ -747,13 +960,13 @@ export const consumerReviews: Review[] = [
 export const dashboardStats = [
   { id: "today", label: "Today's Orders", value: "8", change: "+12%" },
   { id: "pending", label: "Pending Orders", value: "5", change: "+4%" },
-  { id: "earnings", label: "Total Earnings", value: "?48.6K", change: "+18%" },
-  { id: "balance", label: "Balance", value: "?12.4K", change: "+8%" },
+  { id: "earnings", label: "Total Earnings", value: "₹48.6K", change: "+18%" },
+  { id: "balance", label: "Balance", value: "₹12.4K", change: "+8%" },
 ];
 
 export const announcements: Announcement[] = [
   { id: "an1", type: "booking", title: "New workshop booking", detail: "Ananya booked 2 seats for Wheel Pottery Basics.", createdAt: "10 min" },
-  { id: "an2", type: "payout", title: "Payout initiated", detail: "?8,450 will reach your bank account by Monday.", createdAt: "2 hr" },
+  { id: "an2", type: "payout", title: "Payout initiated", detail: "₹8,450 will reach your bank account by Monday.", createdAt: "2 hr" },
   { id: "an3", type: "message", title: "New customer message", detail: "Rohan asked about custom colors for a vase.", createdAt: "4 hr" },
 ];
 
@@ -786,7 +999,7 @@ export const chatResponses: Record<string, string> = {
   "gift recommendations": "For a memorable gift, try the Blue Glazed Terracotta Vase or the Banarasi Cotton Silk Stole. Both arrive with their artisan story.",
   "how do i wash handloom?": "Hand wash separately in cold water with mild detergent. Do not soak, wring, or bleach. Dry in shade and iron on low from the reverse.",
   "tell me about pottery": "Indian pottery carries regional stories in its clay, firing, and decoration. Jaipur blue pottery uses a quartz-based body and luminous glazed patterns shaped by Persian and local traditions.",
-  "what's popular?": "Popular this week: Blue Glazed Terracotta Vase, Madhubani Fish Painting, and Kutch Leather Sling Bag. Each is handmade in small batches.",
+  "what's popular?": "Top 3 popular products this week: Blue Glazed Terracotta Vase, Madhubani Fish Painting, and Kutch Leather Sling Bag. Each is handmade in small batches.",
 };
 
 

@@ -1,5 +1,12 @@
 ﻿import type { Artisan, Order, Product } from "@/lib/mockData";
 
+export interface StoredAuth {
+  isLoggedIn: boolean;
+  role: "consumer" | "artisan";
+  name: string;
+  email: string;
+}
+
 export function findArtisan(artisans: Artisan[], artisanId: string): Artisan | null {
   return artisans.find((artisan) => artisan.id === artisanId) ?? null;
 }
@@ -18,5 +25,38 @@ export function getOrderStatusLabel(status: Order["status"]): string {
   };
 
   return labels[status];
+}
+
+export function getStoredAuth(): StoredAuth | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  const raw = window.localStorage.getItem("craftlo-auth");
+  if (!raw) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(raw) as StoredAuth;
+  } catch {
+    return null;
+  }
+}
+
+export function saveAuth(auth: StoredAuth) {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.localStorage.setItem("craftlo-auth", JSON.stringify(auth));
+}
+
+export function clearAuth() {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.localStorage.removeItem("craftlo-auth");
 }
 

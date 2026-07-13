@@ -1,5 +1,7 @@
 ﻿import type { Metadata } from "next";
 import "./globals.css";
+import AuthGuard from "@/components/AuthGuard";
+import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
   title: "Craftlo",
@@ -13,7 +15,15 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        <meta charSet="utf-8" />
+      </head>
+      <body>
+        <AuthProvider>
+          <AuthGuard />
+          {children}
+        </AuthProvider>
+      </body>
     </html>
   );
 }

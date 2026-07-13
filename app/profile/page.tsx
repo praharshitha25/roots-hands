@@ -1,13 +1,142 @@
 ﻿"use client";
 import { useState } from "react";
-import { Mail, Star } from "lucide-react";
+import { ChevronRight, HelpCircle, LogOut, Mail, Settings, ShieldCheck, Star } from "lucide-react";
+import { useRouter } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import AvatarBubble from "@/components/AvatarBubble";
 import ProductCard from "@/components/ProductCard";
+import ToastNotification from "@/components/ToastNotification";
 import { artisans, consumerReviews, products, profileTabs } from "@/lib/mockData";
 import { findArtisan } from "@/lib/helpers";
-export default function ProfilePage(){const[tab,setTab]=useState("Favorites");return <AppShell><header className="p-5 text-center"><div className="flex justify-center"><div className="scale-125"><AvatarBubble initials="AR" size="lg" ring/></div></div><h1 className="mt-5 text-2xl font-bold">Ananya Rao</h1><p className="mt-1 flex items-center justify-center gap-1 text-sm text-textSecondary"><Mail className="h-4 w-4"/>ananya@example.com</p><div className="mt-5 grid grid-cols-3 border-y border-border py-4"><Stat value="5" label="Orders"/><Stat value="12" label="Favorites"/><Stat value="24" label="Following"/></div><button type="button" className="mt-4 w-full cursor-pointer rounded-md border border-primary py-2.5 font-semibold text-primary hover:bg-primaryLight">Edit Profile</button></header><div className="grid grid-cols-2 border-b border-border">{profileTabs.map(item=><button key={item} onClick={()=>setTab(item)} className={`cursor-pointer border-b-2 py-3 font-semibold hover:text-primary ${tab===item?"border-primary text-primary":"border-transparent text-textSecondary"}`}>{item}</button>)}</div>{tab==="Favorites"?<section className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 lg:gap-5 lg:p-6">{products.slice(0,4).map(product=>{const artisan=findArtisan(artisans,product.artisanId);return artisan?<ProductCard key={product.id} product={product} artisan={artisan}/>:null;})}</section>:<section className="space-y-3 p-4">{consumerReviews.map(review=><article key={review.id} className="rounded-md border border-border p-4"><div className="flex justify-between gap-2"><h2 className="font-bold">{review.productName}</h2><span className="flex shrink-0 items-center gap-1 text-sm"><Star className="h-4 w-4 fill-warning text-warning"/>{review.rating}</span></div><p className="mt-2 text-sm leading-6 text-textSecondary">{review.comment}</p><p className="mt-2 text-xs text-textSecondary">{review.createdAt}</p></article>)}</section>}</AppShell>}
-function Stat({value,label}:{value:string;label:string}){return <div><p className="font-bold">{value}</p><p className="text-xs text-textSecondary">{label}</p></div>}
+import { useAuth } from "@/context/AuthContext";
+
+const settingsRows = [
+    { label: "Settings", icon: Settings },
+    { label: "Help & Support", icon: HelpCircle },
+    { label: "Privacy Policy", icon: ShieldCheck },
+];
+
+export default function ProfilePage() {
+    const router = useRouter();
+    const [tab, setTab] = useState("Favorites");
+    const [toast, setToast] = useState("");
+    const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+    const { user, signOut } = useAuth();
+
+    const handleLogout = async () => {
+        await signOut();
+        router.push("/login");
+    };
+
+    return (
+        <AppShell>
+            <header className="p-5 text-center">
+                <div className="flex justify-center">
+                    <div className="scale-125">
+                        <AvatarBubble initials="AR" size="lg" ring />
+                    </div>
+                </div>
+                <h1 className="mt-5 text-2xl font-bold">{user?.displayName ?? "Ananya Rao"}</h1>
+                <p className="mt-1 flex items-center justify-center gap-1 text-sm text-textSecondary">
+                    <Mail className="h-4 w-4" />
+                    {user?.email ?? "ananya@example.com"}
+                </p>
+                <div className="mt-5 grid grid-cols-3 border-y border-border py-4">
+                    <Stat value="5" label="Orders" />
+                    <Stat value="12" label="Favorites" />
+                    <Stat value="24" label="Following" />
+                </div>
+                <button type="button" onClick={() => setToast("Profile editor opened")} className="mt-4 w-full cursor-pointer rounded-md border border-primary py-2.5 font-semibold text-primary hover:bg-primaryLight">
+                    Edit Profile
+                </button>
+            </header>
+
+            <div className="grid grid-cols-2 border-b border-border">
+                {profileTabs.map((item) => (
+                    <button key={item} onClick={() => setTab(item)} className={`cursor-pointer border-b-2 py-3 font-semibold hover:text-primary ${tab === item ? "border-primary text-primary" : "border-transparent text-textSecondary"}`}>
+                        {item}
+                    </button>
+                ))}
+            </div>
+
+            {tab === "Favorites" ? (
+                <section className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 lg:gap-5 lg:p-6">
+                    {products.slice(0, 4).map((product) => {
+                        const artisan = findArtisan(artisans, product.artisanId);
+                        return artisan ? <ProductCard key={product.id} product={product} artisan={artisan} /> : null;
+                    })}
+                </section>
+            ) : (
+                <section className="space-y-3 p-4">
+                    {consumerReviews.map((review) => (
+                        <article key={review.id} className="rounded-md border border-border p-4">
+                            <div className="flex justify-between gap-2">
+                                <h2 className="font-bold">{review.productName}</h2>
+                                <span className="flex shrink-0 items-center gap-1 text-sm">
+                                    <Star className="h-4 w-4 fill-warning text-warning" />
+                                    {review.rating}
+                                </span>
+                            </div>
+                            <p className="mt-2 text-sm leading-6 text-textSecondary">{review.comment}</p>
+                            <p className="mt-2 text-xs text-textSecondary">{review.createdAt}</p>
+                        </article>
+                    ))}
+                </section>
+            )}
+
+            <section className="mt-6 border-t border-border bg-surface/70 px-4 py-5">
+                <div className="rounded-xl border border-border bg-white p-2">
+                    {settingsRows.map((row) => {
+                        const Icon = row.icon;
+                        return (
+                            <button key={row.label} type="button" onClick={() => setToast("Coming soon")} className="flex w-full items-center justify-between border-b border-border px-3 py-3 text-left last:border-0 hover:bg-primaryLight">
+                                <span className="flex items-center gap-3">
+                                    <Icon className="h-4 w-4 text-primary" />
+                                    <span className="text-sm font-semibold text-textPrimary">{row.label}</span>
+                                </span>
+                                <ChevronRight className="h-4 w-4 text-textSecondary" />
+                            </button>
+                        );
+                    })}
+                    <button type="button" onClick={() => setShowLogoutConfirm(true)} className="flex w-full items-center justify-between px-3 py-3 text-left text-red-500 hover:bg-red-50">
+                        <span className="flex items-center gap-3">
+                            <LogOut className="h-4 w-4" />
+                            <span className="text-sm font-semibold">Log Out</span>
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            {showLogoutConfirm ? (
+                <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 px-4">
+                    <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-soft">
+                        <h2 className="text-lg font-bold text-textPrimary">Log out?</h2>
+                        <p className="mt-2 text-sm leading-6 text-textSecondary">Are you sure you want to log out?</p>
+                        <div className="mt-5 flex gap-3">
+                            <button type="button" onClick={() => setShowLogoutConfirm(false)} className="flex-1 rounded-md border border-border px-4 py-2.5 font-semibold text-textSecondary">
+                                Cancel
+                            </button>
+                            <button type="button" onClick={handleLogout} className="flex-1 rounded-md bg-red-500 px-4 py-2.5 font-semibold text-white">
+                                Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            ) : null}
+
+            {toast ? <ToastNotification message={toast} onDismiss={() => setToast("")} /> : null}
+        </AppShell>
+    );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+    return (
+        <div>
+            <p className="font-bold">{value}</p>
+            <p className="text-xs text-textSecondary">{label}</p>
+        </div>
+    );
+}
 
 
 

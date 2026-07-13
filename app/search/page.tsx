@@ -11,6 +11,7 @@ import { findArtisan } from "@/lib/helpers";
 export default function SearchPage() {
   const [query, setQuery] = useState<string>("");
   const [category, setCategory] = useState<string>("All");
+  const [followingIds, setFollowingIds] = useState<string[]>([]);
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -66,8 +67,8 @@ export default function SearchPage() {
                 </div>
                 <h2 className="mt-2 truncate text-sm font-bold text-textPrimary">{artisan.name}</h2>
                 <p className="truncate text-xs text-textSecondary">{artisan.craftType}</p>
-                <button type="button" className="mt-3 w-full cursor-pointer rounded-md bg-primaryLight px-3 py-2 text-xs font-semibold text-primary transition hover:bg-violet-200">
-                  Follow
+                <button type="button" onClick={() => setFollowingIds((current) => current.includes(artisan.id) ? current.filter((id) => id !== artisan.id) : [...current, artisan.id])} className="mt-3 w-full cursor-pointer rounded-md bg-primaryLight px-3 py-2 text-xs font-semibold text-primary transition hover:bg-violet-200">
+                  {followingIds.includes(artisan.id) ? "Following" : "Follow"}
                 </button>
               </article>
             ))}

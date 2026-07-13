@@ -2,7 +2,9 @@
 
 import { useMemo, useState } from "react";
 import AppShell from "@/components/AppShell";
-import { orderFilters, orders, orderSteps, type Order } from "@/lib/mockData";
+import OrderStatusStepper from "@/components/OrderStatusStepper";
+import ToastNotification from "@/components/ToastNotification";
+import { orderFilters, orders, type Order } from "@/lib/mockData";
 import { getOrderStatusLabel } from "@/lib/helpers";
 
 const statusTone: Record<Order["status"], string> = {
@@ -15,6 +17,7 @@ const statusTone: Record<Order["status"], string> = {
 
 export default function OrdersPage() {
   const [filter, setFilter] = useState<string>("All");
+  const [toast, setToast] = useState<string>("");
   const filteredOrders = useMemo(() => {
     if (filter === "Completed") {
       return orders.filter((order) => order.status === "delivered");
@@ -52,55 +55,20 @@ export default function OrdersPage() {
               <div className="min-w-0">
                 <h2 className="line-clamp-2 font-bold text-textPrimary">{order.productName}</h2>
                 <p className="mt-1 text-sm text-textSecondary">{order.artisanName}</p>
-                <p className="mt-2 text-xs text-textSecondary">{order.id} â€¢ {order.createdAt}</p>
+                <p className="mt-2 text-xs text-textSecondary">{order.id} • {order.createdAt}</p>
               </div>
               <span className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-bold ${statusTone[order.status]}`}>
                 {getOrderStatusLabel(order.status)}
               </span>
             </div>
-            <OrderTimeline status={order.status} />
-            <button type="button" className="mt-4 w-full cursor-pointer rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primaryLight">
+            <OrderStatusStepper status={order.status} />
+            <button type="button" onClick={() => setToast(`${order.id} details opened`)} className="mt-4 w-full cursor-pointer rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primaryLight">
               View Details
             </button>
           </article>
         ))}
       </section>
+      {toast ? <ToastNotification message={toast} onDismiss={() => setToast("")} /> : null}
     </AppShell>
   );
 }
-
-interface OrderTimelineProps {
-  status: Order["status"];
-}
-
-function OrderTimeline({ status }: OrderTimelineProps) {
-  const currentIndex = orderSteps.findIndex((step) => step.key === status);
-
-  return (
-    <div className="mt-5">
-      <div className="flex items-center">
-        {orderSteps.map((step, index) => {
-          const isPast = index < currentIndex;
-          const isCurrent = index === currentIndex;
-          const circleClass = isPast || isCurrent ? "bg-primary text-white" : "bg-border text-textSecondary";
-          return (
-            <div key={step.key} className="flex flex-1 items-center last:flex-none">
-              <div className={`h-4 w-4 rounded-full ${circleClass} ${isCurrent ? "animate-pulse ring-4 ring-primaryLight" : ""}`} />
-              {index < orderSteps.length - 1 ? <div className={`h-1 flex-1 ${index < currentIndex ? "bg-primary" : "bg-border"}`} /> : null}
-            </div>
-          );
-        })}
-      </div>
-      <div className="mt-3 grid grid-cols-5 gap-1">
-        {orderSteps.map((step) => (
-          <span key={step.key} className="text-center text-[10px] leading-4 text-textSecondary">
-            {step.label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-
-

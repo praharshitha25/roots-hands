@@ -1,15 +1,347 @@
 ﻿"use client";
-import { FormEvent, KeyboardEvent, useState } from "react";
-import { Play, Plus, X } from "lucide-react";
+import { FormEvent, KeyboardEvent, useMemo, useState } from "react";
+import { Plus, Sparkles, Trash2, X } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
 import ProductCard from "@/components/ProductCard";
 import ToastNotification from "@/components/ToastNotification";
-import { artisanProductTabs, artisans, posts, products, type Product } from "@/lib/mockData";
-export default function ArtisanProductsPage(){const[tab,setTab]=useState("My Products");const[materials,setMaterials]=useState<string[]>([]);const[material,setMaterial]=useState("");const[localProducts,setLocalProducts]=useState<Product[]>(products.filter(p=>p.artisanId==="a1"));const[toast,setToast]=useState("");const artisan=artisans[0];const addMaterial=(e:KeyboardEvent<HTMLInputElement>)=>{if(e.key==="Enter"){e.preventDefault();const value=material.trim();if(value&&!materials.includes(value))setMaterials(c=>[...c,value]);setMaterial("")}};const publish=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();const form=new FormData(e.currentTarget);const title=String(form.get("title")??"New handmade product");setLocalProducts(c=>[...c,{id:`local-${c.length}`,artisanId:"a1",title,price:Number(form.get("price")??0),images:["new"],category:String(form.get("category")??"Vases"),materials,heritage_info:String(form.get("heritage")??""),stock:Number(form.get("stock")??1),rating:5,reviewCount:0}]);setToast("Product published successfully");setTab("My Products")};return <AppShell role="artisan"><header className="border-b border-border p-4"><h1 className="text-xl font-bold">Products &amp; Social Hub</h1></header><div className="no-scrollbar flex overflow-x-auto border-b border-border px-4">{artisanProductTabs.map(item=><button key={item} onClick={()=>setTab(item)} className={`shrink-0 cursor-pointer border-b-2 px-4 py-3 text-sm font-semibold hover:text-primary ${tab===item?"border-primary text-primary":"border-transparent text-textSecondary"}`}>{item}</button>)}</div>{tab==="My Products"?<section className="grid gap-3 p-4 lg:grid-cols-2 lg:gap-5 lg:p-6">{localProducts.map((product,index)=><ProductCard key={product.id} product={product} artisan={artisan} variant="list" status={index===1?"Draft":"Published"} onEdit={()=>setToast("Product editor coming soon")}/>)}</section>:null}{tab==="Add New Product"?<form onSubmit={publish} className="grid gap-3 p-4 lg:grid-cols-2 lg:gap-5 lg:p-6"><Field name="title" placeholder="Title" required/><textarea name="description" placeholder="Description" className="min-h-24 w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary"/><Field name="price" placeholder="Price" type="number" required/><select name="category" className="w-full cursor-pointer rounded-md border border-border p-3 hover:border-primary"><option>Vases</option><option>Wall Art</option><option>Bags</option><option>Baskets</option></select><input value={material} onChange={e=>setMaterial(e.target.value)} onKeyDown={addMaterial} placeholder="Materials - press Enter to add" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary"/><div className="flex flex-wrap gap-2">{materials.map(item=><button type="button" key={item} onClick={()=>setMaterials(c=>c.filter(v=>v!==item))} className="flex cursor-pointer items-center gap-1 rounded-full bg-primaryLight px-3 py-1 text-xs text-primary hover:bg-violet-200">{item}<X className="h-3 w-3"/></button>)}</div><Field name="stock" placeholder="Stock" type="number" required/><textarea name="heritage" placeholder="Heritage Info" className="min-h-28 w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary"/><button className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary py-3 font-semibold text-white hover:bg-violet-700"><Plus className="h-4 w-4"/>Publish Product</button></form>:null}{tab==="Posts / Reels"?<section className="grid grid-cols-3 gap-1 p-1 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 lg:gap-2 lg:p-4">{posts.filter(p=>p.artisanId==="a1").concat(posts.slice(0,5)).map((post,index)=><div key={`${post.id}-${index}`} className="relative overflow-hidden"><PlaceholderMedia label="Craft" ratio="square" tone={index%2===0?"amber":"purple"}/>{post.mediaType==="reel"?<Play className="absolute right-2 top-2 h-5 w-5 fill-white text-white"/>:null}</div>)}</section>:null}{toast?<ToastNotification message={toast} type="success" onDismiss={()=>setToast("")}/>:null}</AppShell>}
-function Field({name,placeholder,type="text",required=false}:{name:string;placeholder:string;type?:string;required?:boolean}){return <input name={name} type={type} required={required} placeholder={placeholder} className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary"/>}
+import { artisanProductTabs, artisans, posts, type Product, addProduct, removeProduct, updateProduct } from "@/lib/mockData";
+import { useProducts } from "@/lib/productStore";
 
+const categoryOptions = ["Pottery", "Handloom", "Painting", "Bamboo", "Leather", "Block Print", "Homeware", "Textiles"];
 
+export default function ArtisanProductsPage() {
+    const [tab, setTab] = useState("My Products");
+    const [toast, setToast] = useState("");
+    const [editingId, setEditingId] = useState<string | null>(null);
+    const [materialInput, setMaterialInput] = useState("");
+    const catalog = useProducts();
+    const artisan = artisans[0];
+    const [form, setForm] = useState({
+        title: "",
+        description: "",
+        price: "",
+        compareAtPrice: "",
+        category: "Pottery",
+        materials: [] as string[],
+        stock: "1",
+        heritage: "",
+        dimensions: "",
+        weight: "",
+        shippingDays: "4",
+        publishNow: true,
+    });
 
+    const myProducts = useMemo(() => catalog.filter((product) => product.artisanId === artisan.id), [artisan.id, catalog]);
 
+    const resetForm = () => {
+        setEditingId(null);
+        setMaterialInput("");
+        setForm({
+            title: "",
+            description: "",
+            price: "",
+            compareAtPrice: "",
+            category: "Pottery",
+            materials: [],
+            stock: "1",
+            heritage: "",
+            dimensions: "",
+            weight: "",
+            shippingDays: "4",
+            publishNow: true,
+        });
+    };
 
+    const startNewProduct = () => {
+        resetForm();
+        setTab("Add New Product");
+    };
+
+    const startEditProduct = (product: Product) => {
+        setEditingId(product.id);
+        setMaterialInput("");
+        setForm({
+            title: product.title,
+            description: product.description ?? "",
+            price: product.price.toString(),
+            compareAtPrice: product.compareAtPrice?.toString() ?? "",
+            category: product.category,
+            materials: product.materials,
+            stock: product.stock.toString(),
+            heritage: product.heritage_info,
+            dimensions: product.dimensions ?? "",
+            weight: product.weight ?? "",
+            shippingDays: product.shippingDays?.toString() ?? "4",
+            publishNow: product.isPublished ?? true,
+        });
+        setTab("Add New Product");
+    };
+
+    const addMaterial = (event: KeyboardEvent<HTMLInputElement>) => {
+        if (event.key !== "Enter") {
+            return;
+        }
+
+        event.preventDefault();
+        const value = materialInput.trim();
+        if (!value) {
+            return;
+        }
+
+        setForm((current) => ({
+            ...current,
+            materials: current.materials.includes(value) ? current.materials : [...current.materials, value],
+        }));
+        setMaterialInput("");
+    };
+
+    const removeMaterial = (value: string) => {
+        setForm((current) => ({ ...current, materials: current.materials.filter((item) => item !== value) }));
+    };
+
+    const handleSave = (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+
+        if (!form.title.trim()) {
+            setToast("Please add a product title");
+            return;
+        }
+
+        if (!form.description.trim()) {
+            setToast("Please add a short description");
+            return;
+        }
+
+        const price = Number(form.price);
+        if (!Number.isFinite(price) || price <= 0) {
+            setToast("Please add a valid price");
+            return;
+        }
+
+        const existing = myProducts.find((product) => product.id === editingId);
+        const nextProduct: Product = {
+            id: existing?.id ?? `p-${Date.now()}`,
+            artisanId: artisan.id,
+            title: form.title.trim(),
+            price,
+            compareAtPrice: form.compareAtPrice ? Number(form.compareAtPrice) : undefined,
+            description: form.description.trim(),
+            images: existing?.images ?? ["cover-image", "image-2", "image-3", "image-4", "image-5"],
+            category: form.category,
+            materials: form.materials,
+            heritage_info: form.heritage.trim() || "Crafted by hand with culturally rooted techniques.",
+            dimensions: form.dimensions.trim() || undefined,
+            weight: form.weight.trim() || undefined,
+            shippingDays: Number(form.shippingDays) || 4,
+            stock: Number(form.stock) || 0,
+            rating: existing?.rating ?? 4.7,
+            reviewCount: existing?.reviewCount ?? 0,
+            isPublished: form.publishNow,
+        };
+
+        if (existing) {
+            updateProduct(existing.id, nextProduct);
+            setToast("Product updated successfully");
+        } else {
+            addProduct(nextProduct);
+            setToast(form.publishNow ? "Product published successfully" : "Product saved as draft");
+        }
+
+        resetForm();
+        setTab("My Products");
+    };
+
+    const handleDelete = (productId: string) => {
+        removeProduct(productId);
+        setToast("Product deleted");
+    };
+
+    return (
+        <AppShell role="artisan">
+            <header className="flex items-center justify-between border-b border-border p-4">
+                <div>
+                    <h1 className="text-xl font-bold">Products & Social Hub</h1>
+                    <p className="text-sm text-textSecondary">Manage your catalog in one place</p>
+                </div>
+                <button type="button" onClick={startNewProduct} className="flex cursor-pointer items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-violet-700">
+                    <Plus className="h-4 w-4" />
+                    Add Product
+                </button>
+            </header>
+
+            <div className="no-scrollbar flex overflow-x-auto border-b border-border px-4">
+                {artisanProductTabs.map((item) => (
+                    <button
+                        key={item}
+                        onClick={() => {
+                            if (item === "Add New Product") {
+                                startNewProduct();
+                            } else {
+                                setTab(item);
+                            }
+                        }}
+                        className={`shrink-0 cursor-pointer border-b-2 px-4 py-3 text-sm font-semibold hover:text-primary ${tab === item ? "border-primary text-primary" : "border-transparent text-textSecondary"}`}
+                    >
+                        {item}
+                    </button>
+                ))}
+            </div>
+
+            {tab === "My Products" ? (
+                <section className="grid gap-3 p-4 lg:grid-cols-2 lg:gap-5 lg:p-6">
+                    {myProducts.map((product) => (
+                        <ProductCard
+                            key={product.id}
+                            product={product}
+                            artisan={artisan}
+                            variant="list"
+                            status={product.isPublished ? "Published" : "Draft"}
+                            onEdit={() => startEditProduct(product)}
+                            onDelete={() => handleDelete(product.id)}
+                        />
+                    ))}
+                </section>
+            ) : null}
+
+            {tab === "Add New Product" ? (
+                <form onSubmit={handleSave} className="space-y-4 p-4 lg:p-6">
+                    <div className="rounded-xl border border-border bg-surface/40 p-4">
+                        <div className="mb-4 flex items-center gap-2">
+                            <Sparkles className="h-4 w-4 text-primary" />
+                            <h2 className="text-lg font-bold">{editingId ? "Edit Product" : "Add New Product"}</h2>
+                        </div>
+
+                        <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="mb-1 block text-sm font-semibold text-textPrimary">Product title</label>
+                                    <input value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} required className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="e.g. Blue Glazed Terracotta Vase" />
+                                </div>
+
+                                <div>
+                                    <label className="mb-1 block text-sm font-semibold text-textPrimary">Description</label>
+                                    <textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} required rows={4} className="min-h-28 w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="Describe the product, the feel, and why it stands out" />
+                                </div>
+
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    <div>
+                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Price (₹)</label>
+                                        <input value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} required type="number" min="1" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="1490" />
+                                    </div>
+                                    <div>
+                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Compare at price</label>
+                                        <input value={form.compareAtPrice} onChange={(event) => setForm((current) => ({ ...current, compareAtPrice: event.target.value }))} type="number" min="1" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="1990" />
+                                    </div>
+                                </div>
+
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    <div>
+                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Category</label>
+                                        <select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))} className="w-full cursor-pointer rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary">
+                                            {categoryOptions.map((option) => (
+                                                <option key={option} value={option}>
+                                                    {option}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Stock quantity</label>
+                                        <input value={form.stock} onChange={(event) => setForm((current) => ({ ...current, stock: event.target.value }))} type="number" min="0" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="12" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="mb-1 block text-sm font-semibold text-textPrimary">Materials</label>
+                                    <input value={materialInput} onChange={(event) => setMaterialInput(event.target.value)} onKeyDown={addMaterial} className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="Type a material and press Enter" />
+                                    <div className="mt-2 flex flex-wrap gap-2">
+                                        {form.materials.map((material) => (
+                                            <button key={material} type="button" onClick={() => removeMaterial(material)} className="flex cursor-pointer items-center gap-1 rounded-full bg-primaryLight px-3 py-1 text-xs font-semibold text-primary">
+                                                {material} <X className="h-3 w-3" />
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="mb-1 block text-sm font-semibold text-textPrimary">Heritage / Story</label>
+                                    <textarea value={form.heritage} onChange={(event) => setForm((current) => ({ ...current, heritage: event.target.value }))} rows={3} className="min-h-24 w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="Add the cultural context behind the craft" />
+                                </div>
+
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    <div>
+                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Dimensions</label>
+                                        <input value={form.dimensions} onChange={(event) => setForm((current) => ({ ...current, dimensions: event.target.value }))} className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="24 x 14 cm" />
+                                    </div>
+                                    <div>
+                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Weight</label>
+                                        <input value={form.weight} onChange={(event) => setForm((current) => ({ ...current, weight: event.target.value }))} className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="780 g" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="space-y-4">
+                                <div className="rounded-md border border-border bg-white p-3">
+                                    <div className="mb-2 flex items-center justify-between">
+                                        <p className="text-sm font-semibold">Image gallery</p>
+                                        <span className="text-xs text-textSecondary">5 slots</span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {Array.from({ length: 5 }).map((_, index) => (
+                                            <div key={index} className="overflow-hidden rounded-md border border-border">
+                                                <div className="relative">
+                                                    <PlaceholderMedia label={`Image ${index + 1}`} ratio="square" tone={index === 0 ? "purple" : "amber"} />
+                                                    {index === 0 ? <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold text-white">Cover Image</span> : null}
+                                                </div>
+                                                <div className="px-2 py-2 text-center text-[11px] font-semibold text-textSecondary">Slot {index + 1}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="rounded-md border border-border bg-white p-3">
+                                    <p className="text-sm font-semibold">Shipping</p>
+                                    <div className="mt-3 flex items-center gap-3">
+                                        <span className="text-sm text-textSecondary">Ships in</span>
+                                        <input value={form.shippingDays} onChange={(event) => setForm((current) => ({ ...current, shippingDays: event.target.value }))} type="number" min="1" className="w-20 rounded-md border border-border p-2 text-sm outline-none hover:border-primary focus:border-primary" />
+                                        <span className="text-sm text-textSecondary">days</span>
+                                    </div>
+                                </div>
+
+                                <div className="rounded-md border border-border bg-white p-3">
+                                    <p className="text-sm font-semibold">Visibility</p>
+                                    <div className="mt-3 flex gap-2">
+                                        <button type="button" onClick={() => setForm((current) => ({ ...current, publishNow: true }))} className={`flex-1 rounded-md border px-3 py-2 text-sm font-semibold ${form.publishNow ? "border-primary bg-primaryLight text-primary" : "border-border text-textSecondary"}`}>
+                                            Publish now
+                                        </button>
+                                        <button type="button" onClick={() => setForm((current) => ({ ...current, publishNow: false }))} className={`flex-1 rounded-md border px-3 py-2 text-sm font-semibold ${!form.publishNow ? "border-primary bg-primaryLight text-primary" : "border-border text-textSecondary"}`}>
+                                            Save as Draft
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-violet-700">
+                            {editingId ? "Save Changes" : "Publish Product"}
+                        </button>
+                    </div>
+                </form>
+            ) : null}
+
+            {tab === "Posts / Reels" ? (
+                <section className="grid grid-cols-3 gap-1 p-1 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 lg:gap-2 lg:p-4">
+                    {posts.filter((post) => post.artisanId === artisan.id).concat(posts.slice(0, 5)).map((post, index) => (
+                        <div key={`${post.id}-${index}`} className="relative overflow-hidden rounded-md border border-border">
+                            <PlaceholderMedia label="Craft" ratio="square" tone={index % 2 === 0 ? "amber" : "purple"} />
+                            {post.mediaType === "reel" ? <span className="absolute right-2 top-2 rounded-full bg-black/70 p-1 text-white">▶</span> : null}
+                        </div>
+                    ))}
+                </section>
+            ) : null}
+
+            {toast ? <ToastNotification message={toast} type="success" onDismiss={() => setToast("")} /> : null}
+        </AppShell>
+    );
+}
