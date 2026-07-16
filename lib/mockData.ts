@@ -340,7 +340,7 @@ export let products: Product[] = [
     price: 2490,
     compareAtPrice: 2990,
     description: "A soft cotton-silk stole with a handwoven zari border inspired by old Banaras motifs.",
-    images: ["https://loremflickr.com/640/640/saree?lock=16", "https://loremflickr.com/640/640/saree?lock=17", "https://loremflickr.com/640/640/saree?lock=18"],
+    images: ["/landing-products/saree-pattern.svg", "/landing-products/saree-pattern.svg", "/landing-products/saree-pattern.svg"],
     category: "Stoles",
     materials: ["Cotton silk", "Zari thread"],
     heritage_info:
@@ -754,7 +754,7 @@ export const posts: Post[] = [
     comments: 74,
     taggedProducts: ["p4"],
     createdAt: "1d",
-    thumbnail: "https://loremflickr.com/640/360/saree?lock=68",
+    thumbnail: "/landing-products/saree-pattern.svg",
   },
   {
     id: "post9",
