@@ -1,5 +1,5 @@
-﻿"use client";
-import { FormEvent, KeyboardEvent, useMemo, useState } from "react";
+"use client";
+import { ChangeEvent, FormEvent, KeyboardEvent, useMemo, useState } from "react";
 import { Plus, Sparkles, Trash2, X } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
@@ -29,10 +29,20 @@ export default function ArtisanProductsPage() {
         dimensions: "",
         weight: "",
         shippingDays: "4",
+        reelUrl: "",
+        reelName: "",
+        images: [
+            "https://loremflickr.com/640/640/pottery?lock=201",
+            "https://loremflickr.com/640/640/handicraft?lock=202",
+            "https://loremflickr.com/640/640/artisan?lock=203",
+            "https://loremflickr.com/640/640/craft?lock=204",
+            "https://loremflickr.com/640/640/workshop?lock=205",
+        ],
         publishNow: true,
     });
 
     const myProducts = useMemo(() => catalog.filter((product) => product.artisanId === artisan.id), [artisan.id, catalog]);
+    const editingProduct = useMemo(() => myProducts.find((product) => product.id === editingId), [editingId, myProducts]);
 
     const resetForm = () => {
         setEditingId(null);
@@ -49,6 +59,15 @@ export default function ArtisanProductsPage() {
             dimensions: "",
             weight: "",
             shippingDays: "4",
+            reelUrl: "",
+            reelName: "",
+            images: [
+                "https://loremflickr.com/640/640/pottery?lock=201",
+                "https://loremflickr.com/640/640/handicraft?lock=202",
+                "https://loremflickr.com/640/640/artisan?lock=203",
+                "https://loremflickr.com/640/640/craft?lock=204",
+                "https://loremflickr.com/640/640/workshop?lock=205",
+            ],
             publishNow: true,
         });
     };
@@ -73,6 +92,9 @@ export default function ArtisanProductsPage() {
             dimensions: product.dimensions ?? "",
             weight: product.weight ?? "",
             shippingDays: product.shippingDays?.toString() ?? "4",
+            reelUrl: product.reelUrl ?? "",
+            reelName: product.reelName ?? "",
+            images: product.images,
             publishNow: product.isPublished ?? true,
         });
         setTab("Add New Product");
@@ -98,6 +120,17 @@ export default function ArtisanProductsPage() {
 
     const removeMaterial = (value: string) => {
         setForm((current) => ({ ...current, materials: current.materials.filter((item) => item !== value) }));
+    };
+
+    const handleReelUpload = (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (!file) {
+            setForm((current) => ({ ...current, reelUrl: "", reelName: "" }));
+            return;
+        }
+
+        const previewUrl = URL.createObjectURL(file);
+        setForm((current) => ({ ...current, reelUrl: previewUrl, reelName: file.name }));
     };
 
     const handleSave = (event: FormEvent<HTMLFormElement>) => {
@@ -127,7 +160,7 @@ export default function ArtisanProductsPage() {
             price,
             compareAtPrice: form.compareAtPrice ? Number(form.compareAtPrice) : undefined,
             description: form.description.trim(),
-            images: existing?.images ?? ["cover-image", "image-2", "image-3", "image-4", "image-5"],
+            images: existing?.images ?? form.images,
             category: form.category,
             materials: form.materials,
             heritage_info: form.heritage.trim() || "Crafted by hand with culturally rooted techniques.",
@@ -137,6 +170,9 @@ export default function ArtisanProductsPage() {
             stock: Number(form.stock) || 0,
             rating: existing?.rating ?? 4.7,
             reviewCount: existing?.reviewCount ?? 0,
+            reelUrl: form.reelUrl || existing?.reelUrl,
+            reelName: form.reelName || existing?.reelName,
+            reelPoster: existing?.reelPoster ?? form.images[0],
             isPublished: form.publishNow,
         };
 
@@ -164,7 +200,7 @@ export default function ArtisanProductsPage() {
                     <h1 className="text-xl font-bold">Products & Social Hub</h1>
                     <p className="text-sm text-textSecondary">Manage your catalog in one place</p>
                 </div>
-                <button type="button" onClick={startNewProduct} className="flex cursor-pointer items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-violet-700">
+                <button type="button" onClick={startNewProduct} className="flex cursor-pointer items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-honeyBrown">
                     <Plus className="h-4 w-4" />
                     Add Product
                 </button>
@@ -226,7 +262,7 @@ export default function ArtisanProductsPage() {
 
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <div>
-                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Price (₹)</label>
+                                        <label className="mb-1 block text-sm font-semibold text-textPrimary">Price (?)</label>
                                         <input value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} required type="number" min="1" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="1490" />
                                     </div>
                                     <div>
@@ -280,7 +316,7 @@ export default function ArtisanProductsPage() {
                                     </div>
                                 </div>
                             </div>
-
+ 
                             <div className="space-y-4">
                                 <div className="rounded-md border border-border bg-white p-3">
                                     <div className="mb-2 flex items-center justify-between">
@@ -291,7 +327,7 @@ export default function ArtisanProductsPage() {
                                         {Array.from({ length: 5 }).map((_, index) => (
                                             <div key={index} className="overflow-hidden rounded-md border border-border">
                                                 <div className="relative">
-                                                    <PlaceholderMedia label={`Image ${index + 1}`} ratio="square" tone={index === 0 ? "purple" : "amber"} />
+                                                    <PlaceholderMedia label={`Image ${index + 1}`} ratio="square" tone={index === 0 ? "clay" : "amber"} src={form.images[index]} />
                                                     {index === 0 ? <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold text-white">Cover Image</span> : null}
                                                 </div>
                                                 <div className="px-2 py-2 text-center text-[11px] font-semibold text-textSecondary">Slot {index + 1}</div>
@@ -299,7 +335,35 @@ export default function ArtisanProductsPage() {
                                         ))}
                                     </div>
                                 </div>
-
+ 
+                                <div className="rounded-md border border-border bg-white p-3">
+                                    <div className="mb-2 flex items-center justify-between">
+                                        <div>
+                                            <p className="text-sm font-semibold">Product reel</p>
+                                            <p className="text-xs text-textSecondary">Add a short reel to highlight the craft</p>
+                                        </div>
+                                        <span className="text-xs text-textSecondary">Optional</span>
+                                    </div>
+                                    {form.reelUrl ? (
+                                        <div className="mb-3 overflow-hidden rounded-md border border-border bg-black">
+                                            <video controls poster={editingProduct?.reelPoster ?? editingProduct?.images[0] ?? form.images[0]} className="w-full" src={form.reelUrl} />
+                                        </div>
+                                    ) : (
+                                        <div className="mb-3 rounded-md border border-dashed border-border bg-surface px-4 py-8 text-center text-sm text-textSecondary">
+                                            Upload a short reel to showcase the product
+                                        </div>
+                                    )}
+                                    <label className="flex cursor-pointer items-center justify-center rounded-md border border-border bg-background px-4 py-3 text-sm font-semibold text-textSecondary transition hover:border-primary hover:text-primary">
+                                        <span>{form.reelUrl ? "Replace reel" : "Choose reel video"}</span>
+                                        <input type="file" accept="video/*" onChange={handleReelUpload} className="sr-only" />
+                                    </label>
+                                    {form.reelUrl ? (
+                                        <button type="button" onClick={() => setForm((current) => ({ ...current, reelUrl: "", reelName: "" }))} className="mt-3 w-full rounded-md border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-100">
+                                            Remove reel
+                                        </button>
+                                    ) : null}
+                                </div>
+ 
                                 <div className="rounded-md border border-border bg-white p-3">
                                     <p className="text-sm font-semibold">Shipping</p>
                                     <div className="mt-3 flex items-center gap-3">
@@ -323,7 +387,7 @@ export default function ArtisanProductsPage() {
                             </div>
                         </div>
 
-                        <button type="submit" className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-violet-700">
+                        <button type="submit" className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
                             {editingId ? "Save Changes" : "Publish Product"}
                         </button>
                     </div>
@@ -334,8 +398,8 @@ export default function ArtisanProductsPage() {
                 <section className="grid grid-cols-3 gap-1 p-1 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 lg:gap-2 lg:p-4">
                     {posts.filter((post) => post.artisanId === artisan.id).concat(posts.slice(0, 5)).map((post, index) => (
                         <div key={`${post.id}-${index}`} className="relative overflow-hidden rounded-md border border-border">
-                            <PlaceholderMedia label="Craft" ratio="square" tone={index % 2 === 0 ? "amber" : "purple"} />
-                            {post.mediaType === "reel" ? <span className="absolute right-2 top-2 rounded-full bg-black/70 p-1 text-white">▶</span> : null}
+                            <PlaceholderMedia label={post.mediaType} ratio="square" tone={index % 2 === 0 ? "amber" : "clay"} src={post.thumbnail} />
+                            {post.mediaType === "reel" ? <span className="absolute right-2 top-2 rounded-full bg-black/70 p-1 text-white">?</span> : null}
                         </div>
                     ))}
                 </section>
@@ -345,3 +409,4 @@ export default function ArtisanProductsPage() {
         </AppShell>
     );
 }
+

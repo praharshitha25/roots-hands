@@ -4,6 +4,9 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
+const publicRoutes = ["/", "/login", "/auth", "/signin", "/sigin"];
+const authRoutes = ["/login", "/auth", "/signin", "/sigin"];
+
 export default function AuthGuard() {
     const pathname = usePathname();
     const router = useRouter();
@@ -12,14 +15,12 @@ export default function AuthGuard() {
     useEffect(() => {
         if (loading) return;
 
-        const isLoginRoute = pathname === "/login";
-
         if (!user) {
-            if (!isLoginRoute) router.replace("/login");
+            if (!publicRoutes.includes(pathname)) router.replace("/auth");
             return;
         }
 
-        if (isLoginRoute) {
+        if (authRoutes.includes(pathname)) {
             router.replace(role === "artisan" ? "/dashboard" : "/feed");
         }
     }, [pathname, router, user, role, loading]);

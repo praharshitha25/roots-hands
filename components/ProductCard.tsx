@@ -19,13 +19,13 @@ export default function ProductCard({ product, artisan, variant = "grid", status
     return (
       <article className="flex overflow-hidden rounded-md border border-border bg-background">
         <Link href={`/product/${product.id}`} className="h-24 w-24 shrink-0 cursor-pointer overflow-hidden hover:opacity-85">
-          <PlaceholderMedia label={product.category} ratio="square" tone="purple" />
+          <PlaceholderMedia label={product.title} ratio="square" tone="clay" src={product.images[0]} />
         </Link>
         <div className="min-w-0 flex-1 p-3">
           <div className="flex items-start justify-between gap-2">
             <Link href={`/product/${product.id}`} className="min-w-0 flex-1 cursor-pointer hover:text-primary">
               <h3 className="truncate text-sm font-bold">{product.title}</h3>
-              <p className="mt-1 font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</p>
+              <p className="mt-1 font-bold text-primary">{"\u20B9"}{product.price.toLocaleString("en-IN")}</p>
               <span className={`mt-2 inline-block rounded-full px-2 py-1 text-[10px] font-bold ${status === "Published" ? "bg-emerald-100 text-success" : "bg-yellow-100 text-yellow-700"}`}>
                 {status}
               </span>
@@ -51,10 +51,10 @@ export default function ProductCard({ product, artisan, variant = "grid", status
   return (
     <article className="relative overflow-hidden rounded-md border border-border bg-background transition hover:border-primary hover:shadow-soft">
       <Link href={`/product/${product.id}`} className="block cursor-pointer">
-        <PlaceholderMedia label={product.category} ratio="square" tone="purple" />
+        <PlaceholderMedia label={product.title} ratio="square" tone="clay" src={product.images[0]} />
         <div className="space-y-1 p-2">
           <h3 className="line-clamp-2 min-h-10 text-sm font-semibold">{product.title}</h3>
-          <p className="text-sm font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</p>
+          <p className="text-sm font-bold text-primary">{"\u20B9"}{product.price.toLocaleString("en-IN")}</p>
           <p className="truncate text-xs text-textSecondary">{artisan.name}</p>
           <div className="flex items-center gap-1 text-xs text-textSecondary">
             <Star className="h-3.5 w-3.5 fill-warning text-warning" />
@@ -79,3 +79,4 @@ export default function ProductCard({ product, artisan, variant = "grid", status
     </article>
   );
 }
+

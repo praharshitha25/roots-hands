@@ -20,8 +20,10 @@ export function getOrderStatusLabel(status: Order["status"]): string {
     ordered: "Ordered",
     being_made: "Being Made",
     packed: "Packed",
+    ready_for_pickup: "Ready for Pickup",
     out_for_delivery: "Out for Delivery",
     delivered: "Delivered",
+    completed: "Completed",
   };
 
   return labels[status];

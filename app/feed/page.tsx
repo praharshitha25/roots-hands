@@ -1,8 +1,8 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, Heart, MessageCircle, MoreHorizontal, Play, Plus, Send, ShoppingBag } from "lucide-react";
+import { ArrowDown, ArrowLeftRight, ArrowUp, Bell, Heart, MessageCircle, MoreHorizontal, Play, Plus, Send, ShoppingBag } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import AvatarBubble from "@/components/AvatarBubble";
 import CraftLogo from "@/components/CraftLogo";
@@ -33,6 +33,9 @@ export default function FeedPage() {
       </header>
 
       <section className="border-b border-border px-4 py-4">
+        <div className="mb-3 flex items-center justify-end gap-1 text-xs font-semibold text-honeyBrown">
+          <ArrowLeftRight className="h-4 w-4" /> Swipe stories sideways
+        </div>
         <div className="no-scrollbar flex gap-4 overflow-x-auto">
           <button type="button" onClick={() => setActiveTab("Following")} className="w-16 shrink-0 cursor-pointer text-center transition hover:opacity-80">
             <div className="relative mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primaryLight text-primary">
@@ -70,15 +73,15 @@ export default function FeedPage() {
             const seatsLeft = workshop.totalSeats - workshop.bookedSeats;
             return (
               <article key={workshop.id} className="overflow-hidden rounded-md border border-border bg-background">
-                <PlaceholderMedia label={workshop.title} ratio="wide" tone="green" />
+                <PlaceholderMedia label={workshop.title} ratio="wide" tone="green" src={workshop.image} />
                 <div className="space-y-2 p-3">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="line-clamp-2 text-sm font-bold text-textPrimary">{workshop.title}</h3>
                     <span className="shrink-0 rounded-full bg-primaryLight px-2 py-1 text-[10px] font-semibold text-primary">{seatsLeft} left</span>
                   </div>
-                  <p className="text-xs text-textSecondary">{workshop.date} • {workshop.time}</p>
-                  <p className="text-sm font-bold text-primary">₹{workshop.price.toLocaleString("en-IN")}</p>
-                  <button type="button" onClick={() => router.push("/checkout")} className="w-full cursor-pointer rounded-md bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-violet-700">
+                  <p className="text-xs text-textSecondary">{workshop.date} {"\u2022"} {workshop.time}</p>
+                  <p className="text-sm font-bold text-primary">{"\u20B9"}{workshop.price.toLocaleString("en-IN")}</p>
+                  <button type="button" onClick={() => router.push("/checkout")} className="w-full cursor-pointer rounded-md bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-honeyBrown">
                     Book Seat
                   </button>
                 </div>
@@ -120,12 +123,12 @@ export default function FeedPage() {
             <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" />
             <div className="flex gap-3">
               <button type="button" onClick={() => router.push(`/product/${sheetProduct.id}`)} className="h-20 w-20 shrink-0 cursor-pointer overflow-hidden rounded-md text-left">
-                <PlaceholderMedia label={sheetProduct.category} ratio="square" tone="purple" />
+                <PlaceholderMedia label={sheetProduct.title} ratio="square" tone="clay" src={sheetProduct.images[0]} />
               </button>
               <div className="min-w-0 flex-1">
                 <button type="button" onClick={() => router.push(`/product/${sheetProduct.id}`)} className="text-left text-base font-bold text-textPrimary hover:text-primary">{sheetProduct.title}</button>
-                <p className="mt-1 text-lg font-bold text-primary">₹{sheetProduct.price.toLocaleString("en-IN")}</p>
-                <button type="button" onClick={() => router.push("/checkout")} className="mt-3 w-full cursor-pointer rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-700">
+                <p className="mt-1 text-lg font-bold text-primary">{"\u20B9"}{sheetProduct.price.toLocaleString("en-IN")}</p>
+                <button type="button" onClick={() => router.push("/checkout")} className="mt-3 w-full cursor-pointer rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-honeyBrown">
                   Buy Now
                 </button>
               </div>
@@ -166,13 +169,20 @@ function PostCard({ post, artisanName, artisanAvatar, liked, expanded, onLike, o
         </button>
       </div>
       <div className="relative">
-        <PlaceholderMedia label={post.mediaType === "reel" ? "Craft Reel" : "Handmade Craft"} ratio="video" tone="amber" />
+        <PlaceholderMedia label={post.mediaType === "reel" ? "Craft Reel" : "Handmade Craft"} ratio="video" tone="amber" src={post.thumbnail} />
         {post.mediaType === "reel" ? (
+          <>
+          <div className="absolute right-3 top-3 flex flex-col items-center gap-1 rounded-full bg-white/85 px-2 py-2 text-primary shadow-sm">
+            <ArrowUp className="h-4 w-4" />
+            <span className="text-[10px] font-bold leading-none">Swipe</span>
+            <ArrowDown className="h-4 w-4" />
+          </div>
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/85 text-primary">
               <Play className="h-7 w-7 fill-primary" />
             </div>
           </div>
+          </>
         ) : null}
       </div>
       <div className="space-y-3 px-4 py-3">
@@ -191,8 +201,8 @@ function PostCard({ post, artisanName, artisanAvatar, liked, expanded, onLike, o
             </button>
           </div>
           {post.taggedProducts.length > 0 ? (
-            <button type="button" onClick={onShop} className="flex cursor-pointer items-center gap-1 rounded-full bg-primaryLight px-3 py-1 text-xs font-semibold text-primary transition hover:bg-violet-200">
-              <ShoppingBag className="h-3.5 w-3.5" /> 🏷 Tap to shop
+            <button type="button" onClick={onShop} className="flex cursor-pointer items-center gap-1 rounded-full bg-primaryLight px-3 py-1 text-xs font-semibold text-primary transition hover:bg-sandBrown">
+              <ShoppingBag className="h-3.5 w-3.5" /> ?? Tap to shop
             </button>
           ) : null}
         </div>
@@ -204,6 +214,7 @@ function PostCard({ post, artisanName, artisanAvatar, liked, expanded, onLike, o
     </article>
   );
 }
+
 
 
 

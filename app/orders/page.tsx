@@ -1,32 +1,40 @@
-﻿"use client";
+"use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { MapPin, PackageCheck, ShieldCheck, Truck } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import OrderStatusStepper from "@/components/OrderStatusStepper";
 import ToastNotification from "@/components/ToastNotification";
-import { orderFilters, orders, type Order } from "@/lib/mockData";
+import { orderFilters, orders as seededOrders, type Order } from "@/lib/mockData";
 import { getOrderStatusLabel } from "@/lib/helpers";
+import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
+import { subscribeSmartOrders } from "@/lib/orderStore";
 
 const statusTone: Record<Order["status"], string> = {
   ordered: "bg-primaryLight text-primary",
-  being_made: "bg-blue-100 text-blue-700",
-  packed: "bg-yellow-100 text-yellow-700",
-  out_for_delivery: "bg-orange-100 text-orange-700",
+  being_made: "bg-creamBrown text-honeyBrown",
+  packed: "bg-sandBrown/60 text-textPrimary",
+  ready_for_pickup: "bg-primaryLight text-honeyBrown",
+  out_for_delivery: "bg-caramel/15 text-honeyBrown",
   delivered: "bg-emerald-100 text-success",
+  completed: "bg-emerald-100 text-success",
 };
 
 export default function OrdersPage() {
   const [filter, setFilter] = useState<string>("All");
   const [toast, setToast] = useState<string>("");
+  const [items, setItems] = useState<Order[]>(seededOrders);
+
+  useEffect(() => {
+    const unsubscribe = subscribeSmartOrders(setItems, () => setToast("Showing seeded orders while Firestore is unavailable"));
+    return () => unsubscribe();
+  }, []);
+
   const filteredOrders = useMemo(() => {
-    if (filter === "Completed") {
-      return orders.filter((order) => order.status === "delivered");
-    }
-    if (filter === "Active") {
-      return orders.filter((order) => order.status !== "delivered");
-    }
-    return orders;
-  }, [filter]);
+    if (filter === "Completed") return items.filter((order) => order.status === "delivered" || order.status === "completed");
+    if (filter === "Active") return items.filter((order) => order.status !== "delivered" && order.status !== "completed");
+    return items;
+  }, [filter, items]);
 
   return (
     <AppShell>
@@ -34,14 +42,7 @@ export default function OrdersPage() {
         <h1 className="text-2xl font-bold text-textPrimary">My Orders</h1>
         <div className="mt-4 grid grid-cols-3 rounded-md bg-surface p-1">
           {orderFilters.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setFilter(item)}
-              className={`cursor-pointer rounded-md px-3 py-2 text-sm font-semibold transition hover:bg-primaryLight ${
-                filter === item ? "bg-background text-primary shadow-sm" : "text-textSecondary"
-              }`}
-            >
+            <button key={item} type="button" onClick={() => setFilter(item)} className={`cursor-pointer rounded-md px-3 py-2 text-sm font-semibold transition hover:bg-primaryLight ${filter === item ? "bg-background text-primary shadow-sm" : "text-textSecondary"}`}>
               {item}
             </button>
           ))}
@@ -55,13 +56,14 @@ export default function OrdersPage() {
               <div className="min-w-0">
                 <h2 className="line-clamp-2 font-bold text-textPrimary">{order.productName}</h2>
                 <p className="mt-1 text-sm text-textSecondary">{order.artisanName}</p>
-                <p className="mt-2 text-xs text-textSecondary">{order.id} • {order.createdAt}</p>
+                <p className="mt-2 text-xs text-textSecondary">{order.id} {"\u2022"} {order.createdAt}</p>
               </div>
-              <span className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-bold ${statusTone[order.status]}`}>
-                {getOrderStatusLabel(order.status)}
-              </span>
+              <span className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-bold ${statusTone[order.status]}`}>{getOrderStatusLabel(order.status)}</span>
             </div>
-            <OrderStatusStepper status={order.status} />
+
+            <OrderStatusStepper status={order.status} deliveryType={order.deliveryType} />
+            <LogisticsDetails order={order} />
+
             <button type="button" onClick={() => setToast(`${order.id} details opened`)} className="mt-4 w-full cursor-pointer rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary transition hover:bg-primaryLight">
               View Details
             </button>
@@ -71,4 +73,30 @@ export default function OrdersPage() {
       {toast ? <ToastNotification message={toast} onDismiss={() => setToast("")} /> : null}
     </AppShell>
   );
+}
+
+function LogisticsDetails({ order }: { order: Order }) {
+  if (isPickupOrder(order)) {
+    return (
+      <div className="mt-4 rounded-md border border-honeyBrown/20 bg-primaryLight p-3 text-sm">
+        <p className="flex items-center gap-2 font-bold text-textPrimary"><ShieldCheck className="h-4 w-4 text-primary" /> Click & Collect</p>
+        <p className="mt-2 text-textSecondary"><MapPin className="mr-1 inline h-4 w-4 text-primary" /> {order.pickupAddress}</p>
+        <p className="mt-1 text-xs text-textSecondary">Coordinates: {order.pickupCoordinates}</p>
+        {order.status === "ready_for_pickup" || order.status === "completed" ? <p className="mt-2 font-bold tracking-[0.25em] text-textPrimary">PIN {order.pickupPin}</p> : <p className="mt-2 text-textSecondary">Pickup PIN appears when the order is ready.</p>}
+      </div>
+    );
+  }
+
+  if (isDeliveryOrder(order)) {
+    const packedOrLater = ["packed", "out_for_delivery", "delivered"].includes(order.status);
+    return (
+      <div className="mt-4 rounded-md border border-border bg-surface p-3 text-sm">
+        <p className="flex items-center gap-2 font-bold text-textPrimary"><Truck className="h-4 w-4 text-primary" /> Hyperlocal Delivery</p>
+        <p className="mt-2 text-textSecondary">Distance: {order.deliveryDistanceKm?.toFixed(1) ?? "--"} km {"\u2022"} Fee: {"\u20B9"}{order.deliveryFee ?? 0}</p>
+        <p className="mt-1 text-textSecondary">{packedOrLater ? `Partner Assigned: ${getDeliveryPartner(order.id)}` : "A local delivery partner will be assigned once your order is marked Packed."}</p>
+      </div>
+    );
+  }
+
+  return <p className="mt-4 text-sm text-textSecondary"><PackageCheck className="mr-1 inline h-4 w-4" /> Standard order flow</p>;
 }

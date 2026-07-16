@@ -1,4 +1,4 @@
-﻿import AppShell from "@/components/AppShell";
+import AppShell from "@/components/AppShell";
 import ProductCard from "@/components/ProductCard";
 import { artisans, products } from "@/lib/mockData";
 import { findArtisan } from "@/lib/helpers";
@@ -21,6 +21,7 @@ export default function FavoritesPage() {
     </AppShell>
   );
 }
+
 
 
 

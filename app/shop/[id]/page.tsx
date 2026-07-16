@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useMemo, useState } from "react";
 import { BadgeCheck, MapPin, MessageCircle, MoreHorizontal, Share2 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
@@ -45,7 +45,7 @@ export default function ShopPage() {
     return (
         <AppShell>
             <div className="relative">
-                <PlaceholderMedia label={`${artisan.shopName} • ${artisan.craftType}`} ratio="wide" tone="purple" />
+                <PlaceholderMedia label={`${artisan.shopName} \u2022 ${artisan.craftType}`} ratio="wide" tone="clay" src={artisan.avatar} />
                 <div className="absolute -bottom-8 left-4 rounded-full border-4 border-white">
                     <AvatarBubble initials={artisan.avatar} size="lg" />
                 </div>
@@ -58,7 +58,7 @@ export default function ShopPage() {
                             {artisan.name}
                             {artisan.isVerified ? <BadgeCheck className="h-5 w-5 fill-primary text-white" /> : null}
                         </h1>
-                        <p className="text-sm text-textSecondary">{artisan.craftType} • {artisan.city}</p>
+                        <p className="text-sm text-textSecondary">{artisan.craftType} {"\u2022"} {artisan.city}</p>
                     </div>
                     <div className="flex gap-1">
                         <button onClick={() => setToast("Shop link ready to share")} className="cursor-pointer rounded-full p-2 hover:bg-primaryLight hover:text-primary">
@@ -77,7 +77,7 @@ export default function ShopPage() {
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                    <button onClick={() => setFollowing((value) => !value)} className={`cursor-pointer rounded-md py-2.5 font-semibold transition ${following ? "border border-primary bg-primaryLight text-primary" : "bg-primary text-white hover:bg-violet-700"}`}>
+                    <button onClick={() => setFollowing((value) => !value)} className={`cursor-pointer rounded-md py-2.5 font-semibold transition ${following ? "border border-primary bg-primaryLight text-primary" : "bg-primary text-white hover:bg-honeyBrown"}`}>
                         {following ? "Following" : "Follow"}
                     </button>
                     <button onClick={() => setToast("Coming soon")} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-border font-semibold hover:border-primary hover:bg-primaryLight">
@@ -98,7 +98,7 @@ export default function ShopPage() {
             {tab === "Posts" ? (
                 <section className="grid grid-cols-3 gap-1 p-1 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 lg:gap-2 lg:p-4">
                     {(shopPosts.length ? shopPosts : posts.slice(0, 6)).map((post, index) => (
-                        <PlaceholderMedia key={`${post.id}-${index}`} label={post.mediaType} ratio="square" tone={index % 2 ? "amber" : "rose"} />
+                        <PlaceholderMedia key={`${post.id}-${index}`} label={post.mediaType} ratio="square" tone={index % 2 ? "amber" : "rose"} src={post.thumbnail} />
                     ))}
                 </section>
             ) : null}
@@ -156,6 +156,7 @@ function Stat({ value, label }: { value: string; label: string }) {
         </div>
     );
 }
+
 
 
 

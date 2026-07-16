@@ -1,4 +1,4 @@
-﻿import {
+import {
   Bell,
   Boxes,
   CalendarDays,
@@ -32,6 +32,8 @@ export interface Artisan {
   posts: number;
   isVerified: boolean;
   craftType: CraftType;
+  workshopAddress?: string;
+  coordinates?: string;
 }
 
 export interface Product {
@@ -51,6 +53,9 @@ export interface Product {
   stock: number;
   rating: number;
   reviewCount: number;
+  reelUrl?: string;
+  reelName?: string;
+  reelPoster?: string;
   isPublished?: boolean;
 }
 
@@ -85,8 +90,8 @@ export interface Order {
   id: string;
   productId: string;
   artisanId: string;
-  status: "ordered" | "being_made" | "packed" | "out_for_delivery" | "delivered";
-  deliveryType: string;
+  status: "ordered" | "being_made" | "packed" | "ready_for_pickup" | "out_for_delivery" | "delivered" | "completed";
+  deliveryType: "Hyperlocal Delivery" | "Hyper-local delivery" | "Click & Collect";
   totalAmount: number;
   createdAt: string;
   productName: string;
@@ -94,6 +99,11 @@ export interface Order {
   buyerName?: string;
   buyerPhone?: string;
   quantity?: number;
+  deliveryDistanceKm?: number;
+  deliveryFee?: number;
+  pickupPin?: string;
+  pickupAddress?: string;
+  pickupCoordinates?: string;
 }
 
 export interface NavItem {
@@ -105,7 +115,6 @@ export interface NavItem {
 export interface CheckoutAddress {
   id: string;
   label: string;
-  name: string;
   address: string;
   phone: string;
 }
@@ -170,13 +179,15 @@ export const artisans: Artisan[] = [
     shopName: "Mitti Mahal",
     city: "Jaipur",
     state: "Rajasthan",
-    avatar: "MK",
+    avatar: "https://loremflickr.com/480/480/craftsman,pottery?lock=1",
     bio: "Third-generation potter making hand-thrown pieces with natural mineral glazes.",
     followers: 12800,
     following: 142,
     posts: 86,
     isVerified: true,
     craftType: "Pottery",
+    workshopAddress: "Mitti Mahal, Civil Lines, Jaipur, Rajasthan 302006",
+    coordinates: "26.9124, 75.7873",
   },
   {
     id: "a2",
@@ -184,13 +195,15 @@ export const artisans: Artisan[] = [
     shopName: "Banaras Looms",
     city: "Varanasi",
     state: "Uttar Pradesh",
-    avatar: "RA",
+    avatar: "https://loremflickr.com/480/480/craftsman,handloom?lock=2",
     bio: "Silk and cotton weaver preserving Banarasi handloom patterns.",
     followers: 9400,
     following: 98,
     posts: 64,
     isVerified: true,
     craftType: "Handloom Weaving",
+    workshopAddress: "Banaras Looms, Godowlia, Varanasi, Uttar Pradesh 221001",
+    coordinates: "25.3176, 82.9739",
   },
   {
     id: "a3",
@@ -198,13 +211,15 @@ export const artisans: Artisan[] = [
     shopName: "Bagru Blocks",
     city: "Bagru",
     state: "Rajasthan",
-    avatar: "KC",
+    avatar: "https://loremflickr.com/480/480/craftsman,textile?lock=3",
     bio: "Natural dye block printer working with teak blocks and river-washed cotton.",
     followers: 7600,
     following: 121,
     posts: 73,
     isVerified: true,
     craftType: "Block Printing",
+    workshopAddress: "Bagru Blocks Courtyard, Bagru, Rajasthan 303007",
+    coordinates: "26.8099, 75.5456",
   },
   {
     id: "a4",
@@ -212,13 +227,15 @@ export const artisans: Artisan[] = [
     shopName: "Mithila Lines",
     city: "Madhubani",
     state: "Bihar",
-    avatar: "SJ",
+    avatar: "https://loremflickr.com/480/480/craftsman,artist?lock=4",
     bio: "Madhubani painter documenting ritual motifs, fish, lotus, and village stories.",
     followers: 15100,
     following: 173,
     posts: 112,
     isVerified: true,
     craftType: "Madhubani Painting",
+    workshopAddress: "Mithila Lines Studio, Madhubani, Bihar 847211",
+    coordinates: "26.3469, 86.0715",
   },
   {
     id: "a5",
@@ -226,13 +243,15 @@ export const artisans: Artisan[] = [
     shopName: "Green Cane Studio",
     city: "Gangtok",
     state: "Sikkim",
-    avatar: "TL",
+    avatar: "https://loremflickr.com/480/480/craftsman,basket?lock=5",
     bio: "Bamboo craftsperson shaping baskets and homeware from sustainably harvested cane.",
     followers: 5200,
     following: 88,
     posts: 41,
     isVerified: false,
     craftType: "Bamboo Craft",
+    workshopAddress: "Green Cane Studio, MG Marg, Gangtok, Sikkim 737101",
+    coordinates: "27.3314, 88.6138",
   },
   {
     id: "a6",
@@ -240,13 +259,15 @@ export const artisans: Artisan[] = [
     shopName: "Kutch Hideworks",
     city: "Bhuj",
     state: "Gujarat",
-    avatar: "IQ",
+    avatar: "https://loremflickr.com/480/480/craftsman,handicraft?lock=6",
     bio: "Leather artisan making hand-stitched bags with mirrorwork and vegetable tanning.",
     followers: 6800,
     following: 134,
     posts: 58,
     isVerified: false,
     craftType: "Leather Work",
+    workshopAddress: "Kutch Hideworks, Bhuj, Gujarat 370001",
+    coordinates: "23.2420, 69.6669",
   },
 ];
 
@@ -258,7 +279,7 @@ export let products: Product[] = [
     price: 1890,
     compareAtPrice: 2290,
     description: "A hand-thrown terracotta vase finished with signature Jaipur blue glaze and a soft matte sheen.",
-    images: ["vase-blue-1", "vase-blue-2", "vase-blue-3"],
+    images: ["https://loremflickr.com/640/640/pottery?lock=7", "https://loremflickr.com/640/640/pottery?lock=8", "https://loremflickr.com/640/640/pottery?lock=9"],
     category: "Vases",
     materials: ["Terracotta", "Mineral glaze", "Natural clay"],
     heritage_info:
@@ -269,6 +290,9 @@ export let products: Product[] = [
     stock: 8,
     rating: 4.8,
     reviewCount: 124,
+    reelUrl: "https://videos.pexels.com/video-files/3129957/3129957-uhd_2560_1440_25fps.mp4",
+    reelPoster: "https://loremflickr.com/640/360/artisan,craft?lock=77",
+    reelName: "pottery-wheel-stock.mp4",
     isPublished: true,
   },
   {
@@ -277,7 +301,7 @@ export let products: Product[] = [
     title: "Marigold Table Vase",
     price: 1450,
     description: "A compact tabletop vase painted with marigold motifs inspired by temple offerings.",
-    images: ["vase-marigold-1", "vase-marigold-2", "vase-marigold-3"],
+    images: ["https://loremflickr.com/640/640/ceramics?lock=10", "https://loremflickr.com/640/640/ceramics?lock=11", "https://loremflickr.com/640/640/ceramics?lock=12"],
     category: "Vases",
     materials: ["Clay", "Lead-free glaze"],
     heritage_info:
@@ -297,7 +321,7 @@ export let products: Product[] = [
     price: 1680,
     compareAtPrice: 1980,
     description: "A shallow serving bowl shaped on the wheel with a soft ivory finish and a subtle moonlit sheen.",
-    images: ["bowl-ivory-1", "bowl-ivory-2", "bowl-ivory-3"],
+    images: ["https://loremflickr.com/640/640/pottery?lock=13", "https://loremflickr.com/640/640/pottery?lock=14", "https://loremflickr.com/640/640/pottery?lock=15"],
     category: "Serveware",
     materials: ["Terracotta", "Stoneware glaze"],
     heritage_info: "The bowl reflects the calm symmetry of Jaipur pottery forms used for ritual tea service.",
@@ -316,7 +340,7 @@ export let products: Product[] = [
     price: 2490,
     compareAtPrice: 2990,
     description: "A soft cotton-silk stole with a handwoven zari border inspired by old Banaras motifs.",
-    images: ["stole-silk-1", "stole-silk-2", "stole-silk-3"],
+    images: ["https://loremflickr.com/640/640/saree?lock=16", "https://loremflickr.com/640/640/saree?lock=17", "https://loremflickr.com/640/640/saree?lock=18"],
     category: "Stoles",
     materials: ["Cotton silk", "Zari thread"],
     heritage_info:
@@ -327,6 +351,9 @@ export let products: Product[] = [
     stock: 6,
     rating: 4.9,
     reviewCount: 156,
+    reelUrl: "https://videos.pexels.com/video-files/6151238/6151238-hd_1920_1080_30fps.mp4",
+    reelPoster: "https://loremflickr.com/640/360/artisan,craft?lock=78",
+    reelName: "handloom-weaving-stock.mp4",
     isPublished: true,
   },
   {
@@ -335,7 +362,7 @@ export let products: Product[] = [
     title: "Indigo Handloom Stole",
     price: 1990,
     description: "A lightweight stole dyed with natural indigo and woven with a traditional extra-weft pattern.",
-    images: ["stole-indigo-1", "stole-indigo-2", "stole-indigo-3"],
+    images: ["https://loremflickr.com/640/640/handloom?lock=19", "https://loremflickr.com/640/640/handloom?lock=20", "https://loremflickr.com/640/640/handloom?lock=21"],
     category: "Stoles",
     materials: ["Organic cotton", "Natural indigo"],
     heritage_info:
@@ -355,7 +382,7 @@ export let products: Product[] = [
     price: 2190,
     compareAtPrice: 2590,
     description: "A festive dupatta with a narrow woven border and dry-finish cotton texture.",
-    images: ["dupatta-saffron-1", "dupatta-saffron-2", "dupatta-saffron-3"],
+    images: ["https://loremflickr.com/640/640/textile?lock=22", "https://loremflickr.com/640/640/textile?lock=23", "https://loremflickr.com/640/640/textile?lock=24"],
     category: "Dupattas",
     materials: ["Cotton", "Zari"],
     heritage_info: "The motifs echo zari work once prized in courtly Banaras dressing traditions.",
@@ -373,7 +400,7 @@ export let products: Product[] = [
     title: "Bagru Block Print Wall Art",
     price: 1280,
     description: "A hand-printed wall panel made with teak blocks and natural dyes.",
-    images: ["wall-bagru-1", "wall-bagru-2", "wall-bagru-3"],
+    images: ["https://loremflickr.com/640/640/textile?lock=25", "https://loremflickr.com/640/640/textile?lock=26", "https://loremflickr.com/640/640/textile?lock=27"],
     category: "Wall Art",
     materials: ["Cotton canvas", "Natural dye", "Teak block print"],
     heritage_info:
@@ -384,6 +411,9 @@ export let products: Product[] = [
     stock: 15,
     rating: 4.5,
     reviewCount: 61,
+    reelUrl: "https://videos.pexels.com/video-files/5889746/5889746-hd_720_1280_25fps.mp4",
+    reelPoster: "https://loremflickr.com/640/360/artisan,craft?lock=79",
+    reelName: "block-print-stock.mp4",
     isPublished: true,
   },
   {
@@ -392,7 +422,7 @@ export let products: Product[] = [
     title: "Madder Red Block Print Tote",
     price: 980,
     description: "A sturdy everyday tote printed in Bagru with madder red and black blocks.",
-    images: ["bag-block-1", "bag-block-2", "bag-block-3"],
+    images: ["https://loremflickr.com/640/640/handicraft?lock=28", "https://loremflickr.com/640/640/handicraft?lock=29", "https://loremflickr.com/640/640/handicraft?lock=30"],
     category: "Bags",
     materials: ["Cotton", "Madder dye", "Wood block print"],
     heritage_info:
@@ -412,7 +442,7 @@ export let products: Product[] = [
     price: 1470,
     compareAtPrice: 1790,
     description: "A pair of block-printed cushion covers with a soft hand-feel and earthy palette.",
-    images: ["cushion-bagru-1", "cushion-bagru-2", "cushion-bagru-3"],
+    images: ["https://loremflickr.com/640/640/textile?lock=31", "https://loremflickr.com/640/640/textile?lock=32", "https://loremflickr.com/640/640/textile?lock=33"],
     category: "Home Textiles",
     materials: ["Cotton", "Natural dye"],
     heritage_info: "The pattern is adapted from the repeated floral motifs used in Bagru homespun textiles.",
@@ -430,7 +460,7 @@ export let products: Product[] = [
     title: "Madhubani Fish Painting",
     price: 3200,
     description: "A vibrant fish painting rendered with dense linework and natural pigments.",
-    images: ["painting-fish-1", "painting-fish-2", "painting-fish-3"],
+    images: ["https://loremflickr.com/640/640/handicraft?lock=34", "https://loremflickr.com/640/640/handicraft?lock=35", "https://loremflickr.com/640/640/handicraft?lock=36"],
     category: "Paintings",
     materials: ["Handmade paper", "Natural pigment", "Ink"],
     heritage_info:
@@ -441,6 +471,9 @@ export let products: Product[] = [
     stock: 4,
     rating: 4.9,
     reviewCount: 112,
+    reelUrl: "https://videos.pexels.com/video-files/5946371/5946371-uhd_2560_1440_30fps.mp4",
+    reelPoster: "https://loremflickr.com/640/360/artisan,craft?lock=80",
+    reelName: "painting-craft-stock.mp4",
     isPublished: true,
   },
   {
@@ -449,7 +482,7 @@ export let products: Product[] = [
     title: "Tree of Life Wall Painting",
     price: 4100,
     description: "A large-format Mithila painting with the symbolic tree of life at its center.",
-    images: ["painting-tree-1", "painting-tree-2", "painting-tree-3"],
+    images: ["https://loremflickr.com/640/640/artisan?lock=37", "https://loremflickr.com/640/640/artisan?lock=38", "https://loremflickr.com/640/640/artisan?lock=39"],
     category: "Paintings",
     materials: ["Lokta paper", "Vegetable pigment"],
     heritage_info:
@@ -469,7 +502,7 @@ export let products: Product[] = [
     price: 1850,
     compareAtPrice: 2200,
     description: "A bold mandala poster printed on handmade paper with botanical contour lines.",
-    images: ["poster-lotus-1", "poster-lotus-2", "poster-lotus-3"],
+    images: ["https://loremflickr.com/640/640/craft?lock=40", "https://loremflickr.com/640/640/craft?lock=41", "https://loremflickr.com/640/640/craft?lock=42"],
     category: "Prints",
     materials: ["Handmade paper", "Natural ink"],
     heritage_info: "The lotus motif is a Mithila emblem of purity, renewal, and ceremonial celebration.",
@@ -487,7 +520,7 @@ export let products: Product[] = [
     title: "Handwoven Bamboo Basket",
     price: 1190,
     description: "A practical basket woven from bamboo strips and finished with a reinforced rim.",
-    images: ["basket-cane-1", "basket-cane-2", "basket-cane-3"],
+    images: ["https://loremflickr.com/640/640/basketweaving?lock=43", "https://loremflickr.com/640/640/basketweaving?lock=44", "https://loremflickr.com/640/640/basketweaving?lock=45"],
     category: "Baskets",
     materials: ["Bamboo", "Cane binding"],
     heritage_info:
@@ -498,6 +531,9 @@ export let products: Product[] = [
     stock: 18,
     rating: 4.6,
     reviewCount: 58,
+    reelUrl: "https://videos.pexels.com/video-files/7234993/7234993-hd_1920_1080_30fps.mp4",
+    reelPoster: "https://loremflickr.com/640/360/artisan,craft?lock=81",
+    reelName: "bamboo-craft-stock.mp4",
     isPublished: true,
   },
   {
@@ -506,7 +542,7 @@ export let products: Product[] = [
     title: "Cane Storage Hamper",
     price: 2250,
     description: "A roomy cane hamper designed for organizing linens or pantry staples.",
-    images: ["basket-hamper-1", "basket-hamper-2", "basket-hamper-3"],
+    images: ["https://loremflickr.com/640/640/basket?lock=46", "https://loremflickr.com/640/640/basket?lock=47", "https://loremflickr.com/640/640/basket?lock=48"],
     category: "Baskets",
     materials: ["Cane", "Bamboo", "Cotton liner"],
     heritage_info:
@@ -526,7 +562,7 @@ export let products: Product[] = [
     price: 1490,
     compareAtPrice: 1790,
     description: "A compact bamboo planter stand that brings warmth to indoor plant corners.",
-    images: ["planter-bamboo-1", "planter-bamboo-2", "planter-bamboo-3"],
+    images: ["https://loremflickr.com/640/640/basketweaving?lock=49", "https://loremflickr.com/640/640/basketweaving?lock=50", "https://loremflickr.com/640/640/basketweaving?lock=51"],
     category: "Homeware",
     materials: ["Bamboo", "Natural rope"],
     heritage_info: "The stand uses lightweight split-bamboo weaving seen in highland homes across the region.",
@@ -544,7 +580,7 @@ export let products: Product[] = [
     title: "Kutch Leather Sling Bag",
     price: 2890,
     description: "A durable everyday sling bag stitched by hand and decorated with mirrorwork.",
-    images: ["bag-leather-1", "bag-leather-2", "bag-leather-3"],
+    images: ["https://loremflickr.com/640/640/handicraft?lock=52", "https://loremflickr.com/640/640/handicraft?lock=53", "https://loremflickr.com/640/640/handicraft?lock=54"],
     category: "Bags",
     materials: ["Vegetable-tanned leather", "Cotton thread", "Mirrorwork"],
     heritage_info:
@@ -555,6 +591,9 @@ export let products: Product[] = [
     stock: 10,
     rating: 4.8,
     reviewCount: 81,
+    reelUrl: "https://videos.pexels.com/video-files/4823674/4823674-uhd_3840_2160_30fps.mp4",
+    reelPoster: "https://loremflickr.com/640/360/artisan,craft?lock=82",
+    reelName: "leather-craft-stock.mp4",
     isPublished: true,
   },
   {
@@ -563,7 +602,7 @@ export let products: Product[] = [
     title: "Embossed Leather Journal",
     price: 1350,
     description: "A handcrafted journal with embossed detailing and stitched binding.",
-    images: ["journal-leather-1", "journal-leather-2", "journal-leather-3"],
+    images: ["https://loremflickr.com/640/640/craft?lock=55", "https://loremflickr.com/640/640/craft?lock=56", "https://loremflickr.com/640/640/craft?lock=57"],
     category: "Leather Work",
     materials: ["Leather", "Recycled cotton paper"],
     heritage_info:
@@ -583,7 +622,7 @@ export let products: Product[] = [
     price: 980,
     compareAtPrice: 1290,
     description: "A compact leather pouch with hand-stitched edges and a small mirrorwork accent.",
-    images: ["pouch-leather-1", "pouch-leather-2", "pouch-leather-3"],
+    images: ["https://loremflickr.com/640/640/craftsman?lock=58", "https://loremflickr.com/640/640/craftsman?lock=59", "https://loremflickr.com/640/640/craftsman?lock=60"],
     category: "Accessories",
     materials: ["Vegetable-tanned leather", "Cotton thread"],
     heritage_info: "The pouch carries the simple utility and durable finish prized in Kutch travel goods.",
@@ -638,7 +677,7 @@ export const posts: Post[] = [
     comments: 92,
     taggedProducts: ["p1"],
     createdAt: "2h",
-    thumbnail: "thumb-pottery",
+    thumbnail: "https://loremflickr.com/640/360/pottery?lock=61",
   },
   {
     id: "post2",
@@ -649,7 +688,7 @@ export const posts: Post[] = [
     comments: 61,
     taggedProducts: ["p3"],
     createdAt: "4h",
-    thumbnail: "thumb-loom",
+    thumbnail: "https://loremflickr.com/640/360/handloom?lock=62",
   },
   {
     id: "post3",
@@ -660,7 +699,7 @@ export const posts: Post[] = [
     comments: 44,
     taggedProducts: ["p6"],
     createdAt: "6h",
-    thumbnail: "thumb-block",
+    thumbnail: "https://loremflickr.com/640/360/textile?lock=63",
   },
   {
     id: "post4",
@@ -671,7 +710,7 @@ export const posts: Post[] = [
     comments: 140,
     taggedProducts: ["p7"],
     createdAt: "8h",
-    thumbnail: "thumb-paint",
+    thumbnail: "https://loremflickr.com/640/360/handicraft?lock=64",
   },
   {
     id: "post5",
@@ -682,7 +721,7 @@ export const posts: Post[] = [
     comments: 28,
     taggedProducts: ["p9"],
     createdAt: "10h",
-    thumbnail: "thumb-bamboo",
+    thumbnail: "https://loremflickr.com/640/360/basketweaving?lock=65",
   },
   {
     id: "post6",
@@ -693,7 +732,7 @@ export const posts: Post[] = [
     comments: 53,
     taggedProducts: ["p11"],
     createdAt: "12h",
-    thumbnail: "thumb-leather",
+    thumbnail: "https://loremflickr.com/640/360/craftsman?lock=66",
   },
   {
     id: "post7",
@@ -704,7 +743,7 @@ export const posts: Post[] = [
     comments: 31,
     taggedProducts: ["p2"],
     createdAt: "1d",
-    thumbnail: "thumb-marigold",
+    thumbnail: "https://loremflickr.com/640/360/ceramics?lock=67",
   },
   {
     id: "post8",
@@ -715,7 +754,7 @@ export const posts: Post[] = [
     comments: 74,
     taggedProducts: ["p4"],
     createdAt: "1d",
-    thumbnail: "thumb-indigo",
+    thumbnail: "https://loremflickr.com/640/360/saree?lock=68",
   },
   {
     id: "post9",
@@ -726,7 +765,7 @@ export const posts: Post[] = [
     comments: 25,
     taggedProducts: ["p5"],
     createdAt: "2d",
-    thumbnail: "thumb-wall",
+    thumbnail: "https://loremflickr.com/640/360/workshop?lock=69",
   },
   {
     id: "post10",
@@ -737,7 +776,7 @@ export const posts: Post[] = [
     comments: 88,
     taggedProducts: ["p8"],
     createdAt: "2d",
-    thumbnail: "thumb-tree",
+    thumbnail: "https://loremflickr.com/640/360/artisan?lock=70",
   },
 ];
 
@@ -753,7 +792,7 @@ export const workshops: Workshop[] = [
     totalSeats: 12,
     bookedSeats: 8,
     location: "Jaipur Studio",
-    image: "workshop-pottery",
+    image: "https://loremflickr.com/640/480/workshop,pottery?lock=71",
     description: "Learn centering, pulling, and shaping a small bowl on the wheel.",
   },
   {
@@ -767,7 +806,7 @@ export const workshops: Workshop[] = [
     totalSeats: 10,
     bookedSeats: 6,
     location: "Varanasi Loom Room",
-    image: "workshop-loom",
+    image: "https://loremflickr.com/640/480/workshop,handloom?lock=72",
     description: "Try a small extra-weft motif on a guided table loom.",
   },
   {
@@ -781,7 +820,7 @@ export const workshops: Workshop[] = [
     totalSeats: 16,
     bookedSeats: 11,
     location: "Bagru Courtyard",
-    image: "workshop-block",
+    image: "https://loremflickr.com/640/480/workshop,textile?lock=73",
     description: "Print a cotton scarf using natural dyes and carved wooden blocks.",
   },
   {
@@ -795,7 +834,7 @@ export const workshops: Workshop[] = [
     totalSeats: 14,
     bookedSeats: 9,
     location: "Online",
-    image: "workshop-madhubani",
+    image: "https://loremflickr.com/640/480/workshop,artisan?lock=74",
     description: "Draw fish and lotus motifs with traditional double-line detailing.",
   },
   {
@@ -809,7 +848,7 @@ export const workshops: Workshop[] = [
     totalSeats: 8,
     bookedSeats: 5,
     location: "Gangtok Craft Center",
-    image: "workshop-bamboo",
+    image: "https://loremflickr.com/640/480/workshop,basket?lock=75",
     description: "Build a small basket and learn safe bamboo strip handling.",
   },
   {
@@ -823,7 +862,7 @@ export const workshops: Workshop[] = [
     totalSeats: 10,
     bookedSeats: 4,
     location: "Bhuj Studio",
-    image: "workshop-leather",
+    image: "https://loremflickr.com/640/480/workshop,craftsman?lock=76",
     description: "Practice saddle stitch and assemble a small leather card sleeve.",
   },
 ];
@@ -834,7 +873,9 @@ export const orders: Order[] = [
     productId: "p1",
     artisanId: "a1",
     status: "ordered",
-    deliveryType: "Hyper-local delivery",
+    deliveryType: "Hyperlocal Delivery",
+    deliveryDistanceKm: 4.3,
+    deliveryFee: 65,
     totalAmount: 1955,
     createdAt: "Jun 23, 2026",
     productName: "Blue Glazed Terracotta Vase",
@@ -846,6 +887,9 @@ export const orders: Order[] = [
     artisanId: "a2",
     status: "being_made",
     deliveryType: "Click & Collect",
+    pickupPin: "7321",
+    pickupAddress: "Banaras Looms, Godowlia, Varanasi, Uttar Pradesh 221001",
+    pickupCoordinates: "25.3176, 82.9739",
     totalAmount: 2490,
     createdAt: "Jun 21, 2026",
     productName: "Banarasi Cotton Silk Stole",
@@ -856,7 +900,9 @@ export const orders: Order[] = [
     productId: "p6",
     artisanId: "a3",
     status: "packed",
-    deliveryType: "Hyper-local delivery",
+    deliveryType: "Hyperlocal Delivery",
+    deliveryDistanceKm: 6.8,
+    deliveryFee: 102,
     totalAmount: 1045,
     createdAt: "Jun 19, 2026",
     productName: "Madder Red Block Print Tote",
@@ -867,7 +913,9 @@ export const orders: Order[] = [
     productId: "p11",
     artisanId: "a6",
     status: "out_for_delivery",
-    deliveryType: "Hyper-local delivery",
+    deliveryType: "Hyperlocal Delivery",
+    deliveryDistanceKm: 2.9,
+    deliveryFee: 44,
     totalAmount: 2955,
     createdAt: "Jun 16, 2026",
     productName: "Kutch Leather Sling Bag",
@@ -877,8 +925,11 @@ export const orders: Order[] = [
     id: "ORD-2355",
     productId: "p7",
     artisanId: "a4",
-    status: "delivered",
+    status: "completed",
     deliveryType: "Click & Collect",
+    pickupPin: "8462",
+    pickupAddress: "Mithila Lines Studio, Madhubani, Bihar 847211",
+    pickupCoordinates: "26.3469, 86.0715",
     totalAmount: 3200,
     createdAt: "Jun 10, 2026",
     productName: "Madhubani Fish Painting",
@@ -903,7 +954,6 @@ export const orderFilters: string[] = ["All", "Active", "Completed"];
 export const checkoutAddress: CheckoutAddress = {
   id: "addr1",
   label: "Home",
-  name: "Ananya Rao",
   address: "42 Lotus Apartments, Indiranagar, Bengaluru, Karnataka 560038",
   phone: "+91 98765 43210",
 };
@@ -912,17 +962,17 @@ export const deliveryMethods: DeliveryMethod[] = [
   {
     id: "delivery",
     title: "Bring It to Me",
-    icon: "🛵",
-    subtitle: "Hyper-Local Delivery",
-    details: ["Distance: 5.2 km", "ETA: 45 mins", "Delivery partner: Swiggy Genie", "Delivery fee: ₹65"],
-    fee: 65,
+    icon: "Delivery",
+    subtitle: "Hyperlocal Delivery",
+    details: ["Simulated distance and fee", "Partner assigned after packing", "No live courier API"],
+    fee: 0,
   },
   {
     id: "pickup",
     title: "I'll Pick It Up",
-    icon: "🚶",
-    subtitle: "Click & Collect - Free",
-    details: ["Mitti Mahal, Civil Lines, Jaipur", "₹0 delivery charges", "Pickup PIN: 7321", "PIN valid 48 hrs"],
+    icon: "Pickup",
+    subtitle: "Click & Collect",
+    details: ["Workshop pickup", "Secure 4-digit PIN", "No delivery fee"],
     fee: 0,
   },
 ];
@@ -936,10 +986,10 @@ export const paymentOptions: PaymentOption[] = [
 
 export const orderSteps: OrderStep[] = [
   { key: "ordered", label: "Ordered" },
-  { key: "being_made", label: "Being Made 🎨" },
-  { key: "packed", label: "Packed 📦" },
-  { key: "out_for_delivery", label: "Out for Delivery 🛵" },
-  { key: "delivered", label: "Delivered 🎉" },
+  { key: "being_made", label: "Being Made" },
+  { key: "packed", label: "Packed" },
+  { key: "out_for_delivery", label: "Out for Delivery" },
+  { key: "delivered", label: "Delivered" },
 ];
 
 export const topBarActions: LucideIcon[] = [Bell];
@@ -960,13 +1010,13 @@ export const consumerReviews: Review[] = [
 export const dashboardStats = [
   { id: "today", label: "Today's Orders", value: "8", change: "+12%" },
   { id: "pending", label: "Pending Orders", value: "5", change: "+4%" },
-  { id: "earnings", label: "Total Earnings", value: "₹48.6K", change: "+18%" },
-  { id: "balance", label: "Balance", value: "₹12.4K", change: "+8%" },
+  { id: "earnings", label: "Total Earnings", value: "?48.6K", change: "+18%" },
+  { id: "balance", label: "Balance", value: "?12.4K", change: "+8%" },
 ];
 
 export const announcements: Announcement[] = [
   { id: "an1", type: "booking", title: "New workshop booking", detail: "Ananya booked 2 seats for Wheel Pottery Basics.", createdAt: "10 min" },
-  { id: "an2", type: "payout", title: "Payout initiated", detail: "₹8,450 will reach your bank account by Monday.", createdAt: "2 hr" },
+  { id: "an2", type: "payout", title: "Payout initiated", detail: "?8,450 will reach your bank account by Monday.", createdAt: "2 hr" },
   { id: "an3", type: "message", title: "New customer message", detail: "Rohan asked about custom colors for a vase.", createdAt: "4 hr" },
 ];
 
@@ -1001,5 +1051,8 @@ export const chatResponses: Record<string, string> = {
   "tell me about pottery": "Indian pottery carries regional stories in its clay, firing, and decoration. Jaipur blue pottery uses a quartz-based body and luminous glazed patterns shaped by Persian and local traditions.",
   "what's popular?": "Top 3 popular products this week: Blue Glazed Terracotta Vase, Madhubani Fish Painting, and Kutch Leather Sling Bag. Each is handmade in small batches.",
 };
+
+
+
 
 

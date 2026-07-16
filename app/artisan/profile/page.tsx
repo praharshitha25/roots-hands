@@ -1,11 +1,11 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { Bell, Building2, ChevronRight, CreditCard, KeyRound, LogOut, MapPin, Palette, Store } from "lucide-react";
 import { useRouter } from "next/navigation";
 import AppShell from "@/components/AppShell";
 import AvatarBubble from "@/components/AvatarBubble";
 import ToastNotification from "@/components/ToastNotification";
-import { artisans, products, shopSettings } from "@/lib/mockData";
+import { artisans, products } from "@/lib/mockData";
 import { useAuth } from "@/context/AuthContext";
 
 const artisanSettings = [
@@ -21,7 +21,8 @@ export default function ArtisanProfilePage() {
     const router = useRouter();
     const [toast, setToast] = useState("");
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-    const { user, signOut } = useAuth();
+    const { profile, signOut } = useAuth();
+    const profileName = profile?.name.trim() ?? "";
     const artisan = artisans[0];
 
     const handleLogout = async () => {
@@ -37,10 +38,11 @@ export default function ArtisanProfilePage() {
             <section className="p-4">
                 <article className="rounded-md border border-border bg-surface p-4">
                     <div className="flex items-center gap-3">
-                        <AvatarBubble initials={artisan.avatar} size="lg" ring />
+                        <AvatarBubble initials={getInitials(profileName)} size="lg" ring />
                         <div>
                             <h2 className="text-lg font-bold">{artisan.shopName}</h2>
-                            <p className="text-sm text-textSecondary">{artisan.craftType} • {artisan.city}</p>
+                            {profileName ? <p className="text-sm font-semibold text-textPrimary">{profileName}</p> : null}
+                            <p className="text-sm text-textSecondary">{artisan.craftType} {"\u2022"} {artisan.city}</p>
                         </div>
                     </div>
                     <div className="mt-4 grid grid-cols-3 border-t border-border pt-4 text-center">
@@ -48,7 +50,7 @@ export default function ArtisanProfilePage() {
                         <Stat value={artisan.followers.toLocaleString("en-IN")} label="Followers" />
                         <Stat value="98%" label="Positive" />
                     </div>
-                    <button onClick={() => router.push(`/shop/${artisan.id}`)} className="mt-4 w-full cursor-pointer rounded-md bg-primary py-2.5 font-semibold text-white hover:bg-violet-700">
+                    <button onClick={() => router.push(`/shop/${artisan.id}`)} className="mt-4 w-full cursor-pointer rounded-md bg-primary py-2.5 font-semibold text-white hover:bg-honeyBrown">
                         View Shop
                     </button>
                 </article>
@@ -100,6 +102,15 @@ export default function ArtisanProfilePage() {
     );
 }
 
+function getInitials(name: string) {
+    return name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase())
+        .join("");
+}
+
 function Stat({ value, label }: { value: string; label: string }) {
     return (
         <div>
@@ -108,4 +119,8 @@ function Stat({ value, label }: { value: string; label: string }) {
         </div>
     );
 }
+
+
+
+
 

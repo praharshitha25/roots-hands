@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
@@ -67,7 +67,7 @@ export default function SearchPage() {
                 </div>
                 <h2 className="mt-2 truncate text-sm font-bold text-textPrimary">{artisan.name}</h2>
                 <p className="truncate text-xs text-textSecondary">{artisan.craftType}</p>
-                <button type="button" onClick={() => setFollowingIds((current) => current.includes(artisan.id) ? current.filter((id) => id !== artisan.id) : [...current, artisan.id])} className="mt-3 w-full cursor-pointer rounded-md bg-primaryLight px-3 py-2 text-xs font-semibold text-primary transition hover:bg-violet-200">
+                <button type="button" onClick={() => setFollowingIds((current) => current.includes(artisan.id) ? current.filter((id) => id !== artisan.id) : [...current, artisan.id])} className="mt-3 w-full cursor-pointer rounded-md bg-primaryLight px-3 py-2 text-xs font-semibold text-primary transition hover:bg-sandBrown">
                   {followingIds.includes(artisan.id) ? "Following" : "Follow"}
                 </button>
               </article>
@@ -88,6 +88,7 @@ export default function SearchPage() {
     </AppShell>
   );
 }
+
 
 
 

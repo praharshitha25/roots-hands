@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { ChevronRight, HelpCircle, LogOut, Mail, Settings, ShieldCheck, Star } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -21,7 +21,9 @@ export default function ProfilePage() {
     const [tab, setTab] = useState("Favorites");
     const [toast, setToast] = useState("");
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
-    const { user, signOut } = useAuth();
+    const { user, profile, signOut } = useAuth();
+    const profileName = profile?.name.trim() ?? "";
+    const profileEmail = profile?.email ?? user?.email ?? "";
 
     const handleLogout = async () => {
         await signOut();
@@ -33,13 +35,13 @@ export default function ProfilePage() {
             <header className="p-5 text-center">
                 <div className="flex justify-center">
                     <div className="scale-125">
-                        <AvatarBubble initials="AR" size="lg" ring />
+                        <AvatarBubble initials={getInitials(profileName)} size="lg" ring />
                     </div>
                 </div>
-                <h1 className="mt-5 text-2xl font-bold">{user?.displayName ?? "Ananya Rao"}</h1>
+                <h1 className="mt-5 text-2xl font-bold">{profileName}</h1>
                 <p className="mt-1 flex items-center justify-center gap-1 text-sm text-textSecondary">
                     <Mail className="h-4 w-4" />
-                    {user?.email ?? "ananya@example.com"}
+                    {profileEmail}
                 </p>
                 <div className="mt-5 grid grid-cols-3 border-y border-border py-4">
                     <Stat value="5" label="Orders" />
@@ -129,6 +131,15 @@ export default function ProfilePage() {
     );
 }
 
+function getInitials(name: string) {
+    return name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase())
+        .join("");
+}
+
 function Stat({ value, label }: { value: string; label: string }) {
     return (
         <div>
@@ -137,6 +148,9 @@ function Stat({ value, label }: { value: string; label: string }) {
         </div>
     );
 }
+
+
+
 
 
 

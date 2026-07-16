@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -34,7 +34,7 @@ export default function ProductPage() {
       <AppShell>
         <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 p-6 text-center">
           <h1 className="text-xl font-bold text-textPrimary">Product not found</h1>
-          <button type="button" onClick={() => router.push("/search")} className="cursor-pointer rounded-md bg-primary px-4 py-2 font-semibold text-white transition hover:bg-violet-700">
+          <button type="button" onClick={() => router.push("/search")} className="cursor-pointer rounded-md bg-primary px-4 py-2 font-semibold text-white transition hover:bg-honeyBrown">
             Browse products
           </button>
         </div>
@@ -60,7 +60,12 @@ export default function ProductPage() {
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)] lg:gap-8 lg:p-6 xl:gap-10">
         <section className="lg:sticky lg:top-20 lg:self-start lg:overflow-hidden lg:rounded-md lg:border lg:border-border">
-          <PlaceholderMedia label={slides[slide] ?? product.category} ratio="square" tone="purple" />
+          <PlaceholderMedia label={product.title} ratio="square" tone="clay" src={slides[slide]} />
+          {product.reelUrl ? (
+            <div className="mt-3 overflow-hidden rounded-md border border-border bg-black">
+              <video controls poster={product.reelPoster ?? product.images[0]} className="w-full" src={product.reelUrl} />
+            </div>
+          ) : null}
           <div className="mt-3 flex justify-center gap-2">
             {slides.map((item, index) => (
               <button
@@ -77,10 +82,10 @@ export default function ProductPage() {
         <section className="space-y-5 px-4 py-5 lg:px-0 lg:py-0">
           <div>
             <h1 className="text-2xl font-bold leading-tight text-textPrimary">{product.title}</h1>
-            <p className="mt-2 text-3xl font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</p>
+            <p className="mt-2 text-3xl font-bold text-primary">{"\u20B9"}{product.price.toLocaleString("en-IN")}</p>
             <div className="mt-2 flex items-center gap-1 text-sm text-textSecondary">
               <Star className="h-4 w-4 fill-warning text-warning" />
-              <span>{product.rating.toFixed(1)} • {product.reviewCount} reviews</span>
+              <span>{product.rating.toFixed(1)} {"\u2022"} {product.reviewCount} reviews</span>
             </div>
           </div>
 
@@ -100,7 +105,7 @@ export default function ProductPage() {
           <div className="rounded-md border border-border">
             <button type="button" onClick={() => setHeritageOpen((current) => !current)} className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left font-bold transition hover:bg-primaryLight">
               Heritage Story
-              <span className="text-primary">{heritageOpen ? "−" : "+"}</span>
+              <span className="text-primary">{heritageOpen ? "-" : "+"}</span>
             </button>
             {heritageOpen ? <p className="px-4 pb-4 text-sm leading-6 text-textSecondary">{product.heritage_info}</p> : null}
           </div>
@@ -132,11 +137,13 @@ export default function ProductPage() {
         </section>
       </div>
 
-      <div className="fixed bottom-16 left-1/2 z-30 grid w-[calc(100%-1rem)] max-w-[430px] -translate-x-1/2 grid-cols-2 gap-3 border-t border-border bg-background p-4 lg:bottom-6 lg:max-w-[760px] lg:rounded-xl lg:border lg:border-border lg:shadow-soft">
+      <div className="h-44 lg:h-48" />
+
+      <div className="fixed bottom-28 left-1/2 z-30 grid w-[calc(100%-1rem)] max-w-[430px] -translate-x-1/2 grid-cols-2 gap-3 rounded-xl border border-border bg-background p-4 shadow-soft lg:bottom-32 lg:max-w-[760px]">
         <button type="button" onClick={() => setToast(`${quantity} item${quantity > 1 ? "s" : ""} added to cart`)} className="cursor-pointer rounded-md border border-primary px-4 py-3 font-semibold text-primary transition hover:bg-primaryLight">
           Add to Cart
         </button>
-        <button type="button" onClick={() => router.push("/checkout")} className="cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-violet-700">
+        <button type="button" onClick={() => router.push("/checkout")} className="cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
           Buy Now
         </button>
       </div>
@@ -157,5 +164,6 @@ export default function ProductPage() {
     </AppShell>
   );
 }
+
 
 

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -115,26 +115,26 @@ export default function LoginPage() {
     <AppShell hideNav>
       <section className="min-h-[calc(100vh-5rem)] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <div className="rounded-[28px] border border-white/70 bg-gradient-to-br from-violet-600 via-primary to-fuchsia-500 p-6 text-white shadow-[0_20px_60px_rgba(124,58,237,0.2)] sm:p-8 lg:min-h-[620px] lg:p-10">
+          <div className="rounded-[28px] border border-white/70 bg-gradient-to-br from-honeyBrown via-caramel to-sandBrown p-6 text-white shadow-[0_20px_60px_rgba(168,112,62,0.22)] sm:p-8 lg:min-h-[620px] lg:p-10">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
               Handpicked artisan marketplace
             </div>
             <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl">Discover handcrafted stories that feel personal.</h1>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-violet-50 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-creamBrown sm:text-base">
               Shop unique handmade creations, meet trusted makers, and build a collection that feels rooted in culture and craft.
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               <div className="rounded-2xl border border-white/20 bg-white/15 p-4 backdrop-blur">
                 <p className="text-2xl font-bold">4.9/5</p>
-                <p className="mt-1 text-sm text-violet-50">Average artisan rating</p>
+                <p className="mt-1 text-sm text-creamBrown">Average artisan rating</p>
               </div>
               <div className="rounded-2xl border border-white/20 bg-white/15 p-4 backdrop-blur">
                 <p className="text-2xl font-bold">500+</p>
-                <p className="mt-1 text-sm text-violet-50">Crafts ready to discover</p>
+                <p className="mt-1 text-sm text-creamBrown">Crafts ready to discover</p>
               </div>
             </div>
-            <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-7 text-violet-50 backdrop-blur">
+            <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-7 text-creamBrown backdrop-blur">
               <p className="font-semibold text-white">Why people love Craftlo</p>
               <p className="mt-2">Transparent stories, secure checkout, and a seamless experience for both buyers and artisans.</p>
             </div>
@@ -200,13 +200,13 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setToast("Coming soon")}
-                    className="ml-auto block cursor-pointer text-sm font-medium text-primary hover:text-violet-800"
+                    className="ml-auto block cursor-pointer text-sm font-medium text-primary hover:text-honeyBrown"
                   >
                     Forgot Password?
                   </button>
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-violet-700"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown"
                   >
                     Login <ChevronRight className="h-4 w-4" />
                   </button>
@@ -225,7 +225,7 @@ export default function LoginPage() {
                   </div>
                   <p className="text-center text-sm text-textSecondary">
                     Don&apos;t have an account?{" "}
-                    <button type="button" onClick={() => setActiveTab("Sign Up")} className="cursor-pointer font-semibold text-primary hover:text-violet-800">
+                    <button type="button" onClick={() => setActiveTab("Sign Up")} className="cursor-pointer font-semibold text-primary hover:text-honeyBrown">
                       Sign Up
                     </button>
                   </p>
@@ -313,7 +313,7 @@ export default function LoginPage() {
                       {errors.shopName ? <p className="mt-1 text-xs text-red-500">{errors.shopName}</p> : null}
                     </div>
                   </div>
-                  <button type="submit" className="w-full cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-violet-700">
+                  <button type="submit" className="w-full cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
                     Create Account
                   </button>
                 </>
@@ -326,4 +326,5 @@ export default function LoginPage() {
     </AppShell>
   );
 }
+
 

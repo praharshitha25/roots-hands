@@ -1,13 +1,176 @@
-﻿"use client";
+"use client";
+
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CalendarCheck, IndianRupee, MessageCircle } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Clock3, IndianRupee, MessageCircle, PackageCheck, ShoppingBag, WalletCards, type LucideIcon } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import AvatarBubble from "@/components/AvatarBubble";
 import BottomSheet from "@/components/BottomSheet";
+import PlaceholderMedia from "@/components/PlaceholderMedia";
 import StatusBadge from "@/components/StatusBadge";
 import VoiceButton from "@/components/VoiceButton";
-import { announcements, dashboardStats, orders, voiceCommandExamples } from "@/lib/mockData";
-export default function DashboardPage(){const[voice,setVoice]=useState(false);const[response,setResponse]=useState(false);useEffect(()=>{if(!voice){setResponse(false);return;}const t=window.setTimeout(()=>setResponse(true),2000);return()=>window.clearTimeout(t)},[voice]);return <AppShell role="artisan"><header className="flex items-center justify-between gap-3 border-b border-border p-4"><div><p className="text-xs text-textSecondary">Artisan workspace</p><h1 className="text-lg font-bold">Namaste, Meera Ji! 🙏</h1></div><VoiceButton onClick={()=>setVoice(true)}/></header><section className="grid grid-cols-2 gap-3 p-4 lg:grid-cols-4 lg:gap-5 lg:p-6">{dashboardStats.map(stat=><article key={stat.id} className="rounded-md border border-border bg-surface p-3"><p className="text-xs text-textSecondary">{stat.label}</p><p className="mt-2 text-xl font-bold">{stat.value}</p><p className="mt-1 flex items-center text-xs font-semibold text-success"><ArrowUpRight className="h-3 w-3"/>{stat.change}</p></article>)}</section><Section title="Recent Orders">{orders.slice(0,3).map(order=><article key={order.id} className="flex items-center justify-between gap-3 border-b border-border py-3 last:border-0"><div><p className="text-xs text-textSecondary">{order.id}</p><p className="text-sm font-bold">{order.productName}</p><p className="text-xs text-textSecondary">{order.buyerName ?? "Ananya Rao"}</p></div><StatusBadge status={order.status}/></article>)}</Section><Section title="Announcements">{announcements.map(item=>{const Icon=item.type==="booking"?CalendarCheck:item.type==="payout"?IndianRupee:MessageCircle;return <article key={item.id} className="flex gap-3 border-b border-border py-3 last:border-0"><div className="rounded-md bg-primaryLight p-2 text-primary"><Icon className="h-4 w-4"/></div><div className="min-w-0"><p className="text-sm font-bold">{item.title}</p><p className="text-xs leading-5 text-textSecondary">{item.detail}</p></div><span className="ml-auto shrink-0 text-[10px] text-textSecondary">{item.createdAt}</span></article>})}</Section><section className="p-4"><h2 className="font-bold">Try saying:</h2><div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">{voiceCommandExamples.map(command=><button key={command} onClick={()=>setVoice(true)} className="shrink-0 cursor-pointer rounded-full border border-border px-3 py-2 text-xs hover:border-primary hover:bg-primaryLight">{command}</button>)}</div></section><BottomSheet open={voice} onClose={()=>setVoice(false)} title="Voice Command"><div className="py-8 text-center"><div className="mx-auto flex h-20 w-20 items-center justify-center"><VoiceButton active={!response} onClick={()=>setResponse(false)} compact/></div><h3 className="mt-3 text-lg font-bold">{response?"Here's what I found":"Listening..."}</h3><p className="mx-auto mt-2 max-w-72 text-sm leading-6 text-textSecondary">{response?"Your available balance is ₹12,400. Your next payout is scheduled for Monday.":"Say a command about orders, earnings, or products."}</p></div></BottomSheet></AppShell>}
-function Section({title,children}:{title:string;children:React.ReactNode}){return <section className="border-t border-border px-4 py-4"><h2 className="font-bold">{title}</h2><div className="mt-2">{children}</div></section>}
+import { useAuth } from "@/context/AuthContext";
+import { announcements, dashboardStats, orders as seededOrders, products, type Order, voiceCommandExamples } from "@/lib/mockData";
+import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
+import { subscribeSmartOrders } from "@/lib/orderStore";
 
+const statIcons: Record<string, LucideIcon> = {
+  today: ShoppingBag,
+  pending: Clock3,
+  earnings: IndianRupee,
+  balance: WalletCards,
+};
+
+export default function DashboardPage() {
+  const { profile } = useAuth();
+  const [voice, setVoice] = useState(false);
+  const [response, setResponse] = useState(false);
+  const [recentOrders, setRecentOrders] = useState<Order[]>(seededOrders);
+
+  const profileName = profile?.name.trim() ?? "";
+
+  useEffect(() => {
+    const unsubscribe = subscribeSmartOrders(setRecentOrders);
+    return () => unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!voice) {
+      setResponse(false);
+      return;
+    }
+    const t = window.setTimeout(() => setResponse(true), 2000);
+    return () => window.clearTimeout(t);
+  }, [voice]);
+
+  return (
+    <AppShell role="artisan">
+      <header className="border-b border-border bg-gradient-to-br from-white via-creamBrown to-sandBrown p-4 shadow-sm lg:rounded-t-[28px] lg:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <AvatarBubble initials={getInitials(profileName)} size="md" ring />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wide text-honeyBrown">Artisan workspace</p>
+              <h1 className="truncate text-lg font-bold text-black lg:text-2xl">Namaste{profileName ? `, ${profileName}` : ""}! {"\u{1F64F}"}</h1>
+            </div>
+          </div>
+          <VoiceButton onClick={() => setVoice(true)} />
+        </div>
+      </header>
+
+      <section className="grid grid-cols-2 gap-3 p-4 lg:grid-cols-4 lg:gap-5 lg:p-6">
+        {dashboardStats.map((stat) => {
+          const Icon = statIcons[stat.id] ?? PackageCheck;
+          return (
+            <article key={stat.id} className="group rounded-2xl border border-white/80 bg-gradient-to-br from-white via-white to-creamBrown p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primaryLight text-primary shadow-sm">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-success">
+                  <ArrowUpRight className="h-3 w-3" />
+                  {stat.change}
+                </span>
+              </div>
+              <p className="mt-4 text-xs text-textSecondary">{stat.label}</p>
+              <p className="mt-1 text-2xl font-bold text-black">{stat.value}</p>
+            </article>
+          );
+        })}
+      </section>
+
+      <Section title="Recent Orders">
+        <div className="space-y-3">
+          {recentOrders.slice(0, 3).map((order) => {
+            const product = products.find((item) => item.id === order.productId);
+            return (
+              <article key={order.id} className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-3 shadow-sm transition hover:border-primary/40 hover:shadow-md">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-border bg-creamBrown">
+                    <PlaceholderMedia label={order.productName} ratio="square" tone="clay" src={product?.images[0]} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs text-textSecondary">{order.id}</p>
+                    <p className="truncate text-sm font-bold text-black">{order.productName}</p>
+                    <p className="truncate text-xs text-textSecondary">{getLogisticsSummary(order)}</p>
+                  </div>
+                </div>
+                <StatusBadge status={order.status} />
+              </article>
+            );
+          })}
+        </div>
+      </Section>
+
+      <Section title="Announcements">
+        <div className="space-y-3">
+          {announcements.map((item) => {
+            const Icon = item.type === "booking" ? CalendarCheck : item.type === "payout" ? IndianRupee : MessageCircle;
+            return (
+              <article key={item.id} className="flex gap-3 rounded-2xl border border-transparent bg-white p-3 shadow-sm transition hover:border-primary/30 hover:bg-creamBrown/60 hover:shadow-md">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primaryLight text-primary">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm font-bold text-black">{item.title}</p>
+                    <span className="shrink-0 rounded-full bg-sandBrown/60 px-2 py-1 text-[10px] font-semibold text-textSecondary">{item.createdAt}</span>
+                  </div>
+                  <p className="mt-1 text-xs leading-5 text-textSecondary">{item.detail}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </Section>
+
+      <section className="p-4 lg:px-6">
+        <h2 className="font-bold text-black">Try saying:</h2>
+        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
+          {voiceCommandExamples.map((command) => (
+            <button key={command} onClick={() => setVoice(true)} className="shrink-0 cursor-pointer rounded-full border border-border bg-white px-3 py-2 text-xs font-semibold shadow-sm transition hover:border-primary hover:bg-primaryLight hover:text-primary">
+              {command}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <BottomSheet open={voice} onClose={() => setVoice(false)} title="Voice Command">
+        <div className="py-8 text-center">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center">
+            <VoiceButton active={!response} onClick={() => setResponse(false)} compact />
+          </div>
+          <h3 className="mt-3 text-lg font-bold">{response ? "Here's what I found" : "Listening..."}</h3>
+          <p className="mx-auto mt-2 max-w-72 text-sm leading-6 text-textSecondary">
+            {response ? "Your available balance is \u20B912,400. Your next payout is scheduled for Monday." : "Say a command about orders, earnings, or products."}
+          </p>
+        </div>
+      </BottomSheet>
+    </AppShell>
+  );
+}
+
+function getLogisticsSummary(order: Order) {
+  if (isPickupOrder(order)) return order.status === "completed" ? "Pickup completed" : "Click & Collect";
+  if (isDeliveryOrder(order)) return ["packed", "out_for_delivery", "delivered"].includes(order.status) ? `Partner: ${getDeliveryPartner(order.id)}` : "Partner after Packed";
+  return order.buyerName ?? "";
+}
+
+function getInitials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="border-t border-border px-4 py-5 lg:px-6">
+      <h2 className="font-bold text-black">{title}</h2>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
 
 
