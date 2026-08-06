@@ -77,10 +77,10 @@ export default function ShopPage() {
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                    <button onClick={() => setFollowing((value) => !value)} className={`cursor-pointer rounded-md py-2.5 font-semibold transition ${following ? "border border-primary bg-primaryLight text-primary" : "bg-primary text-white hover:bg-honeyBrown"}`}>
+                    <button onClick={() => setFollowing((value) => !value)} className={`cursor-pointer rounded-md py-2.5 font-semibold transition ${following ? "border border-brand-brown text-brand-brown hover:bg-brand-brown hover:text-white" : "bg-brand-brown text-white hover:bg-brand-brown-dark"}`}>
                         {following ? "Following" : "Follow"}
                     </button>
-                    <button onClick={() => setToast("Coming soon")} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-border font-semibold hover:border-primary hover:bg-primaryLight">
+                    <button onClick={() => setToast("Coming soon")} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown font-semibold text-brand-brown hover:bg-brand-brown hover:text-white">
                         <MessageCircle className="h-4 w-4" />
                         Message
                     </button>

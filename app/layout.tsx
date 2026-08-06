@@ -6,7 +6,7 @@ import PageBackButton from "@/components/PageBackButton";
 import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
-  title: "Craftlo",
+  title: "Artisan Connect",
   description: "Social commerce for traditional Indian artisans",
 };
 

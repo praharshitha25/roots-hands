@@ -9,6 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        "brand-brown": "#6F4E37",
+        "brand-brown-dark": "#4A3220",
+        "brand-cream": "#FFF8F0",
+        "brand-bg": "#FAF6F1",
+        "brand-border": "#E4D5C3",
+        "brand-terracotta": "#C4622D",
+        "brand-gold": "#B8860B",
+        "text-primary": "#2B1B12",
+        "text-muted": "#8A7565",
         creamBrown: "var(--cream-brown)",
         sandBrown: "var(--sand-brown)",
         caramel: "var(--caramel)",

@@ -135,11 +135,11 @@ export default function LoginPage() {
               </div>
             </div>
             <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-7 text-creamBrown backdrop-blur">
-              <p className="font-semibold text-white">Why people love Craftlo</p>
+              <p className="font-semibold text-white">Why people love Artisan Connect</p>
               <p className="mt-2">Transparent stories, secure checkout, and a seamless experience for both buyers and artisans.</p>
             </div>
           </div>
-          <div className="rounded-[28px] border border-border bg-white/90 p-4 shadow-soft backdrop-blur sm:p-6 lg:p-7">
+          <div className="rounded-[28px] border border-brand-border bg-white/90 p-4 shadow-soft backdrop-blur sm:p-6 lg:p-7">
             <div className="mb-8 flex justify-center">
               <CraftLogo size="lg" showText={false} />
             </div>
@@ -206,7 +206,7 @@ export default function LoginPage() {
                   </button>
                   <button
                     type="submit"
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark"
                   >
                     Login <ChevronRight className="h-4 w-4" />
                   </button>
@@ -216,10 +216,10 @@ export default function LoginPage() {
                     <span className="h-px flex-1 bg-border" />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <button type="button" onClick={socialAuth} className="cursor-pointer rounded-md border border-border py-3 text-sm font-semibold transition hover:border-primary hover:bg-primaryLight">
+                    <button type="button" onClick={socialAuth} className="cursor-pointer rounded-md border border-brand-brown py-3 text-sm font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
                       Google
                     </button>
-                    <button type="button" onClick={socialAuth} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-border py-3 text-sm font-semibold transition hover:border-primary hover:bg-primaryLight">
+                    <button type="button" onClick={socialAuth} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown py-3 text-sm font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
                       <Apple className="h-4 w-4" /> Apple
                     </button>
                   </div>
@@ -313,7 +313,7 @@ export default function LoginPage() {
                       {errors.shopName ? <p className="mt-1 text-xs text-red-500">{errors.shopName}</p> : null}
                     </div>
                   </div>
-                  <button type="submit" className="w-full cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
+                  <button type="submit" className="w-full cursor-pointer rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark">
                     Create Account
                   </button>
                 </>

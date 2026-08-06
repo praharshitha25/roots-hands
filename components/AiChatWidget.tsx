@@ -45,7 +45,7 @@ export default function AiChatWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: "welcome", role: "bot", text: "Hi, I'm your Craftlo assistant. Ask me about products, orders, voice input, delivery, or earnings." },
+    { id: "welcome", role: "bot", text: "Hi, I'm your Artisan Connect assistant. Ask me about products, orders, voice input, delivery, or earnings." },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -75,7 +75,7 @@ export default function AiChatWidget() {
                 <Bot className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">Craftlo Assistant</h2>
+                <h2 className="truncate text-sm font-bold">Artisan Connect Assistant</h2>
                 <p className="truncate text-xs text-creamBrown">Scripted MVP help bot</p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function AiChatWidget() {
               placeholder="Ask about orders, delivery, voice..."
               className="min-w-0 flex-1 rounded-md border border-border px-3 py-2 text-sm outline-none transition focus:border-primary"
             />
-            <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary text-white transition hover:bg-honeyBrown" aria-label="Send message">
+            <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-brown text-white transition hover:bg-brand-brown-dark" aria-label="Send message">
               <Send className="h-4 w-4" />
             </button>
           </form>
@@ -115,7 +115,7 @@ export default function AiChatWidget() {
           setOpen((current) => !current);
           window.setTimeout(() => inputRef.current?.focus(), 0);
         }}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-[0_14px_35px_rgba(168,112,62,0.35)] transition hover:-translate-y-0.5 hover:bg-honeyBrown"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-brown text-white shadow-[0_14px_35px_rgba(168,112,62,0.35)] transition hover:-translate-y-0.5 hover:bg-brand-brown-dark"
         aria-label={open ? "Close AI chat" : "Open AI chat"}
         data-testid="ai-chat-toggle"
       >

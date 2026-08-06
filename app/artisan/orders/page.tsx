@@ -81,7 +81,7 @@ export default function ArtisanOrdersPage() {
 
       <section className="grid gap-4 p-4 lg:grid-cols-2 lg:gap-5 lg:p-6">
         {filtered.map((order) => (
-          <article key={order.id} className="rounded-md border border-border bg-background p-4">
+          <article key={order.id} className="rounded-md border border-brand-border bg-white p-4">
             <div className="flex justify-between gap-3">
               <div>
                 <p className="text-xs text-textSecondary">{order.id}</p>
@@ -106,10 +106,10 @@ export default function ArtisanOrdersPage() {
             ) : null}
 
             {isPickupOrder(order) && order.status === "ready_for_pickup" ? (
-              <div className="mt-4 rounded-md border border-honeyBrown/30 bg-primaryLight p-3">
+              <div className="mt-4 rounded-md border border-brand-border bg-white p-3">
                 <label className="text-xs font-bold uppercase text-honeyBrown" htmlFor={`pin-${order.id}`}>Verify PIN</label>
                 <div className="mt-2 flex gap-2">
-                  <input id={`pin-${order.id}`} value={pinValues[order.id] ?? ""} onChange={(event) => setPinValues((current) => ({ ...current, [order.id]: event.target.value.replace(/\D/g, "").slice(0, 4) }))} inputMode="numeric" placeholder="4-digit PIN" className="min-w-0 flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm font-semibold tracking-[0.25em] outline-none focus:border-primary" />
+                  <input id={`pin-${order.id}`} value={pinValues[order.id] ?? ""} onChange={(event) => setPinValues((current) => ({ ...current, [order.id]: event.target.value.replace(/\D/g, "").slice(0, 4) }))} inputMode="numeric" placeholder="4-digit PIN" className="min-w-0 flex-1 rounded-md border border-brand-border bg-white px-3 py-2 text-sm font-semibold tracking-[0.25em] outline-none focus:border-primary" />
                   <button type="button" onClick={() => verifyPin(order)} className="shrink-0 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-honeyBrown">Verify</button>
                 </div>
               </div>
@@ -125,7 +125,7 @@ export default function ArtisanOrdersPage() {
 function LogisticsPanel({ order }: { order: Order }) {
   if (isPickupOrder(order)) {
     return (
-      <div className="mt-3 rounded-md border border-honeyBrown/20 bg-primaryLight p-3 text-sm">
+      <div className="mt-3 rounded-md border border-brand-border bg-white p-3 text-sm">
         <p className="flex items-center gap-2 font-bold text-textPrimary"><KeyRound className="h-4 w-4 text-primary" /> Click & Collect</p>
         <p className="mt-2 text-textSecondary"><MapPin className="mr-1 inline h-4 w-4 text-primary" /> {order.pickupAddress}</p>
         <p className="mt-1 text-xs text-textSecondary">Coordinates: {order.pickupCoordinates}</p>
@@ -135,7 +135,7 @@ function LogisticsPanel({ order }: { order: Order }) {
   }
 
   return (
-    <div className="mt-3 rounded-md border border-border bg-surface p-3 text-sm">
+    <div className="mt-3 rounded-md border border-brand-border bg-white p-3 text-sm">
       <p className="flex items-center gap-2 font-bold text-textPrimary"><Truck className="h-4 w-4 text-primary" /> Hyperlocal Delivery</p>
       <p className="mt-2 text-textSecondary">Distance: {order.deliveryDistanceKm?.toFixed(1) ?? "--"} km {"\u2022"} Fee: {"\u20B9"}{order.deliveryFee ?? 0}</p>
       <p className="mt-1 text-textSecondary">{["packed", "out_for_delivery", "delivered"].includes(order.status) ? `Partner Assigned: ${getDeliveryPartner(order.id)}` : "A local delivery partner will be assigned once this order is marked Packed."}</p>

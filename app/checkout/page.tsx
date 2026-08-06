@@ -50,7 +50,7 @@ export default function CheckoutPage() {
       totalAmount: total,
       createdAt: "Today",
       productName: product.title,
-      artisanName: artisan?.name ?? "Craftlo Artisan",
+      artisanName: artisan?.name ?? "Artisan Connect Artisan",
       buyerName: profileName,
       buyerPhone: checkoutAddress.phone,
       quantity,
@@ -80,18 +80,18 @@ export default function CheckoutPage() {
           <h1 className="mt-5 text-2xl font-bold text-textPrimary">Order Placed!</h1>
           <p className="mt-2 text-sm text-textSecondary">Order ID {confirmedOrder?.id ?? orderId}</p>
           {confirmedOrder?.deliveryType === "Click & Collect" ? (
-            <article className="mt-5 w-full rounded-md border border-honeyBrown/30 bg-primaryLight p-4 text-left">
+            <article className="mt-5 w-full rounded-md border border-brand-border bg-white p-4 text-left">
               <p className="text-xs font-bold uppercase text-honeyBrown">Pickup PIN</p>
               <p className="mt-2 text-3xl font-black tracking-[0.35em] text-textPrimary">{confirmedOrder.pickupPin}</p>
               <p className="mt-3 text-sm leading-6 text-textSecondary">Show this PIN at {confirmedOrder.pickupAddress}. The artisan will verify it before completing pickup.</p>
             </article>
           ) : (
-            <article className="mt-5 w-full rounded-md border border-border bg-surface p-4 text-left">
+            <article className="mt-5 w-full rounded-md border border-brand-border bg-white p-4 text-left">
               <p className="text-sm font-bold text-textPrimary">Smart Logistics</p>
               <p className="mt-2 text-sm text-textSecondary">A local delivery partner will be assigned once your order is marked Packed.</p>
             </article>
           )}
-          <button type="button" onClick={() => router.push("/orders")} className="mt-6 w-full cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
+          <button type="button" onClick={() => router.push("/orders")} className="mt-6 w-full cursor-pointer rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark">
             Track Order
           </button>
         </section>
@@ -122,7 +122,7 @@ export default function CheckoutPage() {
         {step === 1 ? (
           <>
             <h2 className="text-lg font-bold text-textPrimary">Delivery Address</h2>
-            <article className="rounded-md border-2 border-primary bg-primaryLight p-4">
+            <article className="rounded-md border border-brand-border bg-white p-4">
               <div className="flex items-start gap-3">
                 <Circle className="mt-1 h-4 w-4 fill-primary text-primary" />
                 <div>
@@ -133,7 +133,7 @@ export default function CheckoutPage() {
                 </div>
               </div>
             </article>
-            <button type="button" onClick={() => setToast("Address form opened")} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-border px-4 py-3 font-semibold text-textPrimary transition hover:border-primary hover:bg-primaryLight">
+            <button type="button" onClick={() => setToast("Address form opened")} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown px-4 py-3 font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
               <Plus className="h-4 w-4" /> Add New Address
             </button>
             <CheckoutStepNav onBack={goBack} onNext={() => setStep(2)} nextLabel="Next" />
@@ -149,7 +149,7 @@ export default function CheckoutPage() {
             {deliveryMethods.map((method) => {
               const active = delivery.id === method.id;
               return (
-                <button key={method.id} type="button" onClick={() => setDelivery(method)} className={`w-full cursor-pointer rounded-md border p-4 text-left transition hover:border-primary hover:bg-primaryLight ${active ? "border-primary bg-primaryLight" : "border-border bg-background"}`}>
+                <button key={method.id} type="button" onClick={() => setDelivery(method)} className={`w-full cursor-pointer rounded-md border p-4 text-left transition hover:border-brand-border ${active ? "border-brand-border bg-white" : "border-brand-border bg-white"}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="text-base font-bold text-textPrimary">{method.title}</h3>
@@ -158,13 +158,13 @@ export default function CheckoutPage() {
                     <span className={`mt-1 h-5 w-5 rounded-full border ${active ? "border-primary bg-primary shadow-[inset_0_0_0_4px_white]" : "border-border"}`} />
                   </div>
                   {method.id === "delivery" ? (
-                    <div className="mt-4 grid gap-2 rounded-md bg-white/70 p-3 text-sm text-textSecondary">
+                    <div className="mt-4 grid gap-2 rounded-md border border-brand-border bg-white p-3 text-sm text-textSecondary">
                       <p><MapPin className="mr-1 inline h-4 w-4 text-primary" /> Distance: {distanceKm.toFixed(1)} km</p>
                       <p>Delivery fee: {"\u20B9"}{deliveryFee} at {"\u20B9"}15/km</p>
                       <p>A local delivery partner will be assigned once your order is marked Packed.</p>
                     </div>
                   ) : (
-                    <div className="mt-4 grid gap-2 rounded-md bg-white/70 p-3 text-sm text-textSecondary">
+                    <div className="mt-4 grid gap-2 rounded-md border border-brand-border bg-white p-3 text-sm text-textSecondary">
                       <p><Store className="mr-1 inline h-4 w-4 text-primary" /> {artisanLocation.address}</p>
                       <p>Coordinates: {artisanLocation.coordinates}</p>
                       <p>Pickup PIN will be generated after payment and stored on the order document.</p>
@@ -180,7 +180,7 @@ export default function CheckoutPage() {
         {step === 3 ? (
           <>
             <h2 className="text-lg font-bold text-textPrimary">Payment</h2>
-            <article className="rounded-md border border-border p-4">
+            <article className="rounded-md border border-brand-border bg-white p-4">
               <h3 className="font-bold text-textPrimary">Order Summary</h3>
               <div className="mt-3 space-y-2 text-sm">
                 <div className="flex justify-between gap-3"><span>{product.title} x {quantity}</span><span>{"\u20B9"}{product.price.toLocaleString("en-IN")}</span></div>
@@ -190,7 +190,7 @@ export default function CheckoutPage() {
             </article>
             <div className="space-y-2">
               {paymentOptions.map((option) => (
-                <button key={option.id} type="button" onClick={() => setPayment(option.id)} className={`flex w-full cursor-pointer items-center justify-between rounded-md border p-4 transition hover:border-primary hover:bg-primaryLight ${payment === option.id ? "border-primary bg-primaryLight" : "border-border"}`}>
+                <button key={option.id} type="button" onClick={() => setPayment(option.id)} className={`flex w-full cursor-pointer items-center justify-between rounded-md border p-4 transition hover:border-brand-border ${payment === option.id ? "border-brand-border bg-white" : "border-brand-border bg-white"}`}>
                   <span className="flex items-center gap-2 font-semibold text-textPrimary"><CreditCard className="h-4 w-4" /> {option.label}</span>
                   <span className={`h-4 w-4 rounded-full border ${payment === option.id ? "border-primary bg-primary" : "border-border"}`} />
                 </button>
@@ -210,10 +210,10 @@ interface CheckoutStepNavProps { onBack: () => void; onNext: () => void; nextLab
 function CheckoutStepNav({ onBack, onNext, nextLabel, icon }: CheckoutStepNavProps) {
   return (
     <div className="grid grid-cols-2 gap-3 pt-2">
-      <button type="button" onClick={onBack} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-white px-4 py-3 font-semibold text-textPrimary transition hover:border-primary hover:bg-primaryLight">
+      <button type="button" onClick={onBack} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown bg-white px-4 py-3 font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
         <ChevronLeft className="h-4 w-4" /> Back
       </button>
-      <button type="button" onClick={onNext} className="flex cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
+      <button type="button" onClick={onNext} className="flex cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark">
         {icon === "pay" ? <PackageCheck className="h-4 w-4" /> : null}
         {nextLabel}
         {icon === "pay" ? null : <ChevronRight className="h-4 w-4" />}

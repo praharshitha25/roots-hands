@@ -48,7 +48,7 @@ export default function ProfilePage() {
                     <Stat value="12" label="Favorites" />
                     <Stat value="24" label="Following" />
                 </div>
-                <button type="button" onClick={() => setToast("Profile editor opened")} className="mt-4 w-full cursor-pointer rounded-md border border-primary py-2.5 font-semibold text-primary hover:bg-primaryLight">
+                <button type="button" onClick={() => setToast("Profile editor opened")} className="mt-4 w-full cursor-pointer rounded-md border border-brand-brown py-2.5 font-semibold text-brand-brown hover:bg-brand-brown hover:text-white">
                     Edit Profile
                 </button>
             </header>
@@ -71,7 +71,7 @@ export default function ProfilePage() {
             ) : (
                 <section className="space-y-3 p-4">
                     {consumerReviews.map((review) => (
-                        <article key={review.id} className="rounded-md border border-border p-4">
+                        <article key={review.id} className="rounded-md border border-brand-border bg-white p-4">
                             <div className="flex justify-between gap-2">
                                 <h2 className="font-bold">{review.productName}</h2>
                                 <span className="flex shrink-0 items-center gap-1 text-sm">
@@ -87,7 +87,7 @@ export default function ProfilePage() {
             )}
 
             <section className="mt-6 border-t border-border bg-surface/70 px-4 py-5">
-                <div className="rounded-xl border border-border bg-white p-2">
+                <div className="rounded-xl border border-brand-border bg-white p-2">
                     {settingsRows.map((row) => {
                         const Icon = row.icon;
                         return (
@@ -115,7 +115,7 @@ export default function ProfilePage() {
                         <h2 className="text-lg font-bold text-textPrimary">Log out?</h2>
                         <p className="mt-2 text-sm leading-6 text-textSecondary">Are you sure you want to log out?</p>
                         <div className="mt-5 flex gap-3">
-                            <button type="button" onClick={() => setShowLogoutConfirm(false)} className="flex-1 rounded-md border border-border px-4 py-2.5 font-semibold text-textSecondary">
+                            <button type="button" onClick={() => setShowLogoutConfirm(false)} className="flex-1 rounded-md border border-brand-brown px-4 py-2.5 font-semibold text-brand-brown hover:bg-brand-brown hover:text-white">
                                 Cancel
                             </button>
                             <button type="button" onClick={handleLogout} className="flex-1 rounded-md bg-red-500 px-4 py-2.5 font-semibold text-white">

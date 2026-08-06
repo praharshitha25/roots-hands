@@ -1,4 +1,4 @@
-﻿export type AuthRole = "consumer" | "artisan";
+export type AuthRole = "consumer" | "artisan";
 
 export interface MockAuthSession {
   isLoggedIn: true;
@@ -19,7 +19,7 @@ export function getAuthSession(): MockAuthSession | null {
       return {
         isLoggedIn: true,
         role: parsed.role,
-        name: typeof parsed.name === "string" ? parsed.name : "Craftlo User",
+        name: typeof parsed.name === "string" ? parsed.name : "Artisan Connect User",
         email: typeof parsed.email === "string" ? parsed.email : "",
       };
     }

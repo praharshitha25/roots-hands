@@ -36,7 +36,7 @@ export default function ArtisanProfilePage() {
                 <h1 className="text-xl font-bold">Artisan Profile</h1>
             </header>
             <section className="p-4">
-                <article className="rounded-md border border-border bg-surface p-4">
+                <article className="rounded-md border border-brand-border bg-white p-4">
                     <div className="flex items-center gap-3">
                         <AvatarBubble initials={getInitials(profileName)} size="lg" ring />
                         <div>
@@ -50,7 +50,7 @@ export default function ArtisanProfilePage() {
                         <Stat value={artisan.followers.toLocaleString("en-IN")} label="Followers" />
                         <Stat value="98%" label="Positive" />
                     </div>
-                    <button onClick={() => router.push(`/shop/${artisan.id}`)} className="mt-4 w-full cursor-pointer rounded-md bg-primary py-2.5 font-semibold text-white hover:bg-honeyBrown">
+                    <button onClick={() => router.push(`/shop/${artisan.id}`)} className="mt-4 w-full cursor-pointer rounded-md bg-brand-brown py-2.5 font-semibold text-white hover:bg-brand-brown-dark">
                         View Shop
                     </button>
                 </article>
@@ -69,7 +69,7 @@ export default function ArtisanProfilePage() {
                 </div>
 
                 <section className="mt-6 border-t border-border bg-surface/70 px-4 py-5">
-                    <div className="rounded-xl border border-border bg-white p-2">
+                    <div className="rounded-xl border border-brand-border bg-white p-2">
                         <button type="button" onClick={() => setShowLogoutConfirm(true)} className="flex w-full items-center justify-between px-3 py-3 text-left text-red-500 hover:bg-red-50">
                             <span className="flex items-center gap-3">
                                 <LogOut className="h-4 w-4" />
@@ -86,7 +86,7 @@ export default function ArtisanProfilePage() {
                         <h2 className="text-lg font-bold text-textPrimary">Log out?</h2>
                         <p className="mt-2 text-sm leading-6 text-textSecondary">Are you sure you want to log out?</p>
                         <div className="mt-5 flex gap-3">
-                            <button type="button" onClick={() => setShowLogoutConfirm(false)} className="flex-1 rounded-md border border-border px-4 py-2.5 font-semibold text-textSecondary">
+                            <button type="button" onClick={() => setShowLogoutConfirm(false)} className="flex-1 rounded-md border border-brand-brown px-4 py-2.5 font-semibold text-brand-brown hover:bg-brand-brown hover:text-white">
                                 Cancel
                             </button>
                             <button type="button" onClick={handleLogout} className="flex-1 rounded-md bg-red-500 px-4 py-2.5 font-semibold text-white">

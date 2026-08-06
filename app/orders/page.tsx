@@ -11,13 +11,13 @@ import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logist
 import { subscribeSmartOrders } from "@/lib/orderStore";
 
 const statusTone: Record<Order["status"], string> = {
-  ordered: "bg-primaryLight text-primary",
-  being_made: "bg-creamBrown text-honeyBrown",
-  packed: "bg-sandBrown/60 text-textPrimary",
-  ready_for_pickup: "bg-primaryLight text-honeyBrown",
-  out_for_delivery: "bg-caramel/15 text-honeyBrown",
-  delivered: "bg-emerald-100 text-success",
-  completed: "bg-emerald-100 text-success",
+  ordered: "bg-brand-terracotta text-white",
+  being_made: "bg-brand-terracotta text-white",
+  packed: "bg-brand-terracotta text-white",
+  ready_for_pickup: "bg-brand-terracotta text-white",
+  out_for_delivery: "bg-brand-terracotta text-white",
+  delivered: "bg-brand-terracotta text-white",
+  completed: "bg-brand-terracotta text-white",
 };
 
 export default function OrdersPage() {
@@ -51,7 +51,7 @@ export default function OrdersPage() {
 
       <section className="grid gap-4 p-4 lg:grid-cols-2 lg:gap-5 lg:p-6">
         {filteredOrders.map((order) => (
-          <article key={order.id} className="rounded-md border border-border bg-background p-4">
+          <article key={order.id} className="rounded-md border border-brand-border bg-white p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="line-clamp-2 font-bold text-textPrimary">{order.productName}</h2>
@@ -78,7 +78,7 @@ export default function OrdersPage() {
 function LogisticsDetails({ order }: { order: Order }) {
   if (isPickupOrder(order)) {
     return (
-      <div className="mt-4 rounded-md border border-honeyBrown/20 bg-primaryLight p-3 text-sm">
+      <div className="mt-4 rounded-md border border-brand-border bg-white p-3 text-sm">
         <p className="flex items-center gap-2 font-bold text-textPrimary"><ShieldCheck className="h-4 w-4 text-primary" /> Click & Collect</p>
         <p className="mt-2 text-textSecondary"><MapPin className="mr-1 inline h-4 w-4 text-primary" /> {order.pickupAddress}</p>
         <p className="mt-1 text-xs text-textSecondary">Coordinates: {order.pickupCoordinates}</p>
@@ -90,7 +90,7 @@ function LogisticsDetails({ order }: { order: Order }) {
   if (isDeliveryOrder(order)) {
     const packedOrLater = ["packed", "out_for_delivery", "delivered"].includes(order.status);
     return (
-      <div className="mt-4 rounded-md border border-border bg-surface p-3 text-sm">
+      <div className="mt-4 rounded-md border border-brand-border bg-white p-3 text-sm">
         <p className="flex items-center gap-2 font-bold text-textPrimary"><Truck className="h-4 w-4 text-primary" /> Hyperlocal Delivery</p>
         <p className="mt-2 text-textSecondary">Distance: {order.deliveryDistanceKm?.toFixed(1) ?? "--"} km {"\u2022"} Fee: {"\u20B9"}{order.deliveryFee ?? 0}</p>
         <p className="mt-1 text-textSecondary">{packedOrLater ? `Partner Assigned: ${getDeliveryPartner(order.id)}` : "A local delivery partner will be assigned once your order is marked Packed."}</p>

@@ -200,7 +200,7 @@ export default function ArtisanProductsPage() {
                     <h1 className="text-xl font-bold">Products & Social Hub</h1>
                     <p className="text-sm text-textSecondary">Manage your catalog in one place</p>
                 </div>
-                <button type="button" onClick={startNewProduct} className="flex cursor-pointer items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-honeyBrown">
+                <button type="button" onClick={startNewProduct} className="flex cursor-pointer items-center gap-2 rounded-md bg-brand-brown px-3 py-2 text-sm font-semibold text-white hover:bg-brand-brown-dark">
                     <Plus className="h-4 w-4" />
                     Add Product
                 </button>
@@ -242,7 +242,7 @@ export default function ArtisanProductsPage() {
 
             {tab === "Add New Product" ? (
                 <form onSubmit={handleSave} className="space-y-4 p-4 lg:p-6">
-                    <div className="rounded-xl border border-border bg-surface/40 p-4">
+                    <div className="rounded-xl border border-brand-border bg-white/40 p-4">
                         <div className="mb-4 flex items-center gap-2">
                             <Sparkles className="h-4 w-4 text-primary" />
                             <h2 className="text-lg font-bold">{editingId ? "Edit Product" : "Add New Product"}</h2>
@@ -252,29 +252,29 @@ export default function ArtisanProductsPage() {
                             <div className="space-y-4">
                                 <div>
                                     <label className="mb-1 block text-sm font-semibold text-textPrimary">Product title</label>
-                                    <input value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} required className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="e.g. Blue Glazed Terracotta Vase" />
+                                    <input value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} required className="w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="e.g. Blue Glazed Terracotta Vase" />
                                 </div>
 
                                 <div>
                                     <label className="mb-1 block text-sm font-semibold text-textPrimary">Description</label>
-                                    <textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} required rows={4} className="min-h-28 w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="Describe the product, the feel, and why it stands out" />
+                                    <textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} required rows={4} className="min-h-28 w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="Describe the product, the feel, and why it stands out" />
                                 </div>
 
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <div>
                                         <label className="mb-1 block text-sm font-semibold text-textPrimary">Price (?)</label>
-                                        <input value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} required type="number" min="1" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="1490" />
+                                        <input value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} required type="number" min="1" className="w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="1490" />
                                     </div>
                                     <div>
                                         <label className="mb-1 block text-sm font-semibold text-textPrimary">Compare at price</label>
-                                        <input value={form.compareAtPrice} onChange={(event) => setForm((current) => ({ ...current, compareAtPrice: event.target.value }))} type="number" min="1" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="1990" />
+                                        <input value={form.compareAtPrice} onChange={(event) => setForm((current) => ({ ...current, compareAtPrice: event.target.value }))} type="number" min="1" className="w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="1990" />
                                     </div>
                                 </div>
 
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <div>
                                         <label className="mb-1 block text-sm font-semibold text-textPrimary">Category</label>
-                                        <select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))} className="w-full cursor-pointer rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary">
+                                        <select value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))} className="w-full cursor-pointer rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary">
                                             {categoryOptions.map((option) => (
                                                 <option key={option} value={option}>
                                                     {option}
@@ -284,16 +284,16 @@ export default function ArtisanProductsPage() {
                                     </div>
                                     <div>
                                         <label className="mb-1 block text-sm font-semibold text-textPrimary">Stock quantity</label>
-                                        <input value={form.stock} onChange={(event) => setForm((current) => ({ ...current, stock: event.target.value }))} type="number" min="0" className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="12" />
+                                        <input value={form.stock} onChange={(event) => setForm((current) => ({ ...current, stock: event.target.value }))} type="number" min="0" className="w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="12" />
                                     </div>
                                 </div>
 
                                 <div>
                                     <label className="mb-1 block text-sm font-semibold text-textPrimary">Materials</label>
-                                    <input value={materialInput} onChange={(event) => setMaterialInput(event.target.value)} onKeyDown={addMaterial} className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="Type a material and press Enter" />
+                                    <input value={materialInput} onChange={(event) => setMaterialInput(event.target.value)} onKeyDown={addMaterial} className="w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="Type a material and press Enter" />
                                     <div className="mt-2 flex flex-wrap gap-2">
                                         {form.materials.map((material) => (
-                                            <button key={material} type="button" onClick={() => removeMaterial(material)} className="flex cursor-pointer items-center gap-1 rounded-full bg-primaryLight px-3 py-1 text-xs font-semibold text-primary">
+                                            <button key={material} type="button" onClick={() => removeMaterial(material)} className="flex cursor-pointer items-center gap-1 rounded-full bg-brand-terracotta px-3 py-1 text-xs font-semibold text-white">
                                                 {material} <X className="h-3 w-3" />
                                             </button>
                                         ))}
@@ -302,23 +302,23 @@ export default function ArtisanProductsPage() {
 
                                 <div>
                                     <label className="mb-1 block text-sm font-semibold text-textPrimary">Heritage / Story</label>
-                                    <textarea value={form.heritage} onChange={(event) => setForm((current) => ({ ...current, heritage: event.target.value }))} rows={3} className="min-h-24 w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="Add the cultural context behind the craft" />
+                                    <textarea value={form.heritage} onChange={(event) => setForm((current) => ({ ...current, heritage: event.target.value }))} rows={3} className="min-h-24 w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="Add the cultural context behind the craft" />
                                 </div>
 
                                 <div className="grid gap-4 sm:grid-cols-2">
                                     <div>
                                         <label className="mb-1 block text-sm font-semibold text-textPrimary">Dimensions</label>
-                                        <input value={form.dimensions} onChange={(event) => setForm((current) => ({ ...current, dimensions: event.target.value }))} className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="24 x 14 cm" />
+                                        <input value={form.dimensions} onChange={(event) => setForm((current) => ({ ...current, dimensions: event.target.value }))} className="w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="24 x 14 cm" />
                                     </div>
                                     <div>
                                         <label className="mb-1 block text-sm font-semibold text-textPrimary">Weight</label>
-                                        <input value={form.weight} onChange={(event) => setForm((current) => ({ ...current, weight: event.target.value }))} className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary" placeholder="780 g" />
+                                        <input value={form.weight} onChange={(event) => setForm((current) => ({ ...current, weight: event.target.value }))} className="w-full rounded-md border border-brand-border bg-white p-3 outline-none hover:border-primary focus:border-primary" placeholder="780 g" />
                                     </div>
                                 </div>
                             </div>
  
                             <div className="space-y-4">
-                                <div className="rounded-md border border-border bg-white p-3">
+                                <div className="rounded-md border border-brand-border bg-white p-3">
                                     <div className="mb-2 flex items-center justify-between">
                                         <p className="text-sm font-semibold">Image gallery</p>
                                         <span className="text-xs text-textSecondary">5 slots</span>
@@ -328,7 +328,7 @@ export default function ArtisanProductsPage() {
                                             <div key={index} className="overflow-hidden rounded-md border border-border">
                                                 <div className="relative">
                                                     <PlaceholderMedia label={`Image ${index + 1}`} ratio="square" tone={index === 0 ? "clay" : "amber"} src={form.images[index]} />
-                                                    {index === 0 ? <span className="absolute left-2 top-2 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold text-white">Cover Image</span> : null}
+                                                    {index === 0 ? <span className="absolute left-2 top-2 rounded-full bg-brand-terracotta px-2 py-1 text-[10px] font-semibold text-white">Cover Image</span> : null}
                                                 </div>
                                                 <div className="px-2 py-2 text-center text-[11px] font-semibold text-textSecondary">Slot {index + 1}</div>
                                             </div>
@@ -336,7 +336,7 @@ export default function ArtisanProductsPage() {
                                     </div>
                                 </div>
  
-                                <div className="rounded-md border border-border bg-white p-3">
+                                <div className="rounded-md border border-brand-border bg-white p-3">
                                     <div className="mb-2 flex items-center justify-between">
                                         <div>
                                             <p className="text-sm font-semibold">Product reel</p>
@@ -353,7 +353,7 @@ export default function ArtisanProductsPage() {
                                             Upload a short reel to showcase the product
                                         </div>
                                     )}
-                                    <label className="flex cursor-pointer items-center justify-center rounded-md border border-border bg-background px-4 py-3 text-sm font-semibold text-textSecondary transition hover:border-primary hover:text-primary">
+                                    <label className="flex cursor-pointer items-center justify-center rounded-md border border-brand-brown bg-background px-4 py-3 text-sm font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
                                         <span>{form.reelUrl ? "Replace reel" : "Choose reel video"}</span>
                                         <input type="file" accept="video/*" onChange={handleReelUpload} className="sr-only" />
                                     </label>
@@ -364,7 +364,7 @@ export default function ArtisanProductsPage() {
                                     ) : null}
                                 </div>
  
-                                <div className="rounded-md border border-border bg-white p-3">
+                                <div className="rounded-md border border-brand-border bg-white p-3">
                                     <p className="text-sm font-semibold">Shipping</p>
                                     <div className="mt-3 flex items-center gap-3">
                                         <span className="text-sm text-textSecondary">Ships in</span>
@@ -373,7 +373,7 @@ export default function ArtisanProductsPage() {
                                     </div>
                                 </div>
 
-                                <div className="rounded-md border border-border bg-white p-3">
+                                <div className="rounded-md border border-brand-border bg-white p-3">
                                     <p className="text-sm font-semibold">Visibility</p>
                                     <div className="mt-3 flex gap-2">
                                         <button type="button" onClick={() => setForm((current) => ({ ...current, publishNow: true }))} className={`flex-1 rounded-md border px-3 py-2 text-sm font-semibold ${form.publishNow ? "border-primary bg-primaryLight text-primary" : "border-border text-textSecondary"}`}>
@@ -387,7 +387,7 @@ export default function ArtisanProductsPage() {
                             </div>
                         </div>
 
-                        <button type="submit" className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
+                        <button type="submit" className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark">
                             {editingId ? "Save Changes" : "Publish Product"}
                         </button>
                     </div>
@@ -399,7 +399,7 @@ export default function ArtisanProductsPage() {
                     {posts.filter((post) => post.artisanId === artisan.id).concat(posts.slice(0, 5)).map((post, index) => (
                         <div key={`${post.id}-${index}`} className="relative overflow-hidden rounded-md border border-border">
                             <PlaceholderMedia label={post.mediaType} ratio="square" tone={index % 2 === 0 ? "amber" : "clay"} src={post.thumbnail} />
-                            {post.mediaType === "reel" ? <span className="absolute right-2 top-2 rounded-full bg-black/70 p-1 text-white">?</span> : null}
+                            {post.mediaType === "reel" ? <span className="absolute right-2 top-2 rounded-full bg-brand-terracotta p-1 text-white">?</span> : null}
                         </div>
                     ))}
                 </section>

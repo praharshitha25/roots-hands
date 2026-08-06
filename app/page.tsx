@@ -1,36 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CalendarDays, Handshake, MessageCircle, Search, ShoppingBag, ShoppingCart, Truck } from "lucide-react";
-import AvatarBubble from "@/components/AvatarBubble";
+import {
+  ArrowRight,
+  Camera,
+  Home,
+  MessageCircle,
+  PackageCheck,
+  ShoppingBag,
+  ShoppingBasket,
+  Store,
+  UserRound,
+  Video,
+} from "lucide-react";
 import CraftLogo from "@/components/CraftLogo";
-import { artisans, products } from "@/lib/mockData";
 import { useAuth } from "@/context/AuthContext";
 
-const howItWorks = [
-  { label: "Discover artisans", icon: Search },
-  { label: "Buy direct, no middlemen", icon: ShoppingCart },
-  { label: "Support real craft", icon: Handshake },
+const activities = [
+  { title: "Rajesh's Cane Baskets", detail: "Ready for pickup", tag: "Active", icon: ShoppingBasket },
+  { title: "Poorna Pottery Collective", detail: "12 orders this week", tag: "Trending", icon: ShoppingBag },
+  { title: "Lakshmi's Weaving Reel", detail: "Viewed 400+ times", tag: "New", icon: Camera },
 ];
 
-const offers = [
-  { label: "Shop Products", icon: ShoppingBag },
-  { label: "Book Workshops", icon: CalendarDays },
-  { label: "Chat with Artisans", icon: MessageCircle },
-  { label: "Track Orders", icon: Truck },
+const problemCards = [
+  { title: "Local Demand", detail: "Bring nearby buyers to workshop-ready crafts.", icon: ShoppingBasket, highlight: false },
+  { title: "Simple Orders", detail: "Track requests, pickups, and repeat customers.", icon: ShoppingBag, highlight: true },
+  { title: "Story-Led Selling", detail: "Turn reels and photos into visible product moments.", icon: Camera, highlight: false },
 ];
 
-const landingProductImages = [
-  "/landing-products/vase-blue.svg",
-  "/landing-products/vase-marigold.svg",
+const steps = [
+  { title: "Discover", detail: "Customers find makers through craft reels.", icon: Video, highlight: false },
+  { title: "Connect", detail: "Chats turn product questions into confident orders.", icon: MessageCircle, highlight: true },
+  { title: "Receive", detail: "Pickup and delivery keep each order clear.", icon: PackageCheck, highlight: false },
+];
+
+const personas = [
+  { name: "Meera", role: "Basket Weaver", icon: UserRound },
+  { name: "Craftlo", role: "Marketplace", icon: Store },
+  { name: "Ananya", role: "Customer", icon: ShoppingBag },
+];
+
+const audiences = [
+  { title: "Artisans", detail: "For makers who want direct orders and visible stories.", icon: ShoppingBasket },
+  { title: "Customers", detail: "For shoppers who want real craft with clear pickup or delivery.", icon: ShoppingBag },
 ];
 
 export default function HomePage() {
   const router = useRouter();
   const { user, role, loading } = useAuth();
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     if (!loading && user) {
@@ -38,139 +57,189 @@ export default function HomePage() {
     }
   }, [router, user, role, loading]);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   if (loading || user) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-background px-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-primary shadow-soft">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primaryLight border-t-primary" />
+      <main className="flex min-h-screen items-center justify-center bg-brand-bg">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full border border-brand-border bg-white shadow-soft">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-brand-border border-t-brand-brown" />
         </div>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-[430px] overflow-hidden bg-background text-textPrimary shadow-soft md:max-w-[700px] md:rounded-[32px] md:border md:border-white/70 md:shadow-[0_24px_80px_rgba(26,22,20,0.18)] lg:my-6 lg:max-w-6xl">
-      <nav className={`sticky top-0 z-50 flex items-center justify-between px-4 py-3 transition md:px-6 lg:px-8 ${scrolled ? "bg-background/95 shadow-soft backdrop-blur" : "bg-transparent"}`}>
-        <CraftLogo size="sm" />
-        <div className="flex items-center gap-3">
-          <Link href="/auth" className="text-sm font-semibold text-honeyBrown">Login</Link>
-          <Link href="/auth" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white shadow-soft transition hover:bg-honeyBrown">Sign Up</Link>
+    <main className="mx-auto min-h-screen max-w-[1440px] bg-brand-bg text-text-primary">
+      <nav className="flex h-20 items-center justify-between border-b border-brand-border bg-brand-cream px-16 text-text-primary">
+        <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3">
+            <CraftLogo size="sm" showText={false} />
+            <span className="text-xl font-bold text-text-primary">Craftlo</span>
+          </div>
+          <Link href="/" className="flex items-center gap-2 rounded-full border border-brand-border bg-white px-4 py-2 text-sm font-bold text-text-primary">
+            <Home className="h-4 w-4" />
+            Home
+          </Link>
+        </div>
+        <div className="grid w-[360px] grid-cols-2 gap-3">
+          <Link href="/auth" className="rounded-md bg-brand-brown px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-brown-dark">
+            I'm an Artisan
+          </Link>
+          <Link href="/auth" className="rounded-md bg-brand-brown px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-brown-dark">
+            I'm Shopping
+          </Link>
         </div>
       </nav>
 
-      <section className="bg-background px-4 pb-8 pt-5 md:px-6 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10 lg:px-8 lg:pb-14 lg:pt-10">
-        <h1 className="font-heading text-4xl font-bold leading-tight text-black lg:col-start-1 lg:text-6xl">Handmade. Real. Yours.</h1>
-        <p className="mt-3 text-sm text-textSecondary lg:col-start-1 lg:max-w-md lg:text-base">Shop Indian artisans through a social marketplace.</p>
-        <div className="mt-6 rounded-3xl bg-white p-3 shadow-soft lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0">
-          <div className="overflow-hidden rounded-[24px] border border-border bg-white">
-            <div className="flex items-center justify-between border-b border-border bg-creamBrown px-3 py-2">
-              <CraftLogo size="sm" />
-              <div className="h-8 w-8 rounded-full bg-sandBrown" />
-            </div>
-            <div className="space-y-3 p-3">
-              {products.slice(0, 2).map((product, index) => {
-                const artisan = artisans.find((item) => item.id === product.artisanId) ?? artisans[index];
-                return (
-                  <article key={product.id} className="overflow-hidden rounded-2xl border border-border bg-white">
-                    <div className="flex items-center gap-2 px-3 py-2">
-                      <AvatarBubble initials={artisan.avatar} size="sm" ring />
-                      <div>
-                        <p className="text-xs font-semibold text-black">{artisan.name}</p>
-                        <p className="text-[10px] text-textSecondary">{artisan.craftType}</p>
-                      </div>
-                    </div>
-                    <div className={`${index === 0 ? "aspect-video" : "aspect-[4/3]"} overflow-hidden bg-creamBrown`}><img src={landingProductImages[index] ?? landingProductImages[0]} alt={product.title} className="h-full w-full object-cover" /></div>
-                    <div className="flex items-center justify-between px-3 py-2">
-                      <span className="text-xs font-semibold text-black">{product.title}</span>
-                      <span className="text-xs font-semibold text-primary">{"\u20B9"}{product.price.toLocaleString("en-IN")}</span>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+      <section className="grid grid-cols-[1fr_520px] gap-16 px-16 py-20">
+        <div className="flex flex-col justify-center">
+          <h1 className="text-7xl font-black leading-[1.02] tracking-normal text-black">
+            <span className="block">Where Craft</span>
+            <span className="block text-brand-brown">Meets Customer</span>
+          </h1>
+          <div className="mt-6 max-w-[560px] text-xl leading-8 text-text-muted">
+            <span className="block">A direct marketplace for handmade work, local pickup, and craft stories.</span>
+            <span className="block">Built for artisans who sell with trust and visibility.</span>
+          </div>
+          <div className="mt-10 flex gap-4">
+            <Link href="/auth" className="rounded-md bg-brand-brown px-7 py-4 text-base font-bold text-white transition hover:bg-brand-brown-dark">
+              Start Selling
+            </Link>
+            <Link href="/auth" className="rounded-md border border-brand-brown bg-white px-7 py-4 text-base font-bold text-brand-brown transition hover:bg-brand-brown hover:text-white">
+              Browse Crafts
+            </Link>
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 lg:col-start-1 lg:max-w-sm">
-          <Link href="/auth" className="rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-white shadow-soft transition hover:bg-honeyBrown">Sign Up</Link>
-          <Link href="/auth" className="rounded-full border-2 border-honeyBrown px-4 py-3 text-center text-sm font-semibold text-honeyBrown transition hover:bg-white">Login</Link>
-        </div>
-      </section>
 
-      <section className="bg-white px-4 py-8 md:px-6 lg:px-8">
-        <div className="flex flex-col gap-3">
-          {howItWorks.map((step, index) => {
-            const Icon = step.icon;
-            return (
-              <div key={step.label} className="relative">
-                <div className="flex items-center gap-3 rounded-2xl bg-sandBrown p-4 shadow-soft">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-white"><Icon className="h-6 w-6" /></span>
-                  <h2 className="font-heading text-base font-bold text-black">{step.label}</h2>
+        <div className="rounded-md border border-brand-border bg-white p-6 shadow-soft">
+          <div className="mb-5 flex items-center justify-between">
+            <span className="text-sm font-bold uppercase text-text-muted">Live Craft Activity</span>
+            <span className="rounded-full bg-brand-terracotta px-3 py-1 text-xs font-bold text-white">Now</span>
+          </div>
+          <div className="space-y-4">
+            {activities.map((activity, index) => {
+              const Icon = activity.icon;
+              return (
+                <div key={activity.title}>
+                  <div className="flex items-center gap-4 rounded-md border border-brand-border bg-white p-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-terracotta text-white">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h2 className="text-base font-bold text-text-primary">{activity.title}</h2>
+                      <span className="mt-1 block text-sm text-text-muted">{activity.detail}</span>
+                    </div>
+                    <span className="rounded-full bg-brand-terracotta px-3 py-1 text-xs font-bold text-white">{activity.tag}</span>
+                  </div>
+                  {index < activities.length - 1 ? <ArrowRight className="mx-auto mt-4 h-5 w-5 rotate-90 text-brand-brown" /> : null}
                 </div>
-                {index < howItWorks.length - 1 ? <div className="mx-auto h-5 w-px bg-honeyBrown/60" /> : null}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <section className="bg-creamBrown px-4 py-8 md:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          {offers.map((offer) => {
-            const Icon = offer.icon;
+      <section className="px-16 py-14">
+        <h2 className="text-4xl font-black text-text-primary">Built For Real Craft Problems</h2>
+        <div className="mt-8 grid grid-cols-3 gap-6">
+          {problemCards.map((card) => (
+            <FeatureCard key={card.title} {...card} />
+          ))}
+        </div>
+      </section>
+
+      <section className="px-16 py-14">
+        <h2 className="text-4xl font-black text-text-primary">How Craftlo Works</h2>
+        <div className="mt-8 grid grid-cols-3 gap-6">
+          {steps.map((step) => (
+            <FeatureCard key={step.title} {...step} />
+          ))}
+        </div>
+      </section>
+
+      <section className="px-16 py-14">
+        <h2 className="text-4xl font-black text-text-primary">A Living Craft Economy</h2>
+        <div className="mt-8 rounded-md border border-brand-border bg-white p-8">
+          <div className="flex items-center justify-between">
+            {personas.map((persona, index) => {
+              const Icon = persona.icon;
+              return (
+                <div key={persona.name} className="flex items-center gap-8">
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-terracotta text-white">
+                      <Icon className="h-7 w-7" />
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-black text-text-primary">{persona.name}</h3>
+                      <span className="text-sm font-semibold text-text-muted">{persona.role}</span>
+                    </div>
+                  </div>
+                  {index < personas.length - 1 ? <ArrowRight className="h-7 w-7 text-brand-brown" /> : null}
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-8 inline-flex rounded-full border border-brand-border bg-brand-cream px-5 py-2 text-sm font-bold text-text-primary">
+            Meera the Basket Weaver - Craftlo Marketplace - Ananya the Customer
+          </div>
+        </div>
+      </section>
+
+      <section className="px-16 py-14">
+        <h2 className="text-4xl font-black text-text-primary">Who Is This For?</h2>
+        <div className="mt-8 grid grid-cols-2 gap-6">
+          {audiences.map((audience) => {
+            const Icon = audience.icon;
             return (
-              <article key={offer.label} className="rounded-2xl border border-honeyBrown bg-white p-4 shadow-soft">
-                <Icon className="h-7 w-7 text-primary" />
-                <h2 className="mt-4 font-heading text-sm font-bold text-black">{offer.label}</h2>
+              <article key={audience.title} className="rounded-md border border-brand-border bg-white p-7 shadow-soft">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-terracotta text-white">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-5 text-2xl font-black text-text-primary">{audience.title}</h3>
+                <span className="mt-3 block text-base font-medium text-text-muted">{audience.detail}</span>
               </article>
             );
           })}
         </div>
       </section>
 
-      <section className="bg-white px-4 py-8 md:px-6 lg:px-8">
-        <div className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-1">
-          {artisans.map((artisan) => (
-            <Link key={artisan.id} href={`/shop/${artisan.id}`} className="w-24 shrink-0 snap-start text-center">
-              <AvatarBubble initials={artisan.avatar} size="lg" ring />
-              <h2 className="mt-2 truncate font-heading text-sm font-bold text-black">{artisan.name.split(" ")[0]}</h2>
-              <p className="truncate text-xs text-textSecondary">{artisan.craftType}</p>
-            </Link>
-          ))}
-          <Link href="/search" className="flex w-20 shrink-0 snap-start items-center justify-center rounded-2xl border border-primary text-sm font-semibold text-primary">See All</Link>
-        </div>
-      </section>
-
-      <section className="grid grid-cols-3 gap-2 bg-creamBrown px-4 py-7 md:px-6 lg:px-8 text-center">
-        {[['50+', 'Artisans'], ['200+', 'Products'], ['10+', 'Crafts']].map(([number, label]) => (
-          <div key={label} className="rounded-2xl bg-white px-2 py-4 shadow-soft">
-            <p className="font-heading text-2xl font-bold text-primary">{number}</p>
-            <p className="mt-1 text-xs text-black">{label}</p>
+      <footer className="flex items-center justify-between border-t border-brand-border bg-brand-cream px-16 py-10">
+        <div>
+          <div className="flex items-center gap-3">
+            <CraftLogo size="sm" showText={false} />
+            <span className="text-2xl font-black text-text-primary">Craftlo</span>
           </div>
-        ))}
-      </section>
-
-      <footer className="bg-honeyBrown px-4 py-8 md:px-6 lg:px-8 text-creamBrown">
-        <div className="flex justify-center">
-          <CraftLogo size="md" showText={false} />
+          <span className="mt-2 block text-sm font-semibold text-text-muted">Handmade stories, direct orders, local trust.</span>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 lg:col-start-1 lg:max-w-sm">
-          <Link href="/auth" className="rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-white shadow-soft transition hover:bg-caramel">Sign Up</Link>
-          <Link href="/auth" className="rounded-full border-2 border-creamBrown px-4 py-3 text-center text-sm font-semibold text-creamBrown transition hover:bg-white/10">Login</Link>
+        <div className="flex items-center gap-8 text-sm font-bold text-text-primary">
+          <Link href="/auth">About</Link>
+          <Link href="/auth">Contact</Link>
+          <Link href="/auth">Artisan Stories</Link>
         </div>
-        <div className="mt-6 flex justify-center gap-5 text-xs font-semibold">
-          <Link href="/feed">Feed</Link>
-          <Link href="/search">Search</Link>
-          <Link href="/orders">Orders</Link>
-        </div>
-        <p className="mt-5 text-center text-xs">&copy; 2026 Craftlo</p>
       </footer>
     </main>
+  );
+}
+
+interface FeatureCardProps {
+  title: string;
+  detail: string;
+  icon: React.ComponentType<{ className?: string }>;
+  highlight: boolean;
+}
+
+function FeatureCard({ title, detail, icon: Icon, highlight }: FeatureCardProps) {
+  const base = "rounded-md border p-7 shadow-soft";
+  const tone = highlight ? "border-brand-terracotta bg-brand-terracotta text-white" : "border-brand-border bg-white text-text-primary";
+  const iconTone = highlight ? "bg-white text-brand-terracotta" : "bg-brand-terracotta text-white";
+  const detailTone = highlight ? "text-white" : "text-text-muted";
+
+  return (
+    <article className={`${base} ${tone}`}>
+      <span className={`flex h-12 w-12 items-center justify-center rounded-full ${iconTone}`}>
+        <Icon className="h-6 w-6" />
+      </span>
+      <h3 className="mt-5 text-2xl font-black">{title}</h3>
+      <span className={`mt-3 block text-base font-medium ${detailTone}`}>{detail}</span>
+    </article>
   );
 }

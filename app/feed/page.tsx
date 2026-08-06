@@ -72,12 +72,12 @@ export default function FeedPage() {
           {workshops.map((workshop) => {
             const seatsLeft = workshop.totalSeats - workshop.bookedSeats;
             return (
-              <article key={workshop.id} className="overflow-hidden rounded-md border border-border bg-background">
+              <article key={workshop.id} className="overflow-hidden rounded-md border border-brand-border bg-white">
                 <PlaceholderMedia label={workshop.title} ratio="wide" tone="green" src={workshop.image} />
                 <div className="space-y-2 p-3">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="line-clamp-2 text-sm font-bold text-textPrimary">{workshop.title}</h3>
-                    <span className="shrink-0 rounded-full bg-primaryLight px-2 py-1 text-[10px] font-semibold text-primary">{seatsLeft} left</span>
+                    <span className="shrink-0 rounded-full bg-brand-terracotta px-2 py-1 text-[10px] font-semibold text-white">{seatsLeft} left</span>
                   </div>
                   <p className="text-xs text-textSecondary">{workshop.date} {"\u2022"} {workshop.time}</p>
                   <p className="text-sm font-bold text-primary">{"\u20B9"}{workshop.price.toLocaleString("en-IN")}</p>
@@ -128,7 +128,7 @@ export default function FeedPage() {
               <div className="min-w-0 flex-1">
                 <button type="button" onClick={() => router.push(`/product/${sheetProduct.id}`)} className="text-left text-base font-bold text-textPrimary hover:text-primary">{sheetProduct.title}</button>
                 <p className="mt-1 text-lg font-bold text-primary">{"\u20B9"}{sheetProduct.price.toLocaleString("en-IN")}</p>
-                <button type="button" onClick={() => router.push("/checkout")} className="mt-3 w-full cursor-pointer rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-honeyBrown">
+                <button type="button" onClick={() => router.push("/checkout")} className="mt-3 w-full cursor-pointer rounded-md bg-brand-brown px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-brown-dark">
                   Buy Now
                 </button>
               </div>
@@ -155,7 +155,7 @@ function PostCard({ post, artisanName, artisanAvatar, liked, expanded, onLike, o
   const displayLikes = liked ? post.likes + 1 : post.likes;
 
   return (
-    <article className="border-y border-border bg-background">
+    <article className="rounded-md border border-brand-border bg-white">
       <div className="flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-3">
           <AvatarBubble initials={artisanAvatar} size="sm" />
@@ -201,7 +201,7 @@ function PostCard({ post, artisanName, artisanAvatar, liked, expanded, onLike, o
             </button>
           </div>
           {post.taggedProducts.length > 0 ? (
-            <button type="button" onClick={onShop} className="flex cursor-pointer items-center gap-1 rounded-full bg-primaryLight px-3 py-1 text-xs font-semibold text-primary transition hover:bg-sandBrown">
+            <button type="button" onClick={onShop} className="flex cursor-pointer items-center gap-1 rounded-full bg-brand-terracotta px-3 py-1 text-xs font-semibold text-white transition hover:bg-brand-terracotta">
               <ShoppingBag className="h-3.5 w-3.5" /> ?? Tap to shop
             </button>
           ) : null}
@@ -214,7 +214,6 @@ function PostCard({ post, artisanName, artisanAvatar, liked, expanded, onLike, o
     </article>
   );
 }
-
 
 
 

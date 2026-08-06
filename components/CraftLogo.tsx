@@ -12,7 +12,7 @@ const sizeMap: Record<NonNullable<CraftLogoProps["size"]>, string> = {
 export default function CraftLogo({ size = "md", showText = true }: CraftLogoProps) {
   return (
     <div className="flex items-center gap-2">
-      <svg className={sizeMap[size]} viewBox="0 0 64 64" fill="none" aria-label="Craftlo">
+      <svg className={sizeMap[size]} viewBox="0 0 64 64" fill="none" aria-label="Artisan Connect">
         <rect width="64" height="64" rx="18" fill="var(--honey-brown)" />
         <path
           d="M20 37c0-9.4 5.8-17 13-17 5.6 0 10.4 4.7 12.2 11.3C39.7 29 33.7 31.1 30 36.7c-2.5 3.8-6.2 5.2-10 4.4V37Z"
@@ -24,7 +24,7 @@ export default function CraftLogo({ size = "md", showText = true }: CraftLogoPro
         />
         <circle cx="31" cy="27" r="3" fill="var(--white)" />
       </svg>
-      {showText ? <span className="text-xl font-bold text-textPrimary">Craftlo</span> : null}
+      {showText ? <span className="text-xl font-bold text-textPrimary">Artisan Connect</span> : null}
     </div>
   );
 }

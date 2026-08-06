@@ -61,7 +61,7 @@ export default function SearchPage() {
           <h1 className="text-lg font-bold text-textPrimary">Trending Artisans</h1>
           <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto">
             {artisans.map((artisan) => (
-              <article key={artisan.id} className="w-36 shrink-0 rounded-md border border-border bg-background p-3 text-center">
+              <article key={artisan.id} className="w-36 shrink-0 rounded-md border border-brand-border bg-white p-3 text-center">
                 <div className="flex justify-center">
                   <AvatarBubble initials={artisan.avatar} size="lg" ring />
                 </div>

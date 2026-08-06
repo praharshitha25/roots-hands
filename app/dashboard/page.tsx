@@ -61,12 +61,12 @@ export default function DashboardPage() {
         {dashboardStats.map((stat) => {
           const Icon = statIcons[stat.id] ?? PackageCheck;
           return (
-            <article key={stat.id} className="group rounded-2xl border border-white/80 bg-gradient-to-br from-white via-white to-creamBrown p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <article key={stat.id} className="group rounded-2xl border border-brand-border bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
               <div className="flex items-start justify-between gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primaryLight text-primary shadow-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-terracotta text-white shadow-sm">
                   <Icon className="h-5 w-5" />
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-success">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-terracotta px-2 py-1 text-[10px] font-bold text-white">
                   <ArrowUpRight className="h-3 w-3" />
                   {stat.change}
                 </span>
@@ -83,9 +83,9 @@ export default function DashboardPage() {
           {recentOrders.slice(0, 3).map((order) => {
             const product = products.find((item) => item.id === order.productId);
             return (
-              <article key={order.id} className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-3 shadow-sm transition hover:border-primary/40 hover:shadow-md">
+              <article key={order.id} className="flex items-center justify-between gap-3 rounded-2xl border border-brand-border bg-white p-3 shadow-sm transition hover:border-brand-border hover:shadow-md">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-border bg-creamBrown">
+                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-brand-border bg-white">
                     <PlaceholderMedia label={order.productName} ratio="square" tone="clay" src={product?.images[0]} />
                   </div>
                   <div className="min-w-0">
@@ -106,14 +106,14 @@ export default function DashboardPage() {
           {announcements.map((item) => {
             const Icon = item.type === "booking" ? CalendarCheck : item.type === "payout" ? IndianRupee : MessageCircle;
             return (
-              <article key={item.id} className="flex gap-3 rounded-2xl border border-transparent bg-white p-3 shadow-sm transition hover:border-primary/30 hover:bg-creamBrown/60 hover:shadow-md">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primaryLight text-primary">
+              <article key={item.id} className="flex gap-3 rounded-2xl border border-brand-border bg-white p-3 shadow-sm transition hover:border-brand-border hover:shadow-md">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-terracotta text-white">
                   <Icon className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-3">
                     <p className="text-sm font-bold text-black">{item.title}</p>
-                    <span className="shrink-0 rounded-full bg-sandBrown/60 px-2 py-1 text-[10px] font-semibold text-textSecondary">{item.createdAt}</span>
+                    <span className="shrink-0 rounded-full bg-brand-terracotta px-2 py-1 text-[10px] font-semibold text-white">{item.createdAt}</span>
                   </div>
                   <p className="mt-1 text-xs leading-5 text-textSecondary">{item.detail}</p>
                 </div>
@@ -127,7 +127,7 @@ export default function DashboardPage() {
         <h2 className="font-bold text-black">Try saying:</h2>
         <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
           {voiceCommandExamples.map((command) => (
-            <button key={command} onClick={() => setVoice(true)} className="shrink-0 cursor-pointer rounded-full border border-border bg-white px-3 py-2 text-xs font-semibold shadow-sm transition hover:border-primary hover:bg-primaryLight hover:text-primary">
+            <button key={command} onClick={() => setVoice(true)} className="shrink-0 cursor-pointer rounded-full border border-brand-border bg-white px-3 py-2 text-xs font-semibold shadow-sm transition hover:border-primary hover:bg-primaryLight hover:text-primary">
               {command}
             </button>
           ))}

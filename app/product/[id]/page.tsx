@@ -34,7 +34,7 @@ export default function ProductPage() {
       <AppShell>
         <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 p-6 text-center">
           <h1 className="text-xl font-bold text-textPrimary">Product not found</h1>
-          <button type="button" onClick={() => router.push("/search")} className="cursor-pointer rounded-md bg-primary px-4 py-2 font-semibold text-white transition hover:bg-honeyBrown">
+          <button type="button" onClick={() => router.push("/search")} className="cursor-pointer rounded-md bg-brand-brown px-4 py-2 font-semibold text-white transition hover:bg-brand-brown-dark">
             Browse products
           </button>
         </div>
@@ -97,7 +97,7 @@ export default function ProductPage() {
                 <p className="truncate text-xs text-textSecondary">{artisan.city}, {artisan.state}</p>
               </div>
             </div>
-            <button type="button" onClick={() => router.push(`/shop/${artisan.id}`)} className="shrink-0 cursor-pointer rounded-md border border-primary px-3 py-2 text-xs font-semibold text-primary transition hover:bg-primaryLight">
+            <button type="button" onClick={() => router.push(`/shop/${artisan.id}`)} className="shrink-0 cursor-pointer rounded-md border border-brand-brown px-3 py-2 text-xs font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
               Visit Shop
             </button>
           </div>
@@ -131,7 +131,7 @@ export default function ProductPage() {
             </div>
           </div>
 
-          <button type="button" onClick={() => setShowAr(true)} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-primary px-4 py-3 font-semibold text-primary transition hover:bg-primaryLight">
+          <button type="button" onClick={() => setShowAr(true)} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown px-4 py-3 font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
             <Camera className="h-5 w-5" /> See It in Your Space (AR)
           </button>
         </section>
@@ -140,10 +140,10 @@ export default function ProductPage() {
       <div className="h-44 lg:h-48" />
 
       <div className="fixed bottom-28 left-1/2 z-30 grid w-[calc(100%-1rem)] max-w-[430px] -translate-x-1/2 grid-cols-2 gap-3 rounded-xl border border-border bg-background p-4 shadow-soft lg:bottom-32 lg:max-w-[760px]">
-        <button type="button" onClick={() => setToast(`${quantity} item${quantity > 1 ? "s" : ""} added to cart`)} className="cursor-pointer rounded-md border border-primary px-4 py-3 font-semibold text-primary transition hover:bg-primaryLight">
+        <button type="button" onClick={() => setToast(`${quantity} item${quantity > 1 ? "s" : ""} added to cart`)} className="cursor-pointer rounded-md border border-brand-brown px-4 py-3 font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
           Add to Cart
         </button>
-        <button type="button" onClick={() => router.push("/checkout")} className="cursor-pointer rounded-md bg-primary px-4 py-3 font-semibold text-white transition hover:bg-honeyBrown">
+        <button type="button" onClick={() => router.push("/checkout")} className="cursor-pointer rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark">
           Buy Now
         </button>
       </div>
