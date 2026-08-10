@@ -7,7 +7,7 @@ export interface MockAuthSession {
   email: string;
 }
 
-export const AUTH_STORAGE_KEY = "craftlo-auth";
+export const AUTH_STORAGE_KEY = "artisan-connect-auth";
 
 export function getAuthSession(): MockAuthSession | null {
   if (typeof window === "undefined") return null;
@@ -31,7 +31,7 @@ export function getAuthSession(): MockAuthSession | null {
 
 export function saveAuthSession(session: MockAuthSession): void {
   window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-  window.localStorage.setItem("craftlo-role", session.role);
+  window.localStorage.setItem("artisan-connect-role", session.role);
 }
 
 export function clearAuthSession(): void {

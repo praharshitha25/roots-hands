@@ -32,11 +32,11 @@ export default function ArtisanProductsPage() {
         reelUrl: "",
         reelName: "",
         images: [
-            "https://loremflickr.com/640/640/pottery?lock=201",
-            "https://loremflickr.com/640/640/handicraft?lock=202",
-            "https://loremflickr.com/640/640/artisan?lock=203",
-            "https://loremflickr.com/640/640/craft?lock=204",
-            "https://loremflickr.com/640/640/workshop?lock=205",
+            "/landing-products/product-blue-glazed-terracotta-vase.svg",
+            "/landing-products/product-indigo-handloom-stole.svg",
+            "/landing-products/product-tree-of-life-wall-painting.svg",
+            "/landing-products/product-lotus-mandala-poster.svg",
+            "/landing-products/workshop-pottery.svg",
         ],
         publishNow: true,
     });
@@ -62,11 +62,11 @@ export default function ArtisanProductsPage() {
             reelUrl: "",
             reelName: "",
             images: [
-                "https://loremflickr.com/640/640/pottery?lock=201",
-                "https://loremflickr.com/640/640/handicraft?lock=202",
-                "https://loremflickr.com/640/640/artisan?lock=203",
-                "https://loremflickr.com/640/640/craft?lock=204",
-                "https://loremflickr.com/640/640/workshop?lock=205",
+                "/landing-products/product-blue-glazed-terracotta-vase.svg",
+                "/landing-products/product-indigo-handloom-stole.svg",
+                "/landing-products/product-tree-of-life-wall-painting.svg",
+                "/landing-products/product-lotus-mandala-poster.svg",
+                "/landing-products/workshop-pottery.svg",
             ],
             publishNow: true,
         });

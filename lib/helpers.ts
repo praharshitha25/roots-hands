@@ -34,7 +34,7 @@ export function getStoredAuth(): StoredAuth | null {
     return null;
   }
 
-  const raw = window.localStorage.getItem("craftlo-auth");
+  const raw = window.localStorage.getItem("artisan-connect-auth");
   if (!raw) {
     return null;
   }
@@ -51,7 +51,7 @@ export function saveAuth(auth: StoredAuth) {
     return;
   }
 
-  window.localStorage.setItem("craftlo-auth", JSON.stringify(auth));
+  window.localStorage.setItem("artisan-connect-auth", JSON.stringify(auth));
 }
 
 export function clearAuth() {
@@ -59,6 +59,6 @@ export function clearAuth() {
     return;
   }
 
-  window.localStorage.removeItem("craftlo-auth");
+  window.localStorage.removeItem("artisan-connect-auth");
 }
 

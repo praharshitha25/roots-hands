@@ -114,36 +114,12 @@ export default function LoginPage() {
   return (
     <AppShell hideNav>
       <section className="min-h-[calc(100vh-5rem)] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <div className="rounded-[28px] border border-white/70 bg-gradient-to-br from-honeyBrown via-caramel to-sandBrown p-6 text-white shadow-[0_20px_60px_rgba(168,112,62,0.22)] sm:p-8 lg:min-h-[620px] lg:p-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-              Handpicked artisan marketplace
-            </div>
-            <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl">Discover handcrafted stories that feel personal.</h1>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-creamBrown sm:text-base">
-              Shop unique handmade creations, meet trusted makers, and build a collection that feels rooted in culture and craft.
-            </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-white/20 bg-white/15 p-4 backdrop-blur">
-                <p className="text-2xl font-bold">4.9/5</p>
-                <p className="mt-1 text-sm text-creamBrown">Average artisan rating</p>
-              </div>
-              <div className="rounded-2xl border border-white/20 bg-white/15 p-4 backdrop-blur">
-                <p className="text-2xl font-bold">500+</p>
-                <p className="mt-1 text-sm text-creamBrown">Crafts ready to discover</p>
-              </div>
-            </div>
-            <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm leading-7 text-creamBrown backdrop-blur">
-              <p className="font-semibold text-white">Why people love Artisan Connect</p>
-              <p className="mt-2">Transparent stories, secure checkout, and a seamless experience for both buyers and artisans.</p>
-            </div>
-          </div>
+        <div className="mx-auto w-full max-w-xl">
           <div className="rounded-[28px] border border-brand-border bg-white/90 p-4 shadow-soft backdrop-blur sm:p-6 lg:p-7">
             <div className="mb-8 flex justify-center">
               <CraftLogo size="lg" showText={false} />
             </div>
-            <h1 className="text-center text-3xl font-bold text-textPrimary">Welcome!</h1>
+            <h1 className="text-center text-3xl font-bold text-textPrimary">Welcome to Artisan Connect</h1>
             <p className="mx-auto mt-2 max-w-72 text-center text-sm leading-6 text-textSecondary">
               Bringing artisans and art lovers closer together
             </p>

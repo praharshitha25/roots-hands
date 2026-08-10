@@ -38,7 +38,7 @@ const steps = [
 
 const personas = [
   { name: "Meera", role: "Basket Weaver", icon: UserRound },
-  { name: "Craftlo", role: "Marketplace", icon: Store },
+  { name: "Artisan Connect", role: "Marketplace", icon: Store },
   { name: "Ananya", role: "Customer", icon: ShoppingBag },
 ];
 
@@ -73,7 +73,7 @@ export default function HomePage() {
         <div className="flex items-center gap-5">
           <div className="flex items-center gap-3">
             <CraftLogo size="sm" showText={false} />
-            <span className="text-xl font-bold text-text-primary">Craftlo</span>
+            <span className="text-xl font-bold text-text-primary">Artisan Connect</span>
           </div>
           <Link href="/" className="flex items-center gap-2 rounded-full border border-brand-border bg-white px-4 py-2 text-sm font-bold text-text-primary">
             <Home className="h-4 w-4" />
@@ -148,7 +148,7 @@ export default function HomePage() {
       </section>
 
       <section className="px-16 py-14">
-        <h2 className="text-4xl font-black text-text-primary">How Craftlo Works</h2>
+        <h2 className="text-4xl font-black text-text-primary">How Artisan Connect Works</h2>
         <div className="mt-8 grid grid-cols-3 gap-6">
           {steps.map((step) => (
             <FeatureCard key={step.title} {...step} />
@@ -179,7 +179,7 @@ export default function HomePage() {
             })}
           </div>
           <div className="mt-8 inline-flex rounded-full border border-brand-border bg-brand-cream px-5 py-2 text-sm font-bold text-text-primary">
-            Meera the Basket Weaver - Craftlo Marketplace - Ananya the Customer
+            Meera the Basket Weaver - Artisan Connect Marketplace - Ananya the Customer
           </div>
         </div>
       </section>
@@ -206,7 +206,7 @@ export default function HomePage() {
         <div>
           <div className="flex items-center gap-3">
             <CraftLogo size="sm" showText={false} />
-            <span className="text-2xl font-black text-text-primary">Craftlo</span>
+            <span className="text-2xl font-black text-text-primary">Artisan Connect</span>
           </div>
           <span className="mt-2 block text-sm font-semibold text-text-muted">Handmade stories, direct orders, local trust.</span>
         </div>
