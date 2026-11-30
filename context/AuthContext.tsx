@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut as firebaseSignOut, User } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
-import { firebaseConfigError, getDb, getFirebaseAuth } from "@/lib/firebase";
+import { firebaseConfigError, getDb, getFirebaseAuth, getFirestoreErrorMessage } from "@/lib/firebase";
 import { clearAuthSession } from "@/lib/auth";
 
 type Role = "consumer" | "artisan";
@@ -92,9 +92,9 @@ function FirebaseAuthProvider({ children }: { children: React.ReactNode }) {
             setMyArtisanId(data.linkedArtisanId || data.artisanId || uid);
             setError(null);
             setProfileStatus("ready");
-        }, () => {
+        }, (profileError) => {
             window.clearTimeout(timer);
-            setError("Unable to load your Firebase profile. Check your connection and Firestore permissions.");
+            setError(getFirestoreErrorMessage(profileError));
             setProfileStatus("error");
         });
 
