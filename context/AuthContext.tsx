@@ -2,11 +2,12 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut as firebaseSignOut, User } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 import { clearAuthSession } from "@/lib/auth";
 
 type Role = "consumer" | "artisan";
+type ProfileStatus = "loading" | "ready" | "missing" | "error";
 
 interface AuthProfile {
     name: string;
@@ -18,67 +19,81 @@ interface AuthContextValue {
     profile: AuthProfile | null;
     role: Role | null;
     myArtisanId: string | null;
+    profileStatus: ProfileStatus;
     loading: boolean;
     error: string | null;
     signOut: () => Promise<void>;
 }
 
+// Signup writes users/{uid} just after the auth user exists, so give the doc a moment to appear.
+const PROFILE_WAIT_MS = 5000;
+
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
+    const [authReady, setAuthReady] = useState(false);
     const [profile, setProfile] = useState<AuthProfile | null>(null);
     const [role, setRole] = useState<Role | null>(null);
     const [myArtisanId, setMyArtisanId] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [profileStatus, setProfileStatus] = useState<ProfileStatus>("loading");
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         clearAuthSession();
-
-        const unsubscribe = onAuthStateChanged(auth, async (u) => {
-            setLoading(true);
-            setError(null);
-            setProfile(null);
-            if (u) {
-                setUser(u);
-                try {
-                    const ref = doc(db, "users", u.uid);
-                    const snap = await getDoc(ref);
-                    if (snap.exists()) {
-                        const data = snap.data() as { role?: Role; name?: string; email?: string; linkedArtisanId?: string; artisanId?: string };
-                        // linkedArtisanId bridges to mock artisans (e.g. "a1") until products move to Firestore.
-                        setMyArtisanId(data.linkedArtisanId || data.artisanId || u.uid);
-                        setProfile({
-                            name: typeof data.name === "string" ? data.name : "",
-                            email: typeof data.email === "string" ? data.email : u.email ?? "",
-                        });
-                        setRole(data.role === "artisan" || data.role === "consumer" ? data.role : null);
-                    } else {
-                        setProfile({ name: "", email: u.email ?? "" });
-                        setRole(null);
-                    }
-                } catch {
-                    setRole(null);
-                    setError("Unable to load your Firebase profile. Check your connection and Firestore permissions.");
-                }
-            } else {
-                setUser(null);
-                setProfile(null);
-                setRole(null);
-                setMyArtisanId(null);
-            }
-            setLoading(false);
+        return onAuthStateChanged(auth, (u) => {
+            setUser(u);
+            // Same batch as setUser, so no render sees a signed-in user with a stale "missing" status.
+            setProfileStatus(u ? "loading" : "missing");
+            setAuthReady(true);
         }, () => {
             setUser(null);
-            setProfile(null);
-            setRole(null);
             setError("Unable to check your Firebase sign-in state. Refresh the page and try again.");
-            setLoading(false);
+            setAuthReady(true);
+        });
+    }, []);
+
+    const uid = user?.uid;
+    const email = user?.email ?? "";
+
+    useEffect(() => {
+        setProfile(null);
+        setRole(null);
+        setMyArtisanId(null);
+        setError(null);
+        if (!uid) {
+            setProfileStatus("missing");
+            return;
+        }
+
+        setProfileStatus("loading");
+        const timer = window.setTimeout(() => setProfileStatus((current) => (current === "loading" ? "missing" : current)), PROFILE_WAIT_MS);
+        const unsubscribe = onSnapshot(doc(db, "users", uid), (snap) => {
+            if (!snap.exists()) return;
+            window.clearTimeout(timer);
+            const data = snap.data() as { role?: Role; name?: string; email?: string; linkedArtisanId?: string; artisanId?: string };
+            setProfile({
+                name: typeof data.name === "string" ? data.name : "",
+                email: typeof data.email === "string" ? data.email : email,
+            });
+            setRole(data.role === "artisan" || data.role === "consumer" ? data.role : null);
+            // linkedArtisanId bridges to mock artisans (e.g. "a1") until products move to Firestore.
+            setMyArtisanId(data.linkedArtisanId || data.artisanId || uid);
+            setError(null);
+            setProfileStatus("ready");
+        }, () => {
+            window.clearTimeout(timer);
+            setError("Unable to load your Firebase profile. Check your connection and Firestore permissions.");
+            setProfileStatus("error");
         });
 
-        return () => unsubscribe();
-    }, []);
+        return () => {
+            window.clearTimeout(timer);
+            unsubscribe();
+        };
+    }, [uid, email]);
+
+    const loading = !authReady || (!!user && profileStatus === "loading");
 
     const signOut = async () => {
         try {
@@ -88,7 +103,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
-    return <AuthContext.Provider value={{ user, profile, role, myArtisanId, loading, error, signOut }}>{children}</AuthContext.Provider>;
+    return (
+        <AuthContext.Provider value={{ user, profile, role, myArtisanId, profileStatus, loading, error, signOut }}>
+            {children}
+        </AuthContext.Provider>
+    );
 }
 
 export function useAuth() {

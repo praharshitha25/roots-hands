@@ -1,7 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
 import { Apple, ChevronRight, Eye, EyeOff } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CraftLogo from "@/components/CraftLogo";
@@ -17,7 +16,6 @@ type Role = "Consumer" | "Artisan";
 type FieldErrors = Partial<Record<"emailPhone" | "password" | "name" | "confirmPassword" | "shopName", string>>;
 
 export default function LoginPage() {
-  const router = useRouter();
   const [activeTab, setActiveTab] = useState<AuthTab>("Login");
   const [role, setRole] = useState<Role>("Consumer");
   const [showPassword, setShowPassword] = useState(false);
@@ -32,8 +30,6 @@ export default function LoginPage() {
     confirmPassword: "",
     shopName: "",
   });
-
-  const loginLabel = useMemo(() => (role === "Artisan" ? "/dashboard" : "/feed"), [role]);
 
   const validate = (mode: AuthTab) => {
     const nextErrors: FieldErrors = {};
@@ -94,8 +90,7 @@ export default function LoginPage() {
             await firebaseSignOut(auth);
             throw new Error("Your Firebase account profile is missing. Contact support.");
           }
-          const roleFromDb = snap.exists() ? snap.data().role : null;
-          router.push(roleFromDb === "artisan" ? "/dashboard" : "/feed");
+          // AuthGuard redirects once the profile listener reports the role.
           return;
         }
 
@@ -114,7 +109,6 @@ export default function LoginPage() {
           await firebaseSignOut(auth);
           throw error;
         }
-        router.push(role === "Artisan" ? "/dashboard" : "/feed");
       } catch (error) {
         setToast(error instanceof Error ? error.message : "Authentication failed");
       }

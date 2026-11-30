@@ -7,57 +7,51 @@ import { useAuth } from "@/context/AuthContext";
 const publicRoutes = ["/", "/login", "/auth", "/signin", "/sigin"];
 const authRoutes = ["/login", "/auth", "/signin", "/sigin"];
 
+const spinner = (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white/60">
+        <div className="h-12 w-12 animate-spin rounded-full border-4 border-primaryLight border-t-primary" />
+    </div>
+);
+
 export default function AuthGuard({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const router = useRouter();
-    const { user, role, loading, error } = useAuth();
+    const { user, role, loading, error, profileStatus } = useAuth();
+    const isPublic = publicRoutes.includes(pathname);
     const requiresArtisanRole = pathname === "/dashboard" || pathname.startsWith("/artisan/");
 
+    // Only redirect once the profile (and so the role) is known.
+    let target: string | null = null;
+    if (!loading) {
+        if (!user) target = isPublic ? null : "/auth";
+        else if (profileStatus !== "ready") target = null;
+        else if (requiresArtisanRole && role !== "artisan") target = "/feed";
+        else if (authRoutes.includes(pathname)) target = role === "artisan" ? "/dashboard" : "/feed";
+    }
+
     useEffect(() => {
-        if (loading || error) return;
+        if (target) router.replace(target);
+    }, [router, target]);
 
-        if (!user) {
-            if (!publicRoutes.includes(pathname)) router.replace("/auth");
-            return;
-        }
-
-        if (requiresArtisanRole && role !== "artisan") {
-            router.replace("/feed");
-            return;
-        }
-
-        if (authRoutes.includes(pathname)) {
-            router.replace(role === "artisan" ? "/dashboard" : "/feed");
-        }
-    }, [pathname, router, user, role, loading, error, requiresArtisanRole]);
-
-    if (loading) {
+    // Public pages stay mounted (the login form keeps its state and toasts) with the spinner on top.
+    if (isPublic) {
         return (
-            <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white/60">
-                <div className="h-12 w-12 animate-spin rounded-full border-4 border-primaryLight border-t-primary" />
-            </div>
+            <>
+                {children}
+                {loading || target ? spinner : null}
+            </>
         );
     }
 
-    if (error) {
+    if (loading || target) return spinner;
+
+    if (profileStatus === "error" || profileStatus === "missing") {
         return (
             <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-white px-6 text-center" role="alert">
-                <p className="font-semibold text-textPrimary">{error}</p>
+                <p className="font-semibold text-textPrimary">{error ?? "Your account profile is missing. Contact support."}</p>
                 <button type="button" onClick={() => window.location.reload()} className="rounded-md bg-primary px-4 py-2 font-semibold text-white">
                     Retry
                 </button>
-            </div>
-        );
-    }
-
-    if (
-        (!user && !publicRoutes.includes(pathname)) ||
-        (user && requiresArtisanRole && role !== "artisan") ||
-        (user && authRoutes.includes(pathname))
-    ) {
-        return (
-            <div className="fixed inset-0 z-[100] flex items-center justify-center bg-white/60">
-                <div className="h-12 w-12 animate-spin rounded-full border-4 border-primaryLight border-t-primary" />
             </div>
         );
     }
