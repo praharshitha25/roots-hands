@@ -1,0 +1,59 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // linkedArtisanId (set by an admin in the console) > artisanId > uid. Mirrors AuthContext.
+    function myArtisanId() {
+      let me = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return me.get('linkedArtisanId', me.get('artisanId', request.auth.uid));
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+
+      // Clients may not claim another artisan's id or a console-only link at signup.
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role in ['consumer', 'artisan']
+        && request.resource.data.get('artisanId', request.auth.uid) == request.auth.uid
+        && !('linkedArtisanId' in request.resource.data);
+
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'artisanId', 'linkedArtisanId']) == false;
+
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow read: if signedIn()
+        && (resource.data.buyerUid == request.auth.uid || resource.data.artisanId == myArtisanId());
+
+      allow create: if signedIn()
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.status == 'ordered';
+
+      allow update: if signedIn()
+        && resource.data.artisanId == myArtisanId()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['ordered', 'being_made', 'packed', 'ready_for_pickup', 'out_for_delivery', 'delivered', 'completed'];
+
+      allow delete: if false;
+    }
+
+    // Legacy single-doc order list; no longer used.
+    match /appState/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
