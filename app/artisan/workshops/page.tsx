@@ -26,7 +26,7 @@ export default function ArtisanWorkshopsPage() {
         totalSeats: Number(f.get("seats") ?? 10),
         bookedSeats: 0,
         location: String(f.get("location") ?? "Studio"),
-        image: "/landing-products/workshop-pottery.svg",
+        image: "/images/workshops/w1-1.webp",
       },
       ...c,
     ]);

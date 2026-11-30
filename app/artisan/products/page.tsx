@@ -32,11 +32,11 @@ export default function ArtisanProductsPage() {
         reelUrl: "",
         reelName: "",
         images: [
-            "/landing-products/product-blue-glazed-terracotta-vase.svg",
-            "/landing-products/product-indigo-handloom-stole.svg",
-            "/landing-products/product-tree-of-life-wall-painting.svg",
-            "/landing-products/product-lotus-mandala-poster.svg",
-            "/landing-products/workshop-pottery.svg",
+            "/images/products/p1-1.webp",
+            "/images/products/p5-1.webp",
+            "/images/products/p11-1.webp",
+            "/images/products/p12-1.webp",
+            "/images/workshops/w1-1.webp",
         ],
         publishNow: true,
     });
@@ -62,11 +62,11 @@ export default function ArtisanProductsPage() {
             reelUrl: "",
             reelName: "",
             images: [
-                "/landing-products/product-blue-glazed-terracotta-vase.svg",
-                "/landing-products/product-indigo-handloom-stole.svg",
-                "/landing-products/product-tree-of-life-wall-painting.svg",
-                "/landing-products/product-lotus-mandala-poster.svg",
-                "/landing-products/workshop-pottery.svg",
+                "/images/products/p1-1.webp",
+                "/images/products/p5-1.webp",
+                "/images/products/p11-1.webp",
+                "/images/products/p12-1.webp",
+                "/images/workshops/w1-1.webp",
             ],
             publishNow: true,
         });
@@ -346,7 +346,7 @@ export default function ArtisanProductsPage() {
                                     </div>
                                     {form.reelUrl ? (
                                         <div className="mb-3 overflow-hidden rounded-md border border-border bg-black">
-                                            <video controls muted playsInline loop preload="metadata" poster={editingProduct?.reelPoster ?? editingProduct?.images[0] ?? form.images[0] ?? "/landing-products/post-pottery-wheel.svg"} className="w-full" src={form.reelUrl} />
+                                            <video controls muted playsInline loop preload="metadata" poster={editingProduct?.reelPoster ?? editingProduct?.images[0] ?? form.images[0] ?? "/images/posts/post1-1.webp"} className="w-full" src={form.reelUrl} />
                                         </div>
                                     ) : (
                                         <div className="mb-3 rounded-md border border-dashed border-border bg-surface px-4 py-8 text-center text-sm text-textSecondary">

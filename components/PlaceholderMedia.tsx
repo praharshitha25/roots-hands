@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 interface PlaceholderMediaProps {
   label: string;
   ratio?: "square" | "video" | "wide";
@@ -19,10 +23,13 @@ const toneClass: Record<NonNullable<PlaceholderMediaProps["tone"]>, string> = {
 };
 
 export default function PlaceholderMedia({ label, ratio = "square", tone = "amber", src }: PlaceholderMediaProps) {
-  if (src) {
+  // Remember which src failed so a new src (e.g. the next gallery slide) gets a fresh try.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+
+  if (src && src !== failedSrc) {
     return (
       <div className={`${ratioClass[ratio]} w-full overflow-hidden bg-primaryLight`}>
-        <img src={src} alt={label} className="h-full w-full object-cover" loading="lazy" />
+        <img src={src} alt={label} className="h-full w-full object-cover" loading="lazy" onError={() => setFailedSrc(src)} />
       </div>
     );
   }

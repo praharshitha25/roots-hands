@@ -215,6 +215,7 @@ export default function HomePage() {
           <Link href="/auth">About</Link>
           <Link href="/auth">Contact</Link>
           <Link href="/auth">Artisan Stories</Link>
+          <a href="/images/CREDITS.md">Photo credits</a>
         </div>
       </footer>
     </main>

@@ -10,8 +10,11 @@ const sizeClass: Record<NonNullable<AvatarBubbleProps["size"]>, string> = {
   lg: "h-16 w-16 text-base",
 };
 
+// Image values: remote URLs, local /public paths, and artisan uploads (blob:/data:).
+const isImageValue = (value: string) => /^(https?:|\/|blob:|data:)/.test(value);
+
 function getInitials(value: string) {
-  if (value.startsWith("http")) return "";
+  if (isImageValue(value)) return "";
   return value
     .split(" ")
     .filter(Boolean)
@@ -21,7 +24,7 @@ function getInitials(value: string) {
 }
 
 export default function AvatarBubble({ initials, size = "sm", ring = false }: AvatarBubbleProps) {
-  const isImage = initials.startsWith("http");
+  const isImage = isImageValue(initials);
   const avatar = (
     <div className={`${sizeClass[size]} flex items-center justify-center overflow-hidden rounded-full bg-primaryLight font-semibold text-primary`}>
       {isImage ? <img src={initials} alt="Artisan profile" className="h-full w-full object-cover" loading="lazy" /> : getInitials(initials)}

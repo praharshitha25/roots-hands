@@ -45,7 +45,7 @@ export default function ShopPage() {
     return (
         <AppShell>
             <div className="relative">
-                <PlaceholderMedia label={`${artisan.shopName} \u2022 ${artisan.craftType}`} ratio="wide" tone="clay" src={artisan.avatar} />
+                <PlaceholderMedia label={`${artisan.shopName} \u2022 ${artisan.craftType}`} ratio="wide" tone="clay" src={workshops.find((item) => item.artisanId === artisan.id)?.image ?? artisan.avatar} />
                 <div className="absolute -bottom-8 left-4 rounded-full border-4 border-white">
                     <AvatarBubble initials={artisan.avatar} size="lg" />
                 </div>
