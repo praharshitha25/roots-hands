@@ -4,6 +4,7 @@ import AuthGuard from "@/components/AuthGuard";
 import AiChatWidget from "@/components/AiChatWidget";
 import PageBackButton from "@/components/PageBackButton";
 import { AuthProvider } from "@/context/AuthContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta charSet="utf-8" />
       </head>
       <body>
+        <LanguageProvider>
         <AuthProvider>
           <AuthGuard>
             <PageBackButton />
@@ -29,6 +31,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <AiChatWidget />
           </AuthGuard>
         </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { useT } from "@/context/LanguageContext";
 
 const publicRoutes = ["/", "/login", "/auth", "/signin", "/sigin"];
 const authRoutes = ["/login", "/auth", "/signin", "/sigin"];
@@ -17,6 +18,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const router = useRouter();
     const { user, role, loading, error, profileStatus, signOut } = useAuth();
+    const { t, tx } = useT();
     const isPublic = publicRoutes.includes(pathname);
     const requiresArtisanRole = pathname === "/dashboard" || pathname.startsWith("/artisan/");
 
@@ -48,10 +50,10 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
     if (profileStatus === "error" || profileStatus === "missing") {
         return (
             <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-white px-6 text-center" role="alert">
-                <p className="font-semibold text-textPrimary">{error ?? "Your account profile is missing. Contact support."}</p>
+                <p className="font-semibold text-textPrimary">{error ? tx(error) : t("Your account profile is missing. Contact support.")}</p>
                 <div className="flex gap-3">
                     <button type="button" onClick={() => window.location.reload()} className="rounded-md bg-primary px-4 py-2 font-semibold text-white">
-                        Retry
+                        {t("Retry")}
                     </button>
                     <button
                         type="button"
@@ -61,7 +63,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
                         }}
                         className="rounded-md border border-primary px-4 py-2 font-semibold text-primary"
                     >
-                        Sign out
+                        {t("Sign out")}
                     </button>
                 </div>
             </div>

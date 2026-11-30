@@ -1,6 +1,7 @@
 import { getApps, getApp, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
+import type { TKey } from "@/lib/i18n";
 
 // Each process.env.NEXT_PUBLIC_* must be written out literally so Next.js inlines it.
 const firebaseConfig = {
@@ -35,7 +36,7 @@ function getFirebaseApp() {
 export const getFirebaseAuth = () => getAuth(getFirebaseApp());
 export const getDb = () => getFirestore(getFirebaseApp());
 
-export function getFirestoreErrorMessage(error: unknown, fallback = "Something went wrong loading your profile.") {
+export function getFirestoreErrorMessage(error: unknown, fallback: TKey = "Something went wrong loading your profile."): TKey {
     console.error(error);
     const code = (error as { code?: string } | null)?.code ?? "";
     if (code.endsWith("permission-denied")) return "Database permissions blocked this request. The Firestore rules need updating.";

@@ -1,9 +1,11 @@
 "use client";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
 import type { Workshop } from "@/lib/mockData";
+import { useT } from "@/context/LanguageContext";
+import type { TKey } from "@/lib/i18n";
 interface WorkshopCardProps {
   workshop: Workshop;
-  actionLabel?: string;
+  actionLabel?: TKey;
   onAction?: () => void;
   showProgress?: boolean;
 }
@@ -13,6 +15,7 @@ export default function WorkshopCard({
   onAction,
   showProgress = false,
 }: WorkshopCardProps) {
+  const { t } = useT();
   const left = workshop.totalSeats - workshop.bookedSeats;
   const percent = Math.round((workshop.bookedSeats / workshop.totalSeats) * 100);
   return (
@@ -22,7 +25,7 @@ export default function WorkshopCard({
         <div className="flex justify-between gap-2">
           <h3 className="text-sm font-bold">{workshop.title}</h3>
           <span className="shrink-0 rounded-full bg-brand-terracotta px-2 py-1 text-[10px] font-semibold text-white">
-            {left} left
+            {t("{count} left", { count: left })}
           </span>
         </div>
         <p className="text-xs text-textSecondary">
@@ -34,7 +37,7 @@ export default function WorkshopCard({
               <div className="h-full bg-primary" style={{ width: `${percent}%` }} />
             </div>
             <p className="text-xs text-textSecondary">
-              {workshop.bookedSeats}/{workshop.totalSeats} seats booked
+              {t("{booked}/{total} seats booked", { booked: workshop.bookedSeats, total: workshop.totalSeats })}
             </p>
           </>
         ) : null}
@@ -47,7 +50,7 @@ export default function WorkshopCard({
           onClick={onAction}
           className="w-full cursor-pointer rounded-md bg-primary px-3 py-2 text-xs font-semibold text-white hover:bg-honeyBrown"
         >
-          {actionLabel}
+          {t(actionLabel)}
         </button>
       </div>
     </article>

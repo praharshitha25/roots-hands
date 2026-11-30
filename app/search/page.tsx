@@ -7,8 +7,10 @@ import AvatarBubble from "@/components/AvatarBubble";
 import ProductCard from "@/components/ProductCard";
 import { artisans, products, searchCategories } from "@/lib/mockData";
 import { findArtisan } from "@/lib/helpers";
+import { useT } from "@/context/LanguageContext";
 
 export default function SearchPage() {
+  const { t } = useT();
   const [query, setQuery] = useState<string>("");
   const [category, setCategory] = useState<string>("All");
   const [followingIds, setFollowingIds] = useState<string[]>([]);
@@ -37,7 +39,7 @@ export default function SearchPage() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className="w-full bg-transparent text-sm outline-none"
-            placeholder="Search products, artisans, crafts"
+            placeholder={t("Search products, artisans, crafts")}
           />
         </label>
         <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
@@ -50,7 +52,7 @@ export default function SearchPage() {
                 category === item ? "border-primary bg-primaryLight text-primary" : "border-border text-textSecondary"
               }`}
             >
-              {item}
+              {t(item)}
             </button>
           ))}
         </div>
@@ -58,7 +60,7 @@ export default function SearchPage() {
 
       {query.trim().length === 0 && category === "All" ? (
         <section className="p-4">
-          <h1 className="text-lg font-bold text-textPrimary">Trending Artisans</h1>
+          <h1 className="text-lg font-bold text-textPrimary">{t("Trending Artisans")}</h1>
           <div className="no-scrollbar mt-3 flex gap-3 overflow-x-auto">
             {artisans.map((artisan) => (
               <article key={artisan.id} className="w-36 shrink-0 rounded-md border border-brand-border bg-white p-3 text-center">
@@ -68,7 +70,7 @@ export default function SearchPage() {
                 <h2 className="mt-2 truncate text-sm font-bold text-textPrimary">{artisan.name}</h2>
                 <p className="truncate text-xs text-textSecondary">{artisan.craftType}</p>
                 <button type="button" onClick={() => setFollowingIds((current) => current.includes(artisan.id) ? current.filter((id) => id !== artisan.id) : [...current, artisan.id])} className="mt-3 w-full cursor-pointer rounded-md bg-primaryLight px-3 py-2 text-xs font-semibold text-primary transition hover:bg-sandBrown">
-                  {followingIds.includes(artisan.id) ? "Following" : "Follow"}
+                  {followingIds.includes(artisan.id) ? t("Following") : t("Follow")}
                 </button>
               </article>
             ))}

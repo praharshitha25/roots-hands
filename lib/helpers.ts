@@ -1,5 +1,6 @@
 import { Timestamp } from "firebase/firestore";
 import type { Artisan, Order, Product } from "@/lib/mockData";
+import type { TKey } from "@/lib/i18n";
 
 export function findArtisan(artisans: Artisan[], artisanId: string): Artisan | null {
   return artisans.find((artisan) => artisan.id === artisanId) ?? null;
@@ -9,8 +10,8 @@ export function findProduct(products: Product[], productId: string): Product | n
   return products.find((product) => product.id === productId) ?? null;
 }
 
-export function getOrderStatusLabel(status: Order["status"]): string {
-  const labels: Record<Order["status"], string> = {
+export function getOrderStatusLabel(status: Order["status"]): TKey {
+  const labels: Record<Order["status"], TKey> = {
     ordered: "Ordered",
     being_made: "Being Made",
     packed: "Packed",

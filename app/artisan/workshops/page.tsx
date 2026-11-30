@@ -6,7 +6,9 @@ import BottomSheet from "@/components/BottomSheet";
 import WorkshopCard from "@/components/WorkshopCard";
 import ToastNotification from "@/components/ToastNotification";
 import { workshops, type Workshop } from "@/lib/mockData";
+import { useT } from "@/context/LanguageContext";
 export default function ArtisanWorkshopsPage() {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState("");
   const [items, setItems] = useState<Workshop[]>(workshops.filter((w) => w.artisanId === "a1"));
@@ -35,17 +37,17 @@ export default function ArtisanWorkshopsPage() {
   return (
     <AppShell role="artisan">
       <header className="flex items-center justify-between border-b border-border p-4">
-        <h1 className="text-xl font-bold">Workshops</h1>
+        <h1 className="text-xl font-bold">{t("Workshops")}</h1>
         <button
           onClick={() => setOpen(true)}
           className="flex cursor-pointer items-center gap-1 rounded-md bg-brand-brown px-3 py-2 text-xs font-semibold text-white hover:bg-brand-brown-dark"
         >
           <Plus className="h-4 w-4" />
-          Create Workshop
+          {t("Create Workshop")}
         </button>
       </header>
       <section className="p-4">
-        <h2 className="font-bold">Upcoming</h2>
+        <h2 className="font-bold">{t("Upcoming")}</h2>
         <div className="mt-3 space-y-3">
           {items.map((item) => (
             <WorkshopCard
@@ -59,7 +61,7 @@ export default function ArtisanWorkshopsPage() {
         </div>
       </section>
       <section className="border-t border-border p-4">
-        <h2 className="font-bold">Past</h2>
+        <h2 className="font-bold">{t("Past")}</h2>
         <div className="mt-3">
           <WorkshopCard
             workshop={{ ...workshops[1], date: "May 12", bookedSeats: 10 }}
@@ -71,7 +73,7 @@ export default function ArtisanWorkshopsPage() {
       </section>
       <BottomSheet open={open} onClose={() => setOpen(false)} title="Create Workshop">
         <form onSubmit={create} className="mt-4 space-y-3">
-          {[
+          {([
             ["title", "Title", "text"],
             ["date", "Date", "date"],
             ["time", "Time", "time"],
@@ -79,20 +81,20 @@ export default function ArtisanWorkshopsPage() {
             ["price", "Price", "number"],
             ["seats", "Total Seats", "number"],
             ["location", "Location", "text"],
-          ].map(([name, label, type]) => (
+          ] as const).map(([name, label, type]) => (
             <input
               key={name}
               name={name}
               type={type}
               required
-              placeholder={label}
+              placeholder={t(label)}
               className="w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary"
             />
           ))}
           <textarea
             name="description"
             required
-            placeholder="Description"
+            placeholder={t("Description")}
             className="min-h-24 w-full rounded-md border border-border p-3 outline-none hover:border-primary focus:border-primary"
           />
           <div className="grid grid-cols-2 gap-3 pt-2">
@@ -102,13 +104,13 @@ export default function ArtisanWorkshopsPage() {
               className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown bg-white px-4 py-3 font-semibold text-brand-brown hover:bg-brand-brown hover:text-white"
             >
               <ChevronLeft className="h-4 w-4" />
-              Back
+              {t("Back")}
             </button>
             <button
               type="submit"
               className="flex cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-brown px-4 py-3 font-semibold text-white hover:bg-brand-brown-dark"
             >
-              Create
+              {t("Create")}
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>

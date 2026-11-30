@@ -1,4 +1,5 @@
 import type { Artisan, Order } from "@/lib/mockData";
+import type { TKey } from "@/lib/i18n";
 
 const partnerNames = ["Ravi Local", "Asha Rides", "Kiran Courier", "Mani Express", "Leela Drop", "Venu Runner"];
 const pickupFallbackAddress = "Poorna Market, Visakhapatnam, Andhra Pradesh 530001";
@@ -54,7 +55,7 @@ export function getNextOrderStatus(order: Order): Order["status"] | null {
 export function getAdvanceLabel(order: Order) {
   const next = getNextOrderStatus(order);
   if (!next) return "";
-  const labels: Record<Order["status"], string> = {
+  const labels: Record<Order["status"], TKey> = {
     ordered: "Mark as Ordered",
     being_made: "Mark as Being Made",
     packed: "Mark as Packed",

@@ -5,6 +5,7 @@ import { onAuthStateChanged, signOut as firebaseSignOut, User } from "firebase/a
 import { doc, onSnapshot } from "firebase/firestore";
 import { firebaseConfigError, getDb, getFirebaseAuth, getFirestoreErrorMessage } from "@/lib/firebase";
 import { clearAuthSession } from "@/lib/auth";
+import type { TKey } from "@/lib/i18n";
 
 type Role = "consumer" | "artisan";
 type ProfileStatus = "loading" | "ready" | "missing" | "error";
@@ -59,7 +60,7 @@ function FirebaseAuthProvider({ children }: { children: React.ReactNode }) {
             setAuthReady(true);
         }, () => {
             setUser(null);
-            setError("Unable to check your Firebase sign-in state. Refresh the page and try again.");
+            setError("Unable to check your Firebase sign-in state. Refresh the page and try again." satisfies TKey);
             setAuthReady(true);
         });
     }, []);

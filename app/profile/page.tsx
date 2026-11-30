@@ -9,12 +9,15 @@ import ToastNotification from "@/components/ToastNotification";
 import { artisans, consumerReviews, products, profileTabs } from "@/lib/mockData";
 import { findArtisan } from "@/lib/helpers";
 import { useAuth } from "@/context/AuthContext";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useT } from "@/context/LanguageContext";
+import type { TKey } from "@/lib/i18n";
 
 const settingsRows = [
     { label: "Settings", icon: Settings },
     { label: "Help & Support", icon: HelpCircle },
     { label: "Privacy Policy", icon: ShieldCheck },
-];
+] as const;
 
 export default function ProfilePage() {
     const router = useRouter();
@@ -22,6 +25,7 @@ export default function ProfilePage() {
     const [toast, setToast] = useState("");
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
     const { user, profile, signOut } = useAuth();
+    const { t } = useT();
     const profileName = profile?.name.trim() ?? "";
     const profileEmail = profile?.email ?? user?.email ?? "";
 
@@ -53,14 +57,14 @@ export default function ProfilePage() {
                     <Stat value="24" label="Following" />
                 </div>
                 <button type="button" onClick={() => setToast("Profile editor opened")} className="mt-4 w-full cursor-pointer rounded-md border border-brand-brown py-2.5 font-semibold text-brand-brown hover:bg-brand-brown hover:text-white">
-                    Edit Profile
+                    {t("Edit Profile")}
                 </button>
             </header>
 
             <div className="grid grid-cols-2 border-b border-border">
                 {profileTabs.map((item) => (
                     <button key={item} onClick={() => setTab(item)} className={`cursor-pointer border-b-2 py-3 font-semibold hover:text-primary ${tab === item ? "border-primary text-primary" : "border-transparent text-textSecondary"}`}>
-                        {item}
+                        {t(item)}
                     </button>
                 ))}
             </div>
@@ -92,13 +96,17 @@ export default function ProfilePage() {
 
             <section className="mt-6 border-t border-border bg-surface/70 px-4 py-5">
                 <div className="rounded-xl border border-brand-border bg-white p-2">
+                    <div className="flex items-center justify-between border-b border-border px-3 py-3">
+                        <span className="text-sm font-semibold text-textPrimary">{t("Language")}</span>
+                        <LanguageSwitcher />
+                    </div>
                     {settingsRows.map((row) => {
                         const Icon = row.icon;
                         return (
                             <button key={row.label} type="button" onClick={() => setToast("Coming soon")} className="flex w-full items-center justify-between border-b border-border px-3 py-3 text-left last:border-0 hover:bg-primaryLight">
                                 <span className="flex items-center gap-3">
                                     <Icon className="h-4 w-4 text-primary" />
-                                    <span className="text-sm font-semibold text-textPrimary">{row.label}</span>
+                                    <span className="text-sm font-semibold text-textPrimary">{t(row.label)}</span>
                                 </span>
                                 <ChevronRight className="h-4 w-4 text-textSecondary" />
                             </button>
@@ -107,7 +115,7 @@ export default function ProfilePage() {
                     <button type="button" onClick={() => setShowLogoutConfirm(true)} className="flex w-full items-center justify-between px-3 py-3 text-left text-red-500 hover:bg-red-50">
                         <span className="flex items-center gap-3">
                             <LogOut className="h-4 w-4" />
-                            <span className="text-sm font-semibold">Log Out</span>
+                            <span className="text-sm font-semibold">{t("Log Out")}</span>
                         </span>
                     </button>
                 </div>
@@ -116,14 +124,14 @@ export default function ProfilePage() {
             {showLogoutConfirm ? (
                 <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 px-4">
                     <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-soft">
-                        <h2 className="text-lg font-bold text-textPrimary">Log out?</h2>
-                        <p className="mt-2 text-sm leading-6 text-textSecondary">Are you sure you want to log out?</p>
+                        <h2 className="text-lg font-bold text-textPrimary">{t("Log out?")}</h2>
+                        <p className="mt-2 text-sm leading-6 text-textSecondary">{t("Are you sure you want to log out?")}</p>
                         <div className="mt-5 flex gap-3">
                             <button type="button" onClick={() => setShowLogoutConfirm(false)} className="flex-1 rounded-md border border-brand-brown px-4 py-2.5 font-semibold text-brand-brown hover:bg-brand-brown hover:text-white">
-                                Cancel
+                                {t("Cancel")}
                             </button>
                             <button type="button" onClick={handleLogout} className="flex-1 rounded-md bg-red-500 px-4 py-2.5 font-semibold text-white">
-                                Log Out
+                                {t("Log Out")}
                             </button>
                         </div>
                     </div>
@@ -144,11 +152,12 @@ function getInitials(name: string) {
         .join("");
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label }: { value: string; label: TKey }) {
+    const { t } = useT();
     return (
         <div>
             <p className="font-bold">{value}</p>
-            <p className="text-xs text-textSecondary">{label}</p>
+            <p className="text-xs text-textSecondary">{t(label)}</p>
         </div>
     );
 }

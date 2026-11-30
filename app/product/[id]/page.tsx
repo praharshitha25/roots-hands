@@ -9,6 +9,7 @@ import AvatarBubble from "@/components/AvatarBubble";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
 import { artisans } from "@/lib/mockData";
 import { useProducts } from "@/lib/productStore";
+import { useT } from "@/context/LanguageContext";
 import { findArtisan, findProduct } from "@/lib/helpers";
 
 interface ProductRouteParams extends Record<string, string | string[]> {
@@ -26,6 +27,7 @@ export default function ProductPage() {
   const [quantity, setQuantity] = useState<number>(1);
   const [showAr, setShowAr] = useState<boolean>(false);
   const [toast, setToast] = useState<string>("");
+  const { t } = useT();
 
   const slides = useMemo(() => product?.images ?? [], [product]);
 
@@ -33,9 +35,9 @@ export default function ProductPage() {
     return (
       <AppShell>
         <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 p-6 text-center">
-          <h1 className="text-xl font-bold text-textPrimary">Product not found</h1>
+          <h1 className="text-xl font-bold text-textPrimary">{t("Product not found")}</h1>
           <button type="button" onClick={() => router.push("/search")} className="cursor-pointer rounded-md bg-brand-brown px-4 py-2 font-semibold text-white transition hover:bg-brand-brown-dark">
-            Browse products
+            {t("Browse products")}
           </button>
         </div>
       </AppShell>
@@ -45,14 +47,14 @@ export default function ProductPage() {
   return (
     <AppShell>
       <header className="sticky top-0 z-30 flex items-center justify-between bg-background/95 px-4 py-3 backdrop-blur">
-        <button type="button" onClick={() => router.back()} className="cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label="Back">
+        <button type="button" onClick={() => router.back()} className="cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label={t("Back")}>
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div className="flex items-center gap-2">
-          <button type="button" className="cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label="Share" onClick={() => setToast("Product link ready to share")}>
+          <button type="button" className="cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label={t("Share")} onClick={() => setToast("Product link ready to share")}>
             <Share2 className="h-5 w-5" />
           </button>
-          <button type="button" className="cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label="Favorite" onClick={() => setToast("Added to favorites")}>
+          <button type="button" className="cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label={t("Favorite")} onClick={() => setToast("Added to favorites")}>
             <Heart className="h-5 w-5" />
           </button>
         </div>
@@ -73,7 +75,7 @@ export default function ProductPage() {
                 type="button"
                 onClick={() => setSlide(index)}
                 className={`h-2 cursor-pointer rounded-full transition hover:bg-primary ${slide === index ? "w-6 bg-primary" : "w-2 bg-border"}`}
-                aria-label={`Show image ${index + 1}`}
+                aria-label={t("Show image {n}", { n: index + 1 })}
               />
             ))}
           </div>
@@ -85,7 +87,7 @@ export default function ProductPage() {
             <p className="mt-2 text-3xl font-bold text-primary">{"\u20B9"}{product.price.toLocaleString("en-IN")}</p>
             <div className="mt-2 flex items-center gap-1 text-sm text-textSecondary">
               <Star className="h-4 w-4 fill-warning text-warning" />
-              <span>{product.rating.toFixed(1)} {"\u2022"} {product.reviewCount} reviews</span>
+              <span>{product.rating.toFixed(1)} {"\u2022"} {t("{count} reviews", { count: product.reviewCount })}</span>
             </div>
           </div>
 
@@ -98,13 +100,13 @@ export default function ProductPage() {
               </div>
             </div>
             <button type="button" onClick={() => router.push(`/shop/${artisan.id}`)} className="shrink-0 cursor-pointer rounded-md border border-brand-brown px-3 py-2 text-xs font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
-              Visit Shop
+              {t("Visit Shop")}
             </button>
           </div>
 
           <div className="rounded-md border border-border">
             <button type="button" onClick={() => setHeritageOpen((current) => !current)} className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left font-bold transition hover:bg-primaryLight">
-              Heritage Story
+              {t("Heritage Story")}
               <span className="text-primary">{heritageOpen ? "-" : "+"}</span>
             </button>
             {heritageOpen ? <p className="px-4 pb-4 text-sm leading-6 text-textSecondary">{product.heritage_info}</p> : null}
@@ -119,20 +121,20 @@ export default function ProductPage() {
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="font-semibold text-textPrimary">Quantity</span>
+            <span className="font-semibold text-textPrimary">{t("Quantity")}</span>
             <div className="flex items-center overflow-hidden rounded-md border border-border">
-              <button type="button" onClick={() => setQuantity((current) => Math.max(1, current - 1))} className="cursor-pointer p-3 transition hover:bg-primaryLight" aria-label="Decrease quantity">
+              <button type="button" onClick={() => setQuantity((current) => Math.max(1, current - 1))} className="cursor-pointer p-3 transition hover:bg-primaryLight" aria-label={t("Decrease quantity")}>
                 <Minus className="h-4 w-4" />
               </button>
               <span className="w-10 text-center font-bold">{quantity}</span>
-              <button type="button" onClick={() => setQuantity((current) => Math.min(product.stock, current + 1))} className="cursor-pointer p-3 transition hover:bg-primaryLight" aria-label="Increase quantity">
+              <button type="button" onClick={() => setQuantity((current) => Math.min(product.stock, current + 1))} className="cursor-pointer p-3 transition hover:bg-primaryLight" aria-label={t("Increase quantity")}>
                 <Plus className="h-4 w-4" />
               </button>
             </div>
           </div>
 
           <button type="button" onClick={() => setShowAr(true)} className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown px-4 py-3 font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
-            <Camera className="h-5 w-5" /> See It in Your Space (AR)
+            <Camera className="h-5 w-5" /> {t("See It in Your Space (AR)")}
           </button>
         </section>
       </div>
@@ -140,23 +142,23 @@ export default function ProductPage() {
       <div className="h-44 lg:h-48" />
 
       <div className="fixed bottom-28 left-1/2 z-30 grid w-[calc(100%-1rem)] max-w-[430px] -translate-x-1/2 grid-cols-2 gap-3 rounded-xl border border-border bg-background p-4 shadow-soft lg:bottom-32 lg:max-w-[760px]">
-        <button type="button" onClick={() => setToast(`${quantity} item${quantity > 1 ? "s" : ""} added to cart`)} className="cursor-pointer rounded-md border border-brand-brown px-4 py-3 font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
-          Add to Cart
+        <button type="button" onClick={() => setToast(quantity > 1 ? t("{count} items added to cart", { count: quantity }) : t("1 item added to cart"))} className="cursor-pointer rounded-md border border-brand-brown px-4 py-3 font-semibold text-brand-brown transition hover:bg-brand-brown hover:text-white">
+          {t("Add to Cart")}
         </button>
         <button type="button" onClick={() => router.push("/checkout")} className="cursor-pointer rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark">
-          Buy Now
+          {t("Buy Now")}
         </button>
       </div>
 
       {showAr ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-5">
           <div className="w-full max-w-sm rounded-lg bg-background p-5 text-center shadow-soft">
-            <button type="button" onClick={() => setShowAr(false)} className="ml-auto block cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label="Close AR modal">
+            <button type="button" onClick={() => setShowAr(false)} className="ml-auto block cursor-pointer rounded-full p-2 transition hover:bg-primaryLight hover:text-primary" aria-label={t("Close AR modal")}>
               <X className="h-5 w-5" />
             </button>
             <Camera className="mx-auto h-12 w-12 text-primary" />
-            <h2 className="mt-3 text-lg font-bold text-textPrimary">AR feature</h2>
-            <p className="mt-2 text-sm text-textSecondary">Point your camera at a flat surface.</p>
+            <h2 className="mt-3 text-lg font-bold text-textPrimary">{t("AR feature")}</h2>
+            <p className="mt-2 text-sm text-textSecondary">{t("Point your camera at a flat surface.")}</p>
           </div>
         </div>
       ) : null}

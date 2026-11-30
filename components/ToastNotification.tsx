@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { CheckCircle2, Info, XCircle } from "lucide-react";
+import { useT } from "@/context/LanguageContext";
 
 interface ToastNotificationProps {
   message: string;
@@ -15,6 +16,8 @@ export default function ToastNotification({
   onDismiss,
   duration = 2500,
 }: ToastNotificationProps) {
+  // Callers pass English; exact matches in the dictionary get translated here.
+  const { tx } = useT();
   useEffect(() => {
     const timer = window.setTimeout(onDismiss, duration);
     return () => window.clearTimeout(timer);
@@ -25,7 +28,7 @@ export default function ToastNotification({
       <Icon
         className={`h-5 w-5 ${type === "success" ? "text-success" : type === "error" ? "text-red-500" : "text-primary"}`}
       />
-      <p className="flex-1 text-sm font-semibold">{message}</p>
+      <p className="flex-1 text-sm font-semibold">{tx(message)}</p>
       <button type="button" onClick={onDismiss} className="cursor-pointer text-textSecondary hover:text-primary">
         &times;
       </button>

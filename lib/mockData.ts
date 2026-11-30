@@ -1,4 +1,5 @@
 import type { Timestamp } from "firebase/firestore";
+import type { TKey } from "@/lib/i18n";
 import {
   Boxes,
   CalendarDays,
@@ -110,7 +111,7 @@ export interface Order {
 }
 
 interface NavItem {
-  label: string;
+  label: TKey;
   href: string;
   icon: LucideIcon;
 }
@@ -124,16 +125,16 @@ interface CheckoutAddress {
 
 export interface DeliveryMethod {
   id: "delivery" | "pickup";
-  title: string;
+  title: TKey;
   icon: string;
-  subtitle: string;
-  details: string[];
+  subtitle: TKey;
+  details: TKey[];
   fee: number;
 }
 
 interface PaymentOption {
   id: string;
-  label: string;
+  label: TKey;
 }
 
 interface Review {
@@ -868,11 +869,11 @@ export const navItems: NavItem[] = [
   { label: "Profile", href: "/profile", icon: User },
 ];
 
-export const feedTabs: string[] = ["For You", "Following", "Workshops", "New Arrivals"];
-export const searchCategories: string[] = ["All", "Pottery", "Handloom", "Painting", "Bamboo", "Leather", "Block Print"];
-export const loginTabs: string[] = ["Login", "Sign Up"];
-export const roleOptions: string[] = ["Consumer", "Artisan"];
-export const orderFilters: string[] = ["All", "Active", "Completed"];
+export const feedTabs: TKey[] = ["For You", "Following", "Workshops", "New Arrivals"];
+export const searchCategories: TKey[] = ["All", "Pottery", "Handloom", "Painting", "Bamboo", "Leather", "Block Print"];
+export const loginTabs: TKey[] = ["Login", "Sign Up"];
+export const roleOptions: TKey[] = ["Consumer", "Artisan"];
+export const orderFilters: TKey[] = ["All", "Active", "Completed"];
 
 export const checkoutAddress: CheckoutAddress = {
   id: "addr1",
@@ -921,7 +922,7 @@ export const consumerReviews: Review[] = [
   { id: "r3", productName: "Handwoven Bamboo Basket", rating: 4, comment: "Strong weave and a great size for my reading corner. Slight color variation, which I like.", createdAt: "May 12, 2026" },
 ];
 
-export const dashboardStats = [
+export const dashboardStats: { id: string; label: TKey; value: string; change: string }[] = [
   { id: "today", label: "Today's Orders", value: "8", change: "+12%" },
   { id: "pending", label: "Pending Orders", value: "5", change: "+4%" },
   { id: "earnings", label: "Total Earnings", value: "₹48.6K", change: "+18%" },
@@ -935,10 +936,10 @@ export const announcements: Announcement[] = [
 ];
 
 export const voiceCommandExamples = ["Check my balance", "Show today's orders", "Mark order as packed", "How much I earned this week?"];
-export const artisanOrderFilters = ["All Orders", "To Ship", "In Progress", "Completed"];
-export const artisanProductTabs = ["My Products", "Add New Product", "Posts / Reels"];
-export const storefrontTabs = ["Posts", "Products", "Workshops", "About"];
-export const profileTabs = ["Favorites", "Reviews"];
+export const artisanOrderFilters: TKey[] = ["All Orders", "To Ship", "In Progress", "Completed"];
+export const artisanProductTabs: TKey[] = ["My Products", "Add New Product", "Posts / Reels"];
+export const storefrontTabs: TKey[] = ["Posts", "Products", "Workshops", "About"];
+export const profileTabs: TKey[] = ["Favorites", "Reviews"];
 
 export const payouts: Payout[] = [
   { id: "PAY-8042", amount: 8450, date: "Jun 24, 2026", status: "Processing" },

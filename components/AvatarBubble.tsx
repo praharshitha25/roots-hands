@@ -1,3 +1,7 @@
+"use client";
+
+import { useT } from "@/context/LanguageContext";
+
 interface AvatarBubbleProps {
   initials: string;
   size?: "sm" | "md" | "lg";
@@ -24,10 +28,11 @@ function getInitials(value: string) {
 }
 
 export default function AvatarBubble({ initials, size = "sm", ring = false }: AvatarBubbleProps) {
+  const { t } = useT();
   const isImage = isImageValue(initials);
   const avatar = (
     <div className={`${sizeClass[size]} flex items-center justify-center overflow-hidden rounded-full bg-primaryLight font-semibold text-primary`}>
-      {isImage ? <img src={initials} alt="Artisan profile" className="h-full w-full object-cover" loading="lazy" /> : getInitials(initials)}
+      {isImage ? <img src={initials} alt={t("Artisan profile")} className="h-full w-full object-cover" loading="lazy" /> : getInitials(initials)}
     </div>
   );
 

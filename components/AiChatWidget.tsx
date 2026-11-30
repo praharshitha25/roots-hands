@@ -4,6 +4,7 @@ import { FormEvent, useMemo, useRef, useState } from "react";
 import { Bot, MessageCircle, Send, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { BRAND } from "@/lib/brand";
+import { useT } from "@/context/LanguageContext";
 
 interface ChatMessage {
   id: string;
@@ -43,6 +44,7 @@ export function getAiChatBotReply(input: string) {
 
 export default function AiChatWidget() {
   const pathname = usePathname();
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -76,11 +78,11 @@ export default function AiChatWidget() {
                 <Bot className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">{BRAND.name} Assistant</h2>
-                <p className="truncate text-xs text-creamBrown">Scripted MVP help bot</p>
+                <h2 className="truncate text-sm font-bold">{t("{brand} Assistant", { brand: BRAND.name })}</h2>
+                <p className="truncate text-xs text-creamBrown">{t("Scripted MVP help bot")}</p>
               </div>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="rounded-full p-1 transition hover:bg-white/15" aria-label="Close chat">
+            <button type="button" onClick={() => setOpen(false)} className="rounded-full p-1 transition hover:bg-white/15" aria-label={t("Close chat")}>
               <X className="h-4 w-4" />
             </button>
           </header>
@@ -100,10 +102,10 @@ export default function AiChatWidget() {
               ref={inputRef}
               value={input}
               onChange={(event) => setInput(event.target.value)}
-              placeholder="Ask about orders, delivery, voice..."
+              placeholder={t("Ask about orders, delivery, voice...")}
               className="min-w-0 flex-1 rounded-md border border-border px-3 py-2 text-sm outline-none transition focus:border-primary"
             />
-            <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-brown text-white transition hover:bg-brand-brown-dark" aria-label="Send message">
+            <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-brown text-white transition hover:bg-brand-brown-dark" aria-label={t("Send message")}>
               <Send className="h-4 w-4" />
             </button>
           </form>
@@ -117,7 +119,7 @@ export default function AiChatWidget() {
           window.setTimeout(() => inputRef.current?.focus(), 0);
         }}
         className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-brown text-white shadow-[0_14px_35px_rgba(168,112,62,0.35)] transition hover:-translate-y-0.5 hover:bg-brand-brown-dark"
-        aria-label={open ? "Close AI chat" : "Open AI chat"}
+        aria-label={open ? t("Close AI chat") : t("Open AI chat")}
         data-testid="ai-chat-toggle"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}

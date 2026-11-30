@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { Send, Sparkles } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import { BRAND } from "@/lib/brand";
+import { useT } from "@/context/LanguageContext";
 import { chatQuickReplies, chatResponses } from "@/lib/mockData";
 interface Message {
   id: string;
@@ -17,6 +18,7 @@ const initialMessage: Message = {
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([initialMessage]);
   const [input, setInput] = useState("");
+  const { t } = useT();
   const [typing, setTyping] = useState(false);
   const timer = useRef<number | null>(null);
   useEffect(
@@ -60,8 +62,8 @@ export default function ChatPage() {
           <Sparkles className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="font-bold">{BRAND.name} AI</h1>
-          <p className="text-xs text-textSecondary">Your Cultural Concierge</p>
+          <h1 className="font-bold">{t("{brand} AI", { brand: BRAND.name })}</h1>
+          <p className="text-xs text-textSecondary">{t("Your Cultural Concierge")}</p>
         </div>
       </header>
       <section className="min-h-[calc(100vh-190px)] space-y-4 p-4">
@@ -103,12 +105,12 @@ export default function ChatPage() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={`Ask ${BRAND.name} AI`}
+          placeholder={t("Ask {brand} AI", { brand: BRAND.name })}
           className="min-w-0 flex-1 rounded-full border border-border px-4 py-2.5 text-sm outline-none hover:border-primary focus:border-primary"
         />
         <button
           disabled={!input.trim() || typing}
-          aria-label="Send message"
+          aria-label={t("Send message")}
           className="cursor-pointer rounded-full bg-brand-brown p-3 text-white hover:bg-brand-brown-dark disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Send className="h-5 w-5" />

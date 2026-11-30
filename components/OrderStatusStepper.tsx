@@ -1,4 +1,7 @@
+"use client";
+
 import type { Order } from "@/lib/mockData";
+import { useT } from "@/context/LanguageContext";
 import { getOrderStatusLabel } from "@/lib/helpers";
 import { isPickupOrder } from "@/lib/logistics";
 
@@ -8,6 +11,7 @@ const deliverySteps: Order["status"][] = ["ordered", "being_made", "packed", "ou
 const pickupSteps: Order["status"][] = ["ordered", "being_made", "packed", "ready_for_pickup", "completed"];
 
 export default function OrderStatusStepper({ status, deliveryType = "Hyperlocal Delivery", compact = false }: OrderStatusStepperProps) {
+  const { tx } = useT();
   const steps = isPickupOrder({ deliveryType }) ? pickupSteps : deliverySteps;
   const current = steps.findIndex((step) => step === status);
   const currentIndex = current >= 0 ? current : steps.length - 1;
@@ -24,7 +28,7 @@ export default function OrderStatusStepper({ status, deliveryType = "Hyperlocal 
       </div>
       <div className="mt-3 grid grid-cols-5 gap-1">
         {steps.map((step) => (
-          <span key={step} className="text-center text-[9px] leading-3 text-textSecondary">{getOrderStatusLabel(step)}</span>
+          <span key={step} className="text-center text-[9px] leading-3 text-textSecondary">{tx(getOrderStatusLabel(step))}</span>
         ))}
       </div>
     </div>

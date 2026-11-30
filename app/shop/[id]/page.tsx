@@ -10,6 +10,8 @@ import ToastNotification from "@/components/ToastNotification";
 import WorkshopCard from "@/components/WorkshopCard";
 import { artisans, posts, storefrontTabs, workshops } from "@/lib/mockData";
 import { useProducts } from "@/lib/productStore";
+import { useT } from "@/context/LanguageContext";
+import type { TKey } from "@/lib/i18n";
 
 interface Params extends Record<string, string | string[]> {
     id: string;
@@ -23,6 +25,7 @@ export default function ShopPage() {
     const [following, setFollowing] = useState(false);
     const [toast, setToast] = useState("");
     const [sortBy, setSortBy] = useState("Popularity");
+    const { t } = useT();
     const catalog = useProducts();
     const shopPosts = posts.filter((post) => post.artisanId === artisan.id);
     const shopWorkshops = workshops.filter((workshop) => workshop.artisanId === artisan.id);
@@ -78,11 +81,11 @@ export default function ShopPage() {
 
                 <div className="mt-4 grid grid-cols-2 gap-3">
                     <button onClick={() => setFollowing((value) => !value)} className={`cursor-pointer rounded-md py-2.5 font-semibold transition ${following ? "border border-brand-brown text-brand-brown hover:bg-brand-brown hover:text-white" : "bg-brand-brown text-white hover:bg-brand-brown-dark"}`}>
-                        {following ? "Following" : "Follow"}
+                        {following ? t("Following") : t("Follow")}
                     </button>
                     <button onClick={() => setToast("Coming soon")} className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-brand-brown font-semibold text-brand-brown hover:bg-brand-brown hover:text-white">
                         <MessageCircle className="h-4 w-4" />
-                        Message
+                        {t("Message")}
                     </button>
                 </div>
             </section>
@@ -90,7 +93,7 @@ export default function ShopPage() {
             <div className="no-scrollbar flex overflow-x-auto border-y border-border px-2">
                 {storefrontTabs.map((item) => (
                     <button key={item} onClick={() => setTab(item)} className={`flex-1 cursor-pointer border-b-2 px-3 py-3 text-sm font-semibold hover:text-primary ${tab === item ? "border-primary text-primary" : "border-transparent text-textSecondary"}`}>
-                        {item}
+                        {t(item)}
                     </button>
                 ))}
             </div>
@@ -98,7 +101,7 @@ export default function ShopPage() {
             {tab === "Posts" ? (
                 <section className="grid grid-cols-3 gap-1 p-1 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 lg:gap-2 lg:p-4">
                     {(shopPosts.length ? shopPosts : posts.slice(0, 6)).map((post, index) => (
-                        <PlaceholderMedia key={`${post.id}-${index}`} label={post.mediaType} ratio="square" tone={index % 2 ? "amber" : "rose"} src={post.thumbnail} />
+                        <PlaceholderMedia key={`${post.id}-${index}`} label={post.mediaType === "reel" ? t("Craft Reel") : t("Handmade Craft")} ratio="square" tone={index % 2 ? "amber" : "rose"} src={post.thumbnail} />
                     ))}
                 </section>
             ) : null}
@@ -106,12 +109,12 @@ export default function ShopPage() {
             {tab === "Products" ? (
                 <section className="p-4 lg:p-6">
                     <div className="mb-4 flex items-center justify-between gap-3">
-                        <p className="text-sm font-semibold text-textPrimary">Full catalog</p>
+                        <p className="text-sm font-semibold text-textPrimary">{t("Full catalog")}</p>
                         <select value={sortBy} onChange={(event) => setSortBy(event.target.value)} className="rounded-md border border-border bg-white px-3 py-2 text-sm outline-none">
-                            <option>Popularity</option>
-                            <option>Price: Low to High</option>
-                            <option>Price: High to Low</option>
-                            <option>Newest</option>
+                            <option value="Popularity">{t("Popularity")}</option>
+                            <option value="Price: Low to High">{t("Price: Low to High")}</option>
+                            <option value="Price: High to Low">{t("Price: High to Low")}</option>
+                            <option value="Newest">{t("Newest")}</option>
                         </select>
                     </div>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 lg:gap-5">
@@ -127,7 +130,7 @@ export default function ShopPage() {
                     {shopWorkshops.length ? (
                         shopWorkshops.map((workshop) => <WorkshopCard key={workshop.id} workshop={workshop} onAction={() => router.push("/checkout")} />)
                     ) : (
-                        <p className="py-10 text-center text-sm text-textSecondary">No upcoming workshops.</p>
+                        <p className="py-10 text-center text-sm text-textSecondary">{t("No upcoming workshops.")}</p>
                     )}
                 </section>
             ) : null}
@@ -139,7 +142,7 @@ export default function ShopPage() {
                         <MapPin className="h-4 w-4 text-primary" />
                         {artisan.city}, {artisan.state}
                     </p>
-                    <p>Member since March 2022</p>
+                    <p>{t("Member since March 2022")}</p>
                 </section>
             ) : null}
 
@@ -148,11 +151,12 @@ export default function ShopPage() {
     );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label }: { value: string; label: TKey }) {
+    const { t } = useT();
     return (
         <div>
             <p className="font-bold">{value}</p>
-            <p className="text-xs text-textSecondary">{label}</p>
+            <p className="text-xs text-textSecondary">{t(label)}</p>
         </div>
     );
 }

@@ -5,6 +5,9 @@ import { Apple, ChevronRight, Eye, EyeOff } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CraftLogo from "@/components/CraftLogo";
 import { BRAND } from "@/lib/brand";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useT } from "@/context/LanguageContext";
+import type { TKey } from "@/lib/i18n";
 import ToastNotification from "@/components/ToastNotification";
 import { loginTabs, roleOptions } from "@/lib/mockData";
 import { getDb, getFirebaseAuth } from "@/lib/firebase";
@@ -14,9 +17,10 @@ import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 type AuthTab = "Login" | "Sign Up";
 type Role = "Consumer" | "Artisan";
 
-type FieldErrors = Partial<Record<"emailPhone" | "password" | "name" | "confirmPassword" | "shopName", string>>;
+type FieldErrors = Partial<Record<"emailPhone" | "password" | "name" | "confirmPassword" | "shopName", TKey>>;
 
 export default function LoginPage() {
+  const { t } = useT();
   const [activeTab, setActiveTab] = useState<AuthTab>("Login");
   const [role, setRole] = useState<Role>("Consumer");
   const [showPassword, setShowPassword] = useState(false);
@@ -89,7 +93,7 @@ export default function LoginPage() {
           }
           if (!snap.exists()) {
             await firebaseSignOut(getFirebaseAuth());
-            throw new Error("Your Firebase account profile is missing. Contact support.");
+            throw new Error(t("Your Firebase account profile is missing. Contact support."));
           }
           // AuthGuard redirects once the profile listener reports the role.
           return;
@@ -111,7 +115,7 @@ export default function LoginPage() {
           throw error;
         }
       } catch (error) {
-        setToast(error instanceof Error ? error.message : "Authentication failed");
+        setToast(error instanceof Error ? error.message : t("Authentication failed"));
       }
     })();
   };
@@ -126,12 +130,15 @@ export default function LoginPage() {
       <section className="min-h-[calc(100vh-5rem)] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <div className="mx-auto w-full max-w-xl">
           <div className="rounded-[28px] border border-brand-border bg-white/90 p-4 shadow-soft backdrop-blur sm:p-6 lg:p-7">
+            <div className="mb-4 flex justify-end">
+              <LanguageSwitcher />
+            </div>
             <div className="mb-8 flex justify-center">
               <CraftLogo size="lg" showText={false} />
             </div>
-            <h1 className="text-center text-3xl font-bold text-textPrimary">Welcome to {BRAND.name}</h1>
+            <h1 className="text-center text-3xl font-bold text-textPrimary">{t("Welcome to {brand}", { brand: BRAND.name })}</h1>
             <p className="mx-auto mt-2 max-w-72 text-center text-sm leading-6 text-textSecondary">
-              Bringing artisans and art lovers closer together
+              {t("Bringing artisans and art lovers closer together")}
             </p>
 
             <div className="mt-8 border-b border-border">
@@ -146,7 +153,7 @@ export default function LoginPage() {
                     }}
                     className={`cursor-pointer px-4 pb-3 text-sm font-semibold transition ${activeTab === tab ? "border-b-2 border-primary text-primary" : "text-textSecondary"}`}
                   >
-                    {tab}
+                    {t(tab)}
                   </button>
                 ))}
               </div>
@@ -160,9 +167,9 @@ export default function LoginPage() {
                       value={form.emailPhone}
                       onChange={(event) => updateField("emailPhone", event.target.value)}
                       className="w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary"
-                      placeholder="Email"
+                      placeholder={t("Email")}
                     />
-                    {errors.emailPhone ? <p className="mt-1 text-xs text-red-500">{errors.emailPhone}</p> : null}
+                    {errors.emailPhone ? <p className="mt-1 text-xs text-red-500">{t(errors.emailPhone)}</p> : null}
                   </div>
                   <div>
                     <div className="relative">
@@ -170,7 +177,7 @@ export default function LoginPage() {
                         value={form.password}
                         onChange={(event) => updateField("password", event.target.value)}
                         className="w-full rounded-md border border-border px-4 py-3 pr-12 text-sm outline-none transition hover:border-primary focus:border-primary"
-                        placeholder="Password"
+                        placeholder={t("Password")}
                         type={showPassword ? "text" : "password"}
                       />
                       <button
@@ -181,24 +188,24 @@ export default function LoginPage() {
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
                     </div>
-                    {errors.password ? <p className="mt-1 text-xs text-red-500">{errors.password}</p> : null}
+                    {errors.password ? <p className="mt-1 text-xs text-red-500">{t(errors.password)}</p> : null}
                   </div>
                   <button
                     type="button"
                     onClick={() => setToast("Coming soon")}
                     className="ml-auto block cursor-pointer text-sm font-medium text-primary hover:text-honeyBrown"
                   >
-                    Forgot Password?
+                    {t("Forgot Password?")}
                   </button>
                   <button
                     type="submit"
                     className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark"
                   >
-                    Login <ChevronRight className="h-4 w-4" />
+                    {t("Login")} <ChevronRight className="h-4 w-4" />
                   </button>
                   <div className="flex items-center gap-3 text-xs text-textSecondary">
                     <span className="h-px flex-1 bg-border" />
-                    or continue with
+                    {t("or continue with")}
                     <span className="h-px flex-1 bg-border" />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -210,9 +217,9 @@ export default function LoginPage() {
                     </button>
                   </div>
                   <p className="text-center text-sm text-textSecondary">
-                    Don&apos;t have an account?{" "}
+                    {t("Don't have an account?")}{" "}
                     <button type="button" onClick={() => setActiveTab("Sign Up")} className="cursor-pointer font-semibold text-primary hover:text-honeyBrown">
-                      Sign Up
+                      {t("Sign Up")}
                     </button>
                   </p>
                 </>
@@ -223,24 +230,24 @@ export default function LoginPage() {
                       value={form.name}
                       onChange={(event) => updateField("name", event.target.value)}
                       className="w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary"
-                      placeholder="Full Name"
+                      placeholder={t("Full Name")}
                     />
-                    {errors.name ? <p className="mt-1 text-xs text-red-500">{errors.name}</p> : null}
+                    {errors.name ? <p className="mt-1 text-xs text-red-500">{t(errors.name)}</p> : null}
                   </div>
                   <div>
                     <input
                       value={form.emailPhone}
                       onChange={(event) => updateField("emailPhone", event.target.value)}
                       className="w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary"
-                      placeholder="Email"
+                      placeholder={t("Email")}
                     />
-                    {errors.emailPhone ? <p className="mt-1 text-xs text-red-500">{errors.emailPhone}</p> : null}
+                    {errors.emailPhone ? <p className="mt-1 text-xs text-red-500">{t(errors.emailPhone)}</p> : null}
                   </div>
                   <input
                     value={form.phone}
                     onChange={(event) => updateField("phone", event.target.value)}
                     className="w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary"
-                    placeholder="Phone"
+                    placeholder={t("Phone")}
                     type="tel"
                   />
                   <div>
@@ -249,7 +256,7 @@ export default function LoginPage() {
                         value={form.password}
                         onChange={(event) => updateField("password", event.target.value)}
                         className="w-full rounded-md border border-border px-4 py-3 pr-12 text-sm outline-none transition hover:border-primary focus:border-primary"
-                        placeholder="Password"
+                        placeholder={t("Password")}
                         type={showPassword ? "text" : "password"}
                       />
                       <button
@@ -260,7 +267,7 @@ export default function LoginPage() {
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
                     </div>
-                    {errors.password ? <p className="mt-1 text-xs text-red-500">{errors.password}</p> : null}
+                    {errors.password ? <p className="mt-1 text-xs text-red-500">{t(errors.password)}</p> : null}
                   </div>
                   <div>
                     <div className="relative">
@@ -268,7 +275,7 @@ export default function LoginPage() {
                         value={form.confirmPassword}
                         onChange={(event) => updateField("confirmPassword", event.target.value)}
                         className="w-full rounded-md border border-border px-4 py-3 pr-12 text-sm outline-none transition hover:border-primary focus:border-primary"
-                        placeholder="Confirm Password"
+                        placeholder={t("Confirm Password")}
                         type={showConfirmPassword ? "text" : "password"}
                       />
                       <button
@@ -279,7 +286,7 @@ export default function LoginPage() {
                         {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
                     </div>
-                    {errors.confirmPassword ? <p className="mt-1 text-xs text-red-500">{errors.confirmPassword}</p> : null}
+                    {errors.confirmPassword ? <p className="mt-1 text-xs text-red-500">{t(errors.confirmPassword)}</p> : null}
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {roleOptions.map((option) => (
@@ -290,7 +297,7 @@ export default function LoginPage() {
                         className={`cursor-pointer rounded-full border px-3 py-2 text-sm font-semibold transition hover:border-primary hover:bg-primaryLight ${role === option ? "border-primary bg-primaryLight text-primary" : "border-border text-textSecondary"
                           }`}
                       >
-                        I&apos;m a {option}
+                        {t("I'm a {role}", { role: t(option) })}
                       </button>
                     ))}
                   </div>
@@ -300,13 +307,13 @@ export default function LoginPage() {
                         value={form.shopName}
                         onChange={(event) => updateField("shopName", event.target.value)}
                         className="mt-1 w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary"
-                        placeholder="Shop Name"
+                        placeholder={t("Shop Name")}
                       />
-                      {errors.shopName ? <p className="mt-1 text-xs text-red-500">{errors.shopName}</p> : null}
+                      {errors.shopName ? <p className="mt-1 text-xs text-red-500">{t(errors.shopName)}</p> : null}
                     </div>
                   </div>
                   <button type="submit" className="w-full cursor-pointer rounded-md bg-brand-brown px-4 py-3 font-semibold text-white transition hover:bg-brand-brown-dark">
-                    Create Account
+                    {t("Create Account")}
                   </button>
                 </>
               )}
