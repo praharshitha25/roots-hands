@@ -1,8 +1,8 @@
 import { getApps, getApp, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
 
+// Each process.env.NEXT_PUBLIC_* must be written out literally so Next.js inlines it.
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
     authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -12,29 +12,28 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-const requiredConfigKeys = [
-    "apiKey",
-    "authDomain",
-    "projectId",
-    "storageBucket",
-    "messagingSenderId",
-    "appId",
-] as const;
-const missingConfigKeys = requiredConfigKeys.filter((key) => !firebaseConfig[key]);
+const requiredEnv = {
+    apiKey: "NEXT_PUBLIC_FIREBASE_API_KEY",
+    authDomain: "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
+    projectId: "NEXT_PUBLIC_FIREBASE_PROJECT_ID",
+    messagingSenderId: "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID",
+    appId: "NEXT_PUBLIC_FIREBASE_APP_ID",
+} as const;
 
-if (missingConfigKeys.length > 0) {
-    throw new Error(`Missing Firebase configuration: ${missingConfigKeys.join(", ")}`);
+const missingEnv = (Object.keys(requiredEnv) as (keyof typeof requiredEnv)[])
+    .filter((key) => !firebaseConfig[key])
+    .map((key) => requiredEnv[key]);
+
+export const firebaseConfigError = missingEnv.length > 0 ? `Firebase is not configured. Missing: ${missingEnv.join(", ")}` : null;
+
+// Lazy so importing this module never throws (build/prerender works without env vars).
+function getFirebaseApp() {
+    if (firebaseConfigError) throw new Error(firebaseConfigError);
+    return getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 }
 
-const app = getApps().some((existingApp) => existingApp.name === "[DEFAULT]")
-    ? getApp()
-    : initializeApp(firebaseConfig);
-
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
-
-export default app;
+export const getFirebaseAuth = () => getAuth(getFirebaseApp());
+export const getDb = () => getFirestore(getFirebaseApp());
 
 export function getFirestoreErrorMessage(error: unknown, fallback = "Something went wrong loading your profile.") {
     console.error(error);

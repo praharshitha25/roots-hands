@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut as firebaseSignOut, User } from "firebase/auth";
 import { doc, onSnapshot } from "firebase/firestore";
-import { auth, db } from "@/lib/firebase";
+import { firebaseConfigError, getDb, getFirebaseAuth } from "@/lib/firebase";
 import { clearAuthSession } from "@/lib/auth";
 
 type Role = "consumer" | "artisan";
@@ -31,6 +31,17 @@ const PROFILE_WAIT_MS = 5000;
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+    if (firebaseConfigError) {
+        return (
+            <div className="fixed inset-0 flex items-center justify-center bg-white px-6 text-center" role="alert">
+                <p className="font-semibold text-textPrimary">{firebaseConfigError}</p>
+            </div>
+        );
+    }
+    return <FirebaseAuthProvider>{children}</FirebaseAuthProvider>;
+}
+
+function FirebaseAuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [authReady, setAuthReady] = useState(false);
     const [profile, setProfile] = useState<AuthProfile | null>(null);
@@ -41,7 +52,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         clearAuthSession();
-        return onAuthStateChanged(auth, (u) => {
+        return onAuthStateChanged(getFirebaseAuth(), (u) => {
             setUser(u);
             // Same batch as setUser, so no render sees a signed-in user with a stale "missing" status.
             setProfileStatus(u ? "loading" : "missing");
@@ -68,7 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         setProfileStatus("loading");
         const timer = window.setTimeout(() => setProfileStatus((current) => (current === "loading" ? "missing" : current)), PROFILE_WAIT_MS);
-        const unsubscribe = onSnapshot(doc(db, "users", uid), (snap) => {
+        const unsubscribe = onSnapshot(doc(getDb(), "users", uid), (snap) => {
             if (!snap.exists()) return;
             window.clearTimeout(timer);
             const data = snap.data() as { role?: Role; name?: string; email?: string; linkedArtisanId?: string; artisanId?: string };
@@ -97,7 +108,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const signOut = async () => {
         try {
-            await firebaseSignOut(auth);
+            await firebaseSignOut(getFirebaseAuth());
         } finally {
             clearAuthSession();
         }

@@ -6,7 +6,7 @@ import AppShell from "@/components/AppShell";
 import CraftLogo from "@/components/CraftLogo";
 import ToastNotification from "@/components/ToastNotification";
 import { loginTabs, roleOptions } from "@/lib/mockData";
-import { auth, db } from "@/lib/firebase";
+import { getDb, getFirebaseAuth } from "@/lib/firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut as firebaseSignOut } from "firebase/auth";
 import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 
@@ -78,25 +78,25 @@ export default function LoginPage() {
     (async () => {
       try {
         if (activeTab === "Login") {
-          const userCred = await signInWithEmailAndPassword(auth, form.emailPhone.trim(), form.password);
+          const userCred = await signInWithEmailAndPassword(getFirebaseAuth(), form.emailPhone.trim(), form.password);
           let snap;
           try {
-            snap = await getDoc(doc(db, "users", userCred.user.uid));
+            snap = await getDoc(doc(getDb(), "users", userCred.user.uid));
           } catch (error) {
-            await firebaseSignOut(auth);
+            await firebaseSignOut(getFirebaseAuth());
             throw error;
           }
           if (!snap.exists()) {
-            await firebaseSignOut(auth);
+            await firebaseSignOut(getFirebaseAuth());
             throw new Error("Your Firebase account profile is missing. Contact support.");
           }
           // AuthGuard redirects once the profile listener reports the role.
           return;
         }
 
-        const userCred = await createUserWithEmailAndPassword(auth, form.emailPhone.trim(), form.password);
+        const userCred = await createUserWithEmailAndPassword(getFirebaseAuth(), form.emailPhone.trim(), form.password);
         try {
-          await setDoc(doc(db, "users", userCred.user.uid), {
+          await setDoc(doc(getDb(), "users", userCred.user.uid), {
             uid: userCred.user.uid,
             name: form.name.trim(),
             email: form.emailPhone.trim(),
@@ -106,7 +106,7 @@ export default function LoginPage() {
             createdAt: serverTimestamp(),
           });
         } catch (error) {
-          await firebaseSignOut(auth);
+          await firebaseSignOut(getFirebaseAuth());
           throw error;
         }
       } catch (error) {
