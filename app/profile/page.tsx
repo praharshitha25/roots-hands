@@ -26,8 +26,12 @@ export default function ProfilePage() {
     const profileEmail = profile?.email ?? user?.email ?? "";
 
     const handleLogout = async () => {
-        await signOut();
-        router.push("/login");
+        try {
+            await signOut();
+            router.push("/login");
+        } catch {
+            setToast("Could not sign out. Please try again.");
+        }
     };
 
     return (
@@ -148,7 +152,6 @@ function Stat({ value, label }: { value: string; label: string }) {
         </div>
     );
 }
-
 
 
 

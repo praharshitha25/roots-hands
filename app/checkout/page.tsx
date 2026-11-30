@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Circle, CreditCard, MapPin, PackageCheck, Plus, Store } from "lucide-react";
 import AppShell from "@/components/AppShell";
@@ -9,7 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 import { artisans, checkoutAddress, deliveryMethods, paymentOptions, products, type DeliveryMethod, type Order } from "@/lib/mockData";
 import { findArtisan } from "@/lib/helpers";
 import { getArtisanLocation, getDeliveryFee, getPickupPin, getSeededDistanceKm } from "@/lib/logistics";
-import { upsertSmartOrder } from "@/lib/orderStore";
+import { createSmartOrderId, upsertSmartOrder } from "@/lib/orderStore";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -21,7 +21,7 @@ export default function CheckoutPage() {
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
   const [toast, setToast] = useState<string>("");
 
-  const orderId = useMemo(() => `ORD-${2406 + (user?.uid ? user.uid.length : 0)}`, [user?.uid]);
+  const [orderId, setOrderId] = useState(() => `ORD-${2406 + (user?.uid ? user.uid.length : 0)}`);
   const profileName = profile?.name.trim() ?? "";
   const product = products[0];
   const artisan = findArtisan(artisans, product.artisanId);
@@ -32,6 +32,10 @@ export default function CheckoutPage() {
   const pickupPin = useMemo(() => getPickupPin(orderId), [orderId]);
   const total = useMemo(() => product.price * quantity + deliveryFee, [deliveryFee, product.price]);
 
+  useEffect(() => {
+    if (user?.uid) setOrderId(createSmartOrderId());
+  }, [user?.uid]);
+
   const goBack = () => {
     if (step > 1) {
       setStep((current) => current - 1);
@@ -41,6 +45,11 @@ export default function CheckoutPage() {
   };
 
   const confirmPayment = async () => {
+    if (!user) {
+      setToast("Sign in before placing an order.");
+      return;
+    }
+
     const nextOrder: Order = {
       id: orderId,
       productId: product.id,
@@ -52,6 +61,7 @@ export default function CheckoutPage() {
       productName: product.title,
       artisanName: artisan?.name ?? "Artisan Connect Artisan",
       buyerName: profileName,
+      buyerUid: user.uid,
       buyerPhone: checkoutAddress.phone,
       quantity,
       deliveryDistanceKm: delivery.id === "delivery" ? distanceKm : undefined,

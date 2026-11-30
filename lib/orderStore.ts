@@ -1,10 +1,14 @@
-import { doc, onSnapshot, setDoc } from "firebase/firestore";
+import { collection, doc, onSnapshot, setDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { orders, type Order } from "@/lib/mockData";
 
 const ORDER_COLLECTION = "orders";
 
 export type SmartOrderInput = Omit<Order, "status"> & { status?: Order["status"] };
+
+export function createSmartOrderId() {
+  return doc(collection(db, ORDER_COLLECTION)).id;
+}
 
 export function mergeOrders(remoteOrders: Order[]): Order[] {
   const byId = new Map<string, Order>();

@@ -12,7 +12,23 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+const requiredConfigKeys = [
+    "apiKey",
+    "authDomain",
+    "projectId",
+    "storageBucket",
+    "messagingSenderId",
+    "appId",
+] as const;
+const missingConfigKeys = requiredConfigKeys.filter((key) => !firebaseConfig[key]);
+
+if (missingConfigKeys.length > 0) {
+    throw new Error(`Missing Firebase configuration: ${missingConfigKeys.join(", ")}`);
+}
+
+const app = getApps().some((existingApp) => existingApp.name === "[DEFAULT]")
+    ? getApp()
+    : initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);

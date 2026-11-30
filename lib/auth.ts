@@ -35,7 +35,10 @@ export function saveAuthSession(session: MockAuthSession): void {
 }
 
 export function clearAuthSession(): void {
-  window.localStorage.clear();
+  if (typeof window === "undefined") return;
+  window.localStorage.removeItem(AUTH_STORAGE_KEY);
+  window.localStorage.removeItem("artisan-connect-role");
+  window.localStorage.removeItem("artisan-connect-users");
 }
 
 export function getAuthRedirect(role: AuthRole): "/feed" | "/dashboard" {

@@ -7,6 +7,7 @@ import AvatarBubble from "@/components/AvatarBubble";
 import BottomSheet from "@/components/BottomSheet";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
 import StatusBadge from "@/components/StatusBadge";
+import ToastNotification from "@/components/ToastNotification";
 import VoiceButton from "@/components/VoiceButton";
 import { useAuth } from "@/context/AuthContext";
 import { announcements, dashboardStats, orders as seededOrders, products, type Order, voiceCommandExamples } from "@/lib/mockData";
@@ -25,11 +26,12 @@ export default function DashboardPage() {
   const [voice, setVoice] = useState(false);
   const [response, setResponse] = useState(false);
   const [recentOrders, setRecentOrders] = useState<Order[]>(seededOrders);
+  const [toast, setToast] = useState("");
 
   const profileName = profile?.name.trim() ?? "";
 
   useEffect(() => {
-    const unsubscribe = subscribeSmartOrders(setRecentOrders);
+    const unsubscribe = subscribeSmartOrders(setRecentOrders, () => setToast("Showing seeded orders while Firestore is unavailable"));
     return () => unsubscribe();
   }, []);
 
@@ -145,6 +147,7 @@ export default function DashboardPage() {
           </p>
         </div>
       </BottomSheet>
+      {toast ? <ToastNotification message={toast} onDismiss={() => setToast("")} /> : null}
     </AppShell>
   );
 }
@@ -172,5 +175,4 @@ function Section({ title, children }: { title: string; children: React.ReactNode
     </section>
   );
 }
-
 

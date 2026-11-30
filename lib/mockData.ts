@@ -97,6 +97,7 @@ export interface Order {
   productName: string;
   artisanName: string;
   buyerName?: string;
+  buyerUid?: string;
   buyerPhone?: string;
   quantity?: number;
   deliveryDistanceKm?: number;
@@ -1051,7 +1052,6 @@ export const chatResponses: Record<string, string> = {
   "tell me about pottery": "Indian pottery carries regional stories in its clay, firing, and decoration. Jaipur blue pottery uses a quartz-based body and luminous glazed patterns shaped by Persian and local traditions.",
   "what's popular?": "Top 3 popular products this week: Blue Glazed Terracotta Vase, Madhubani Fish Painting, and Kutch Leather Sling Bag. Each is handmade in small batches.",
 };
-
 
 
 

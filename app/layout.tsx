@@ -22,14 +22,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body>
         <AuthProvider>
-          <AuthGuard />
-          <PageBackButton />
-          {children}
-          <AiChatWidget />
+          <AuthGuard>
+            <PageBackButton />
+            {children}
+            <AiChatWidget />
+          </AuthGuard>
         </AuthProvider>
       </body>
     </html>
   );
 }
-
 

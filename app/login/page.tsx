@@ -8,7 +8,7 @@ import CraftLogo from "@/components/CraftLogo";
 import ToastNotification from "@/components/ToastNotification";
 import { loginTabs, roleOptions } from "@/lib/mockData";
 import { auth, db } from "@/lib/firebase";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut as firebaseSignOut } from "firebase/auth";
 import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 
 type AuthTab = "Login" | "Sign Up";
@@ -28,6 +28,7 @@ export default function LoginPage() {
     emailPhone: "",
     password: "",
     name: "",
+    phone: "",
     confirmPassword: "",
     shopName: "",
   });
@@ -38,10 +39,10 @@ export default function LoginPage() {
     const nextErrors: FieldErrors = {};
 
     if (mode === "Login") {
-      if (!form.emailPhone.trim()) nextErrors.emailPhone = "Email or phone is required";
+      if (!form.emailPhone.trim()) nextErrors.emailPhone = "Email is required";
       if (!form.password.trim()) nextErrors.password = "Password is required";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.emailPhone.trim()) && !/^\+?\d{7,15}$/.test(form.emailPhone.trim())) {
-        if (form.emailPhone.trim()) nextErrors.emailPhone = "Enter a valid email or phone number";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.emailPhone.trim())) {
+        if (form.emailPhone.trim()) nextErrors.emailPhone = "Enter a valid email address";
       }
       if (form.password.trim().length < 6) {
         if (form.password.trim()) nextErrors.password = "Password must be at least 6 characters";
@@ -81,27 +82,41 @@ export default function LoginPage() {
     (async () => {
       try {
         if (activeTab === "Login") {
-          // Sign in existing user
           const userCred = await signInWithEmailAndPassword(auth, form.emailPhone.trim(), form.password);
-          const uid = userCred.user.uid;
-          const snap = await getDoc(doc(db, "users", uid));
-          const roleFromDb = snap.exists() ? (snap.data() as any).role : null;
+          let snap;
+          try {
+            snap = await getDoc(doc(db, "users", userCred.user.uid));
+          } catch (error) {
+            await firebaseSignOut(auth);
+            throw error;
+          }
+          if (!snap.exists()) {
+            await firebaseSignOut(auth);
+            throw new Error("Your Firebase account profile is missing. Contact support.");
+          }
+          const roleFromDb = snap.exists() ? snap.data().role : null;
           router.push(roleFromDb === "artisan" ? "/dashboard" : "/feed");
-        } else {
-          // Create new user
-          const userCred = await createUserWithEmailAndPassword(auth, form.emailPhone.trim(), form.password);
-          const uid = userCred.user.uid;
-          await setDoc(doc(db, "users", uid), {
-            uid,
+          return;
+        }
+
+        const userCred = await createUserWithEmailAndPassword(auth, form.emailPhone.trim(), form.password);
+        try {
+          await setDoc(doc(db, "users", userCred.user.uid), {
+            uid: userCred.user.uid,
             name: form.name.trim(),
             email: form.emailPhone.trim(),
+            phone: form.phone.trim(),
+            ...(role === "Artisan" ? { shopName: form.shopName.trim() } : {}),
             role: role === "Artisan" ? "artisan" : "consumer",
             createdAt: serverTimestamp(),
           });
-          router.push(role === "Artisan" ? "/dashboard" : "/feed");
+        } catch (error) {
+          await firebaseSignOut(auth);
+          throw error;
         }
-      } catch (err: any) {
-        setToast(err?.message ?? "Authentication failed");
+        router.push(role === "Artisan" ? "/dashboard" : "/feed");
+      } catch (error) {
+        setToast(error instanceof Error ? error.message : "Authentication failed");
       }
     })();
   };
@@ -150,7 +165,7 @@ export default function LoginPage() {
                       value={form.emailPhone}
                       onChange={(event) => updateField("emailPhone", event.target.value)}
                       className="w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary"
-                      placeholder="Email or Phone"
+                      placeholder="Email"
                     />
                     {errors.emailPhone ? <p className="mt-1 text-xs text-red-500">{errors.emailPhone}</p> : null}
                   </div>
@@ -226,7 +241,13 @@ export default function LoginPage() {
                     />
                     {errors.emailPhone ? <p className="mt-1 text-xs text-red-500">{errors.emailPhone}</p> : null}
                   </div>
-                  <input className="w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary" placeholder="Phone" />
+                  <input
+                    value={form.phone}
+                    onChange={(event) => updateField("phone", event.target.value)}
+                    className="w-full rounded-md border border-border px-4 py-3 text-sm outline-none transition hover:border-primary focus:border-primary"
+                    placeholder="Phone"
+                    type="tel"
+                  />
                   <div>
                     <div className="relative">
                       <input
@@ -302,5 +323,3 @@ export default function LoginPage() {
     </AppShell>
   );
 }
-
-

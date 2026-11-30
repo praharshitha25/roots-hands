@@ -4,6 +4,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { onAuthStateChanged, signOut as firebaseSignOut, User } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
+import { clearAuthSession } from "@/lib/auth";
 
 type Role = "consumer" | "artisan";
 
@@ -17,6 +18,7 @@ interface AuthContextValue {
     profile: AuthProfile | null;
     role: Role | null;
     loading: boolean;
+    error: string | null;
     signOut: () => Promise<void>;
 }
 
@@ -27,10 +29,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [profile, setProfile] = useState<AuthProfile | null>(null);
     const [role, setRole] = useState<Role | null>(null);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
+        clearAuthSession();
+
         const unsubscribe = onAuthStateChanged(auth, async (u) => {
             setLoading(true);
+            setError(null);
             setProfile(null);
             if (u) {
                 setUser(u);
@@ -43,14 +49,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                             name: typeof data.name === "string" ? data.name : "",
                             email: typeof data.email === "string" ? data.email : u.email ?? "",
                         });
-                        setRole(data.role ?? null);
+                        setRole(data.role === "artisan" || data.role === "consumer" ? data.role : null);
                     } else {
                         setProfile({ name: "", email: u.email ?? "" });
                         setRole(null);
                     }
-                } catch (e) {
-                    setProfile({ name: "", email: u.email ?? "" });
+                } catch {
                     setRole(null);
+                    setError("Unable to load your Firebase profile. Check your connection and Firestore permissions.");
                 }
             } else {
                 setUser(null);
@@ -58,16 +64,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 setRole(null);
             }
             setLoading(false);
+        }, () => {
+            setUser(null);
+            setProfile(null);
+            setRole(null);
+            setError("Unable to check your Firebase sign-in state. Refresh the page and try again.");
+            setLoading(false);
         });
 
         return () => unsubscribe();
     }, []);
 
     const signOut = async () => {
-        await firebaseSignOut(auth);
+        try {
+            await firebaseSignOut(auth);
+        } finally {
+            clearAuthSession();
+        }
     };
 
-    return <AuthContext.Provider value={{ user, profile, role, loading, signOut }}>{children}</AuthContext.Provider>;
+    return <AuthContext.Provider value={{ user, profile, role, loading, error, signOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
