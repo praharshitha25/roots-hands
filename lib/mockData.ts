@@ -1,3 +1,4 @@
+import type { Timestamp } from "firebase/firestore";
 import {
   Bell,
   Boxes,
@@ -93,7 +94,9 @@ export interface Order {
   status: "ordered" | "being_made" | "packed" | "ready_for_pickup" | "out_for_delivery" | "delivered" | "completed";
   deliveryType: "Hyperlocal Delivery" | "Hyper-local delivery" | "Click & Collect";
   totalAmount: number;
-  createdAt: string;
+  // Firestore orders carry a Timestamp; older docs and seeded mocks used labels like "Today".
+  createdAt: Timestamp | string;
+  updatedAt?: Timestamp;
   productName: string;
   artisanName: string;
   buyerName?: string;

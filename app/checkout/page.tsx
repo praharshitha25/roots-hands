@@ -6,10 +6,10 @@ import { ArrowLeft, Check, ChevronLeft, ChevronRight, Circle, CreditCard, MapPin
 import AppShell from "@/components/AppShell";
 import ToastNotification from "@/components/ToastNotification";
 import { useAuth } from "@/context/AuthContext";
-import { artisans, checkoutAddress, deliveryMethods, paymentOptions, products, type DeliveryMethod, type Order } from "@/lib/mockData";
+import { artisans, checkoutAddress, deliveryMethods, paymentOptions, products, type DeliveryMethod } from "@/lib/mockData";
 import { findArtisan } from "@/lib/helpers";
 import { getArtisanLocation, getDeliveryFee, getPickupPin, getSeededDistanceKm } from "@/lib/logistics";
-import { createSmartOrderId, upsertSmartOrder } from "@/lib/orderStore";
+import { createOrder, createSmartOrderId, type NewOrder } from "@/lib/orderStore";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -18,7 +18,7 @@ export default function CheckoutPage() {
   const [delivery, setDelivery] = useState<DeliveryMethod>(deliveryMethods[0]);
   const [payment, setPayment] = useState<string>("upi");
   const [success, setSuccess] = useState<boolean>(false);
-  const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+  const [confirmedOrder, setConfirmedOrder] = useState<NewOrder | null>(null);
   const [toast, setToast] = useState<string>("");
 
   const [orderId, setOrderId] = useState(() => `ORD-${2406 + (user?.uid ? user.uid.length : 0)}`);
@@ -50,14 +50,12 @@ export default function CheckoutPage() {
       return;
     }
 
-    const nextOrder: Order = {
+    const nextOrder: NewOrder = {
       id: orderId,
       productId: product.id,
       artisanId: product.artisanId,
-      status: "ordered",
       deliveryType: delivery.id === "delivery" ? "Hyperlocal Delivery" : "Click & Collect",
       totalAmount: total,
-      createdAt: "Today",
       productName: product.title,
       artisanName: artisan?.name ?? "Artisan Connect Artisan",
       buyerName: profileName,
@@ -72,7 +70,7 @@ export default function CheckoutPage() {
     };
 
     try {
-      await upsertSmartOrder(nextOrder);
+      await createOrder(nextOrder);
       setConfirmedOrder(nextOrder);
       setSuccess(true);
     } catch (error) {

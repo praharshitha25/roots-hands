@@ -35,3 +35,12 @@ export const db = getFirestore(app);
 export const storage = getStorage(app);
 
 export default app;
+
+export function getFirestoreErrorMessage(error: unknown, fallback = "Something went wrong loading your profile.") {
+    console.error(error);
+    const code = (error as { code?: string } | null)?.code ?? "";
+    if (code.endsWith("permission-denied")) return "Database permissions blocked this request. The Firestore rules need updating.";
+    if (code.endsWith("unavailable")) return "Can't reach the database. Check your internet connection.";
+    if (code.endsWith("not-found")) return "Firestore database not found for this Firebase project.";
+    return fallback;
+}

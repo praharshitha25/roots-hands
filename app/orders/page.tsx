@@ -5,10 +5,11 @@ import { MapPin, PackageCheck, ShieldCheck, Truck } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import OrderStatusStepper from "@/components/OrderStatusStepper";
 import ToastNotification from "@/components/ToastNotification";
-import { orderFilters, orders as seededOrders, type Order } from "@/lib/mockData";
-import { getOrderStatusLabel } from "@/lib/helpers";
+import { orderFilters, type Order } from "@/lib/mockData";
+import { formatOrderDate, getOrderStatusLabel } from "@/lib/helpers";
 import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
-import { subscribeSmartOrders } from "@/lib/orderStore";
+import { getFirestoreErrorMessage } from "@/lib/firebase";
+import { subscribeAllOrders } from "@/lib/orderStore";
 
 const statusTone: Record<Order["status"], string> = {
   ordered: "bg-brand-terracotta text-white",
@@ -23,14 +24,12 @@ const statusTone: Record<Order["status"], string> = {
 export default function OrdersPage() {
   const [filter, setFilter] = useState<string>("All");
   const [toast, setToast] = useState<string>("");
-  const [items, setItems] = useState<Order[]>(seededOrders);
+  const [items, setItems] = useState<Order[] | null>(null);
 
-  useEffect(() => {
-    const unsubscribe = subscribeSmartOrders(setItems, () => setToast("Showing seeded orders while Firestore is unavailable"));
-    return () => unsubscribe();
-  }, []);
+  useEffect(() => subscribeAllOrders(setItems, (error) => setToast(getFirestoreErrorMessage(error, "Could not load your orders."))), []);
 
   const filteredOrders = useMemo(() => {
+    if (!items) return [];
     if (filter === "Completed") return items.filter((order) => order.status === "delivered" || order.status === "completed");
     if (filter === "Active") return items.filter((order) => order.status !== "delivered" && order.status !== "completed");
     return items;
@@ -50,13 +49,14 @@ export default function OrdersPage() {
       </header>
 
       <section className="grid gap-4 p-4 lg:grid-cols-2 lg:gap-5 lg:p-6">
+        {items && filteredOrders.length === 0 ? <p className="rounded-md border border-brand-border bg-white p-4 text-center text-sm text-textSecondary">No orders yet</p> : null}
         {filteredOrders.map((order) => (
           <article key={order.id} className="rounded-md border border-brand-border bg-white p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="line-clamp-2 font-bold text-textPrimary">{order.productName}</h2>
                 <p className="mt-1 text-sm text-textSecondary">{order.artisanName}</p>
-                <p className="mt-2 text-xs text-textSecondary">{order.id} {"\u2022"} {order.createdAt}</p>
+                <p className="mt-2 text-xs text-textSecondary">{order.id} {"\u2022"} {formatOrderDate(order.createdAt)}</p>
               </div>
               <span className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-bold ${statusTone[order.status]}`}>{getOrderStatusLabel(order.status)}</span>
             </div>

@@ -7,23 +7,22 @@ import OrderStatusStepper from "@/components/OrderStatusStepper";
 import ToastNotification from "@/components/ToastNotification";
 import StatusBadge from "@/components/StatusBadge";
 import VoiceButton from "@/components/VoiceButton";
-import { artisanOrderFilters, orders as seededOrders, type Order } from "@/lib/mockData";
+import { artisanOrderFilters, type Order } from "@/lib/mockData";
+import { formatOrderDate } from "@/lib/helpers";
+import { getFirestoreErrorMessage } from "@/lib/firebase";
 import { getAdvanceLabel, getDeliveryPartner, getNextOrderStatus, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
-import { subscribeSmartOrders, updateSmartOrderStatus } from "@/lib/orderStore";
+import { subscribeAllOrders, updateOrderStatus } from "@/lib/orderStore";
 
 export default function ArtisanOrdersPage() {
   const [filter, setFilter] = useState("All Orders");
-  const [items, setItems] = useState<Order[]>(seededOrders);
+  const [items, setItems] = useState<Order[] | null>(null);
   const [toast, setToast] = useState("");
   const [pinValues, setPinValues] = useState<Record<string, string>>({});
 
-  useEffect(() => {
-    const unsubscribe = subscribeSmartOrders(setItems, () => setToast("Showing seeded orders while Firestore is unavailable"));
-    return () => unsubscribe();
-  }, []);
+  useEffect(() => subscribeAllOrders(setItems, (error) => setToast(getFirestoreErrorMessage(error, "Could not load orders."))), []);
 
   const filtered = useMemo(
-    () => items.filter((order) =>
+    () => (items ?? []).filter((order) =>
       filter === "All Orders" ||
       (filter === "To Ship" && ["packed", "ready_for_pickup"].includes(order.status)) ||
       (filter === "In Progress" && ["ordered", "being_made"].includes(order.status)) ||
@@ -32,18 +31,14 @@ export default function ArtisanOrdersPage() {
     [filter, items],
   );
 
-  const updateLocalOrder = (nextOrder: Order) => setItems((current) => current.map((order) => (order.id === nextOrder.id ? nextOrder : order)));
-
   const advance = async (order: Order) => {
     const nextStatus = getNextOrderStatus(order);
     if (!nextStatus) return;
-    const optimistic = { ...order, status: nextStatus };
-    updateLocalOrder(optimistic);
     try {
-      await updateSmartOrderStatus(order, nextStatus);
+      await updateOrderStatus(order.id, nextStatus);
       setToast(`${order.id} moved to ${nextStatus.replaceAll("_", " ")}`);
-    } catch {
-      setToast("Could not save status to Firestore. Local preview updated only.");
+    } catch (error) {
+      setToast(getFirestoreErrorMessage(error, "Could not save the new status."));
     }
   };
 
@@ -53,13 +48,11 @@ export default function ArtisanOrdersPage() {
       setToast("PIN does not match. Order was not completed.");
       return;
     }
-    const optimistic = { ...order, status: "completed" as const };
-    updateLocalOrder(optimistic);
     try {
-      await updateSmartOrderStatus(order, "completed");
+      await updateOrderStatus(order.id, "completed");
       setToast("Pickup PIN verified. Order completed.");
-    } catch {
-      setToast("PIN matched, but Firestore status update failed.");
+    } catch (error) {
+      setToast(getFirestoreErrorMessage(error, "PIN matched, but the status update failed."));
     }
   };
 
@@ -80,11 +73,12 @@ export default function ArtisanOrdersPage() {
       </div>
 
       <section className="grid gap-4 p-4 lg:grid-cols-2 lg:gap-5 lg:p-6">
+        {items && filtered.length === 0 ? <p className="rounded-md border border-brand-border bg-white p-4 text-center text-sm text-textSecondary">No orders yet</p> : null}
         {filtered.map((order) => (
           <article key={order.id} className="rounded-md border border-brand-border bg-white p-4">
             <div className="flex justify-between gap-3">
               <div>
-                <p className="text-xs text-textSecondary">{order.id}</p>
+                <p className="text-xs text-textSecondary">{order.id} {"\u2022"} {formatOrderDate(order.createdAt)}</p>
                 <h2 className="font-bold text-textPrimary">{order.productName}</h2>
                 <p className="mt-1 text-sm">Qty {order.quantity ?? 1} {"\u2022"} {"\u20B9"}{order.totalAmount.toLocaleString("en-IN")}</p>
               </div>

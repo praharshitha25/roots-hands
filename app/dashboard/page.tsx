@@ -10,9 +10,10 @@ import StatusBadge from "@/components/StatusBadge";
 import ToastNotification from "@/components/ToastNotification";
 import VoiceButton from "@/components/VoiceButton";
 import { useAuth } from "@/context/AuthContext";
-import { announcements, dashboardStats, orders as seededOrders, products, type Order, voiceCommandExamples } from "@/lib/mockData";
+import { announcements, dashboardStats, products, type Order, voiceCommandExamples } from "@/lib/mockData";
 import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
-import { subscribeSmartOrders } from "@/lib/orderStore";
+import { getFirestoreErrorMessage } from "@/lib/firebase";
+import { subscribeAllOrders } from "@/lib/orderStore";
 
 const statIcons: Record<string, LucideIcon> = {
   today: ShoppingBag,
@@ -25,15 +26,12 @@ export default function DashboardPage() {
   const { profile } = useAuth();
   const [voice, setVoice] = useState(false);
   const [response, setResponse] = useState(false);
-  const [recentOrders, setRecentOrders] = useState<Order[]>(seededOrders);
+  const [recentOrders, setRecentOrders] = useState<Order[] | null>(null);
   const [toast, setToast] = useState("");
 
   const profileName = profile?.name.trim() ?? "";
 
-  useEffect(() => {
-    const unsubscribe = subscribeSmartOrders(setRecentOrders, () => setToast("Showing seeded orders while Firestore is unavailable"));
-    return () => unsubscribe();
-  }, []);
+  useEffect(() => subscribeAllOrders(setRecentOrders, (error) => setToast(getFirestoreErrorMessage(error, "Could not load recent orders."))), []);
 
   useEffect(() => {
     if (!voice) {
@@ -82,7 +80,8 @@ export default function DashboardPage() {
 
       <Section title="Recent Orders">
         <div className="space-y-3">
-          {recentOrders.slice(0, 3).map((order) => {
+          {recentOrders?.length === 0 ? <p className="rounded-2xl border border-brand-border bg-white p-3 text-center text-sm text-textSecondary">No orders yet</p> : null}
+          {(recentOrders ?? []).slice(0, 3).map((order) => {
             const product = products.find((item) => item.id === order.productId);
             return (
               <article key={order.id} className="flex items-center justify-between gap-3 rounded-2xl border border-brand-border bg-white p-3 shadow-sm transition hover:border-brand-border hover:shadow-md">

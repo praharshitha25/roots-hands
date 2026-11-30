@@ -1,4 +1,5 @@
-﻿import type { Artisan, Order, Product } from "@/lib/mockData";
+﻿import { Timestamp } from "firebase/firestore";
+import type { Artisan, Order, Product } from "@/lib/mockData";
 
 export interface StoredAuth {
   isLoggedIn: boolean;
@@ -27,6 +28,11 @@ export function getOrderStatusLabel(status: Order["status"]): string {
   };
 
   return labels[status];
+}
+
+export function formatOrderDate(createdAt: Order["createdAt"]): string {
+  if (!(createdAt instanceof Timestamp)) return typeof createdAt === "string" ? createdAt : "";
+  return createdAt.toDate().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
 export function getStoredAuth(): StoredAuth | null {
