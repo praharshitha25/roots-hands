@@ -63,7 +63,7 @@ export default function ProductPage() {
           <PlaceholderMedia label={product.title} ratio="square" tone="clay" src={slides[slide]} />
           {product.reelUrl ? (
             <div className="mt-3 overflow-hidden rounded-md border border-border bg-black">
-              <video controls poster={product.reelPoster ?? product.images[0]} className="w-full" src={product.reelUrl} />
+              <video controls muted playsInline loop preload="metadata" poster={product.reelPoster ?? product.images[0]} className="w-full" src={product.reelUrl} />
             </div>
           ) : null}
           <div className="mt-3 flex justify-center gap-2">
