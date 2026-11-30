@@ -129,7 +129,7 @@ function LogisticsPanel({ order }: { order: Order }) {
         <p className="flex items-center gap-2 font-bold text-textPrimary"><KeyRound className="h-4 w-4 text-primary" /> Click & Collect</p>
         <p className="mt-2 text-textSecondary"><MapPin className="mr-1 inline h-4 w-4 text-primary" /> {order.pickupAddress}</p>
         <p className="mt-1 text-xs text-textSecondary">Coordinates: {order.pickupCoordinates}</p>
-        {order.status === "completed" ? <p className="mt-2 flex items-center gap-2 font-semibold text-success"><CheckCircle2 className="h-4 w-4" /> PIN verified and pickup completed</p> : <p className="mt-2 text-textSecondary">Complete this order only after matching the buyer's 4-digit PIN.</p>}
+        {order.status === "completed" ? <p className="mt-2 flex items-center gap-2 font-semibold text-success"><CheckCircle2 className="h-4 w-4" /> PIN verified and pickup completed</p> : <p className="mt-2 text-textSecondary">Complete this order only after matching the buyer&apos;s 4-digit PIN.</p>}
       </div>
     );
   }

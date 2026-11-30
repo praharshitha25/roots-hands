@@ -83,10 +83,10 @@ export default function HomePage() {
         </div>
         <div className="grid w-[360px] grid-cols-2 gap-3">
           <Link href="/auth" className="rounded-md bg-brand-brown px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-brown-dark">
-            I'm an Artisan
+            I&apos;m an Artisan
           </Link>
           <Link href="/auth" className="rounded-md bg-brand-brown px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-brown-dark">
-            I'm Shopping
+            I&apos;m Shopping
           </Link>
         </div>
       </nav>
