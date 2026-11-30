@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { Apple, ChevronRight, Eye, EyeOff } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CraftLogo from "@/components/CraftLogo";
+import { BRAND } from "@/lib/brand";
 import ToastNotification from "@/components/ToastNotification";
 import { loginTabs, roleOptions } from "@/lib/mockData";
 import { getDb, getFirebaseAuth } from "@/lib/firebase";
@@ -128,7 +129,7 @@ export default function LoginPage() {
             <div className="mb-8 flex justify-center">
               <CraftLogo size="lg" showText={false} />
             </div>
-            <h1 className="text-center text-3xl font-bold text-textPrimary">Welcome to Artisan Connect</h1>
+            <h1 className="text-center text-3xl font-bold text-textPrimary">Welcome to {BRAND.name}</h1>
             <p className="mx-auto mt-2 max-w-72 text-center text-sm leading-6 text-textSecondary">
               Bringing artisans and art lovers closer together
             </p>

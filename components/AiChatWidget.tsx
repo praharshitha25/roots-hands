@@ -3,6 +3,7 @@
 import { FormEvent, useMemo, useRef, useState } from "react";
 import { Bot, MessageCircle, Send, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { BRAND } from "@/lib/brand";
 
 interface ChatMessage {
   id: string;
@@ -45,7 +46,7 @@ export default function AiChatWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: "welcome", role: "bot", text: "Hi, I'm your Artisan Connect assistant. Ask me about products, orders, voice input, delivery, or earnings." },
+    { id: "welcome", role: "bot", text: `Hi, I'm your ${BRAND.name} assistant. Ask me about products, orders, voice input, delivery, or earnings.` },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -75,7 +76,7 @@ export default function AiChatWidget() {
                 <Bot className="h-4 w-4" />
               </span>
               <div className="min-w-0">
-                <h2 className="truncate text-sm font-bold">Artisan Connect Assistant</h2>
+                <h2 className="truncate text-sm font-bold">{BRAND.name} Assistant</h2>
                 <p className="truncate text-xs text-creamBrown">Scripted MVP help bot</p>
               </div>
             </div>

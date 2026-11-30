@@ -4,10 +4,11 @@ import AuthGuard from "@/components/AuthGuard";
 import AiChatWidget from "@/components/AiChatWidget";
 import PageBackButton from "@/components/PageBackButton";
 import { AuthProvider } from "@/context/AuthContext";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "Artisan Connect",
-  description: "Social commerce for traditional Indian artisans",
+  title: BRAND.name,
+  description: BRAND.tagline,
 };
 
 interface RootLayoutProps {

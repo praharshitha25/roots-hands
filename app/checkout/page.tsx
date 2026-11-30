@@ -6,6 +6,7 @@ import { ArrowLeft, Check, ChevronLeft, ChevronRight, Circle, CreditCard, MapPin
 import AppShell from "@/components/AppShell";
 import ToastNotification from "@/components/ToastNotification";
 import { useAuth } from "@/context/AuthContext";
+import { BRAND } from "@/lib/brand";
 import { artisans, checkoutAddress, deliveryMethods, paymentOptions, products, type DeliveryMethod } from "@/lib/mockData";
 import { findArtisan } from "@/lib/helpers";
 import { getArtisanLocation, getDeliveryFee, getPickupPin, getSeededDistanceKm } from "@/lib/logistics";
@@ -57,7 +58,7 @@ export default function CheckoutPage() {
       deliveryType: delivery.id === "delivery" ? "Hyperlocal Delivery" : "Click & Collect",
       totalAmount: total,
       productName: product.title,
-      artisanName: artisan?.name ?? "Artisan Connect Artisan",
+      artisanName: artisan?.name ?? `${BRAND.name} Artisan`,
       buyerName: profileName,
       buyerUid: user.uid,
       buyerPhone: checkoutAddress.phone,
