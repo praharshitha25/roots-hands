@@ -1,6 +1,6 @@
 "use client";
 import { ChangeEvent, FormEvent, KeyboardEvent, useMemo, useState } from "react";
-import { Plus, Sparkles, Trash2, X } from "lucide-react";
+import { Plus, Sparkles, X } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
 import ProductCard from "@/components/ProductCard";

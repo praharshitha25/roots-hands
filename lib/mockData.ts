@@ -1,6 +1,5 @@
 import type { Timestamp } from "firebase/firestore";
 import {
-  Bell,
   Boxes,
   CalendarDays,
   LayoutDashboard,
@@ -12,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type CraftType =
+type CraftType =
   | "Pottery"
   | "Handloom Weaving"
   | "Block Printing"
@@ -110,13 +109,13 @@ export interface Order {
   pickupCoordinates?: string;
 }
 
-export interface NavItem {
+interface NavItem {
   label: string;
   href: string;
   icon: LucideIcon;
 }
 
-export interface CheckoutAddress {
+interface CheckoutAddress {
   id: string;
   label: string;
   address: string;
@@ -132,17 +131,12 @@ export interface DeliveryMethod {
   fee: number;
 }
 
-export interface PaymentOption {
+interface PaymentOption {
   id: string;
   label: string;
 }
 
-export interface OrderStep {
-  key: Order["status"];
-  label: string;
-}
-
-export interface Review {
+interface Review {
   id: string;
   productName: string;
   rating: number;
@@ -150,7 +144,7 @@ export interface Review {
   createdAt: string;
 }
 
-export interface Announcement {
+interface Announcement {
   id: string;
   type: "booking" | "payout" | "message";
   title: string;
@@ -158,24 +152,19 @@ export interface Announcement {
   createdAt: string;
 }
 
-export interface Payout {
+interface Payout {
   id: string;
   amount: number;
   date: string;
   status: "Processing" | "Success";
 }
 
-export interface EarningsPoint {
+interface EarningsPoint {
   label: string;
   amount: number;
   height: number;
 }
 
-export interface ShopSetting {
-  id: string;
-  label: string;
-  icon: "shop" | "bank" | "location" | "palette" | "notification" | "password";
-}
 export const artisans: Artisan[] = [
   {
     id: "a1",
@@ -651,7 +640,7 @@ export function subscribeProducts(listener: () => void) {
   return () => productListeners.delete(listener);
 }
 
-export function setProducts(nextProducts: Product[]) {
+function setProducts(nextProducts: Product[]) {
   products = nextProducts;
   productListeners.forEach((listener) => listener());
 }
@@ -871,76 +860,6 @@ export const workshops: Workshop[] = [
   },
 ];
 
-export const orders: Order[] = [
-  {
-    id: "ORD-2401",
-    productId: "p1",
-    artisanId: "a1",
-    status: "ordered",
-    deliveryType: "Hyperlocal Delivery",
-    deliveryDistanceKm: 4.3,
-    deliveryFee: 65,
-    totalAmount: 1955,
-    createdAt: "Jun 23, 2026",
-    productName: "Blue Glazed Terracotta Vase",
-    artisanName: "Meera Kumhar",
-  },
-  {
-    id: "ORD-2398",
-    productId: "p3",
-    artisanId: "a2",
-    status: "being_made",
-    deliveryType: "Click & Collect",
-    pickupPin: "7321",
-    pickupAddress: "Banaras Looms, Godowlia, Varanasi, Uttar Pradesh 221001",
-    pickupCoordinates: "25.3176, 82.9739",
-    totalAmount: 2490,
-    createdAt: "Jun 21, 2026",
-    productName: "Banarasi Cotton Silk Stole",
-    artisanName: "Rafiq Ansari",
-  },
-  {
-    id: "ORD-2388",
-    productId: "p6",
-    artisanId: "a3",
-    status: "packed",
-    deliveryType: "Hyperlocal Delivery",
-    deliveryDistanceKm: 6.8,
-    deliveryFee: 102,
-    totalAmount: 1045,
-    createdAt: "Jun 19, 2026",
-    productName: "Madder Red Block Print Tote",
-    artisanName: "Kavita Chhipa",
-  },
-  {
-    id: "ORD-2377",
-    productId: "p11",
-    artisanId: "a6",
-    status: "out_for_delivery",
-    deliveryType: "Hyperlocal Delivery",
-    deliveryDistanceKm: 2.9,
-    deliveryFee: 44,
-    totalAmount: 2955,
-    createdAt: "Jun 16, 2026",
-    productName: "Kutch Leather Sling Bag",
-    artisanName: "Imran Qureshi",
-  },
-  {
-    id: "ORD-2355",
-    productId: "p7",
-    artisanId: "a4",
-    status: "completed",
-    deliveryType: "Click & Collect",
-    pickupPin: "8462",
-    pickupAddress: "Mithila Lines Studio, Madhubani, Bihar 847211",
-    pickupCoordinates: "26.3469, 86.0715",
-    totalAmount: 3200,
-    createdAt: "Jun 10, 2026",
-    productName: "Madhubani Fish Painting",
-    artisanName: "Sita Jha",
-  },
-];
-
 export const navItems: NavItem[] = [
   { label: "Home", href: "/feed", icon: Home },
   { label: "Search", href: "/search", icon: Search },
@@ -988,15 +907,6 @@ export const paymentOptions: PaymentOption[] = [
   { id: "more", label: "More Options" },
 ];
 
-export const orderSteps: OrderStep[] = [
-  { key: "ordered", label: "Ordered" },
-  { key: "being_made", label: "Being Made" },
-  { key: "packed", label: "Packed" },
-  { key: "out_for_delivery", label: "Out for Delivery" },
-  { key: "delivered", label: "Delivered" },
-];
-
-export const topBarActions: LucideIcon[] = [Bell];
 export const artisanNavItems: NavItem[] = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Orders", href: "/artisan/orders", icon: Package },
@@ -1040,12 +950,6 @@ export const earningsPoints: EarningsPoint[] = [
   { label: "1 May", amount: 4200, height: 38 }, { label: "8 May", amount: 6800, height: 58 },
   { label: "15 May", amount: 5100, height: 46 }, { label: "22 May", amount: 8900, height: 78 },
   { label: "29 May", amount: 7400, height: 65 }, { label: "5 Jun", amount: 11200, height: 94 },
-];
-
-export const shopSettings: ShopSetting[] = [
-  { id: "shop", label: "Shop Information", icon: "shop" }, { id: "bank", label: "Bank Details", icon: "bank" },
-  { id: "location", label: "Pickup Address", icon: "location" }, { id: "palette", label: "Storefront Customization", icon: "palette" },
-  { id: "notification", label: "Notification Settings", icon: "notification" }, { id: "password", label: "Change Password", icon: "password" },
 ];
 
 export const chatQuickReplies = ["Gift recommendations", "How do I wash handloom?", "Tell me about pottery", "What's popular?"];

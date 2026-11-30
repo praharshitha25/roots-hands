@@ -1,8 +1,8 @@
-import { artisans, type Artisan, type DeliveryMethod, type Order } from "@/lib/mockData";
+import type { Artisan, Order } from "@/lib/mockData";
 
 const partnerNames = ["Ravi Local", "Asha Rides", "Kiran Courier", "Mani Express", "Leela Drop", "Venu Runner"];
-export const pickupFallbackAddress = "Poorna Market, Visakhapatnam, Andhra Pradesh 530001";
-export const pickupFallbackCoordinates = "17.7041, 83.2977";
+const pickupFallbackAddress = "Poorna Market, Visakhapatnam, Andhra Pradesh 530001";
+const pickupFallbackCoordinates = "17.7041, 83.2977";
 
 function hashSeed(seed: string) {
   return seed.split("").reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 100000, 17);
@@ -43,11 +43,6 @@ export function isDeliveryOrder(order: Pick<Order, "deliveryType">) {
   return order.deliveryType === "Hyperlocal Delivery" || order.deliveryType === "Hyper-local delivery";
 }
 
-export function getDeliveryMethodFee(method: DeliveryMethod, orderId: string) {
-  if (method.id === "pickup") return 0;
-  return getDeliveryFee(getSeededDistanceKm(orderId));
-}
-
 export function getNextOrderStatus(order: Order): Order["status"] | null {
   if (order.status === "ordered") return "being_made";
   if (order.status === "being_made") return "packed";
@@ -71,6 +66,3 @@ export function getAdvanceLabel(order: Order) {
   return labels[next];
 }
 
-export function findOrderArtisan(order: Order) {
-  return artisans.find((artisan) => artisan.id === order.artisanId) ?? null;
-}

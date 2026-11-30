@@ -73,7 +73,7 @@ export default function CheckoutPage() {
       await createOrder(nextOrder);
       setConfirmedOrder(nextOrder);
       setSuccess(true);
-    } catch (error) {
+    } catch {
       setToast("Could not save the simulated order. Check Firestore configuration and try again.");
     }
   };

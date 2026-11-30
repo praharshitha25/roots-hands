@@ -10,7 +10,7 @@ import VoiceButton from "@/components/VoiceButton";
 import { artisanOrderFilters, type Order } from "@/lib/mockData";
 import { formatOrderDate } from "@/lib/helpers";
 import { getFirestoreErrorMessage } from "@/lib/firebase";
-import { getAdvanceLabel, getDeliveryPartner, getNextOrderStatus, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
+import { getAdvanceLabel, getDeliveryPartner, getNextOrderStatus, isPickupOrder } from "@/lib/logistics";
 import { subscribeArtisanOrders, updateOrderStatus } from "@/lib/orderStore";
 import { useAuth } from "@/context/AuthContext";
 
