@@ -17,6 +17,7 @@ interface AuthContextValue {
     user: User | null;
     profile: AuthProfile | null;
     role: Role | null;
+    myArtisanId: string | null;
     loading: boolean;
     error: string | null;
     signOut: () => Promise<void>;
@@ -28,6 +29,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [profile, setProfile] = useState<AuthProfile | null>(null);
     const [role, setRole] = useState<Role | null>(null);
+    const [myArtisanId, setMyArtisanId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
@@ -44,7 +46,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                     const ref = doc(db, "users", u.uid);
                     const snap = await getDoc(ref);
                     if (snap.exists()) {
-                        const data = snap.data() as { role?: Role; name?: string; email?: string };
+                        const data = snap.data() as { role?: Role; name?: string; email?: string; linkedArtisanId?: string; artisanId?: string };
+                        // linkedArtisanId bridges to mock artisans (e.g. "a1") until products move to Firestore.
+                        setMyArtisanId(data.linkedArtisanId || data.artisanId || u.uid);
                         setProfile({
                             name: typeof data.name === "string" ? data.name : "",
                             email: typeof data.email === "string" ? data.email : u.email ?? "",
@@ -62,6 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 setUser(null);
                 setProfile(null);
                 setRole(null);
+                setMyArtisanId(null);
             }
             setLoading(false);
         }, () => {
@@ -83,7 +88,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
-    return <AuthContext.Provider value={{ user, profile, role, loading, error, signOut }}>{children}</AuthContext.Provider>;
+    return <AuthContext.Provider value={{ user, profile, role, myArtisanId, loading, error, signOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

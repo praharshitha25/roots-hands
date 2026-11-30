@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, serverTimestamp, setDoc, Timestamp, updateDoc, type QuerySnapshot } from "firebase/firestore";
+import { collection, doc, onSnapshot, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, type QuerySnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import type { Order } from "@/lib/mockData";
 
@@ -14,15 +14,24 @@ function orderTime(order: Order) {
   return order.createdAt instanceof Timestamp ? order.createdAt.toMillis() : 0;
 }
 
-export function toSortedOrders(snapshot: QuerySnapshot) {
+function toSortedOrders(snapshot: QuerySnapshot) {
   // "estimate" fills pending serverTimestamps so a just-placed order sorts first instead of being null.
   return snapshot.docs
     .map((item) => ({ ...item.data({ serverTimestamps: "estimate" }), id: item.id }) as Order)
     .sort((a, b) => orderTime(b) - orderTime(a));
 }
 
-export function subscribeAllOrders(onOrders: (orders: Order[]) => void, onError: (error: Error) => void) {
-  return onSnapshot(collection(db, ORDER_COLLECTION), (snapshot) => onOrders(toSortedOrders(snapshot)), onError);
+// Equality filters must match firestore.rules, or Firestore rejects the whole query.
+function subscribeOrdersWhere(field: "buyerUid" | "artisanId", value: string, onOrders: (orders: Order[]) => void, onError: (error: Error) => void) {
+  return onSnapshot(query(collection(db, ORDER_COLLECTION), where(field, "==", value)), (snapshot) => onOrders(toSortedOrders(snapshot)), onError);
+}
+
+export function subscribeBuyerOrders(uid: string, onOrders: (orders: Order[]) => void, onError: (error: Error) => void) {
+  return subscribeOrdersWhere("buyerUid", uid, onOrders, onError);
+}
+
+export function subscribeArtisanOrders(artisanId: string, onOrders: (orders: Order[]) => void, onError: (error: Error) => void) {
+  return subscribeOrdersWhere("artisanId", artisanId, onOrders, onError);
 }
 
 export async function createOrder(order: NewOrder) {

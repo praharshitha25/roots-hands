@@ -106,7 +106,7 @@ export default function LoginPage() {
             name: form.name.trim(),
             email: form.emailPhone.trim(),
             phone: form.phone.trim(),
-            ...(role === "Artisan" ? { shopName: form.shopName.trim() } : {}),
+            ...(role === "Artisan" ? { shopName: form.shopName.trim(), artisanId: userCred.user.uid } : {}),
             role: role === "Artisan" ? "artisan" : "consumer",
             createdAt: serverTimestamp(),
           });

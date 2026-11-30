@@ -13,7 +13,7 @@ import { useAuth } from "@/context/AuthContext";
 import { announcements, dashboardStats, products, type Order, voiceCommandExamples } from "@/lib/mockData";
 import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
 import { getFirestoreErrorMessage } from "@/lib/firebase";
-import { subscribeAllOrders } from "@/lib/orderStore";
+import { subscribeArtisanOrders } from "@/lib/orderStore";
 
 const statIcons: Record<string, LucideIcon> = {
   today: ShoppingBag,
@@ -23,7 +23,7 @@ const statIcons: Record<string, LucideIcon> = {
 };
 
 export default function DashboardPage() {
-  const { profile } = useAuth();
+  const { profile, myArtisanId } = useAuth();
   const [voice, setVoice] = useState(false);
   const [response, setResponse] = useState(false);
   const [recentOrders, setRecentOrders] = useState<Order[] | null>(null);
@@ -31,7 +31,10 @@ export default function DashboardPage() {
 
   const profileName = profile?.name.trim() ?? "";
 
-  useEffect(() => subscribeAllOrders(setRecentOrders, (error) => setToast(getFirestoreErrorMessage(error, "Could not load recent orders."))), []);
+  useEffect(() => {
+    if (!myArtisanId) return;
+    return subscribeArtisanOrders(myArtisanId, setRecentOrders, (error) => setToast(getFirestoreErrorMessage(error, "Could not load recent orders.")));
+  }, [myArtisanId]);
 
   useEffect(() => {
     if (!voice) {

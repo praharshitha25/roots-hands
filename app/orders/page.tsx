@@ -9,7 +9,8 @@ import { orderFilters, type Order } from "@/lib/mockData";
 import { formatOrderDate, getOrderStatusLabel } from "@/lib/helpers";
 import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
 import { getFirestoreErrorMessage } from "@/lib/firebase";
-import { subscribeAllOrders } from "@/lib/orderStore";
+import { subscribeBuyerOrders } from "@/lib/orderStore";
+import { useAuth } from "@/context/AuthContext";
 
 const statusTone: Record<Order["status"], string> = {
   ordered: "bg-brand-terracotta text-white",
@@ -25,8 +26,12 @@ export default function OrdersPage() {
   const [filter, setFilter] = useState<string>("All");
   const [toast, setToast] = useState<string>("");
   const [items, setItems] = useState<Order[] | null>(null);
+  const uid = useAuth().user?.uid;
 
-  useEffect(() => subscribeAllOrders(setItems, (error) => setToast(getFirestoreErrorMessage(error, "Could not load your orders."))), []);
+  useEffect(() => {
+    if (!uid) return;
+    return subscribeBuyerOrders(uid, setItems, (error) => setToast(getFirestoreErrorMessage(error, "Could not load your orders.")));
+  }, [uid]);
 
   const filteredOrders = useMemo(() => {
     if (!items) return [];

@@ -11,7 +11,8 @@ import { artisanOrderFilters, type Order } from "@/lib/mockData";
 import { formatOrderDate } from "@/lib/helpers";
 import { getFirestoreErrorMessage } from "@/lib/firebase";
 import { getAdvanceLabel, getDeliveryPartner, getNextOrderStatus, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
-import { subscribeAllOrders, updateOrderStatus } from "@/lib/orderStore";
+import { subscribeArtisanOrders, updateOrderStatus } from "@/lib/orderStore";
+import { useAuth } from "@/context/AuthContext";
 
 export default function ArtisanOrdersPage() {
   const [filter, setFilter] = useState("All Orders");
@@ -19,7 +20,12 @@ export default function ArtisanOrdersPage() {
   const [toast, setToast] = useState("");
   const [pinValues, setPinValues] = useState<Record<string, string>>({});
 
-  useEffect(() => subscribeAllOrders(setItems, (error) => setToast(getFirestoreErrorMessage(error, "Could not load orders."))), []);
+  const { myArtisanId } = useAuth();
+
+  useEffect(() => {
+    if (!myArtisanId) return;
+    return subscribeArtisanOrders(myArtisanId, setItems, (error) => setToast(getFirestoreErrorMessage(error, "Could not load orders.")));
+  }, [myArtisanId]);
 
   const filtered = useMemo(
     () => (items ?? []).filter((order) =>
