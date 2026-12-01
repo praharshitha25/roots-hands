@@ -1,6 +1,8 @@
 import CraftRibbon from "@/components/landing/CraftRibbon";
 import ForArtisans from "@/components/landing/ForArtisans";
+import Heritage from "@/components/landing/Heritage";
 import Hero from "@/components/landing/Hero";
+import Languages from "@/components/landing/Languages";
 import Navbar from "@/components/landing/Navbar";
 import NoMiddlemen from "@/components/landing/NoMiddlemen";
 import SignedInRedirect from "@/components/landing/SignedInRedirect";
@@ -15,6 +17,8 @@ export default function HomePage() {
         <CraftRibbon />
         <ForArtisans />
         <NoMiddlemen />
+        <Heritage />
+        <Languages />
       </main>
     </div>
   );

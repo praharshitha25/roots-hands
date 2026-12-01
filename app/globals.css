@@ -626,3 +626,15 @@ html:has(.landing) {
     visibility: hidden;
   }
 }
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .landing .lp-flip:hover .lp-back {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .landing .lp-flip:hover .lp-front {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
