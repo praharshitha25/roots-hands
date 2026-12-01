@@ -954,15 +954,3 @@ export const earningsPoints: EarningsPoint[] = [
   { label: "15 May", amount: 5100, height: 46 }, { label: "22 May", amount: 8900, height: 78 },
   { label: "29 May", amount: 7400, height: 65 }, { label: "5 Jun", amount: 11200, height: 94 },
 ];
-
-export const chatQuickReplies = ["Gift recommendations", "How do I wash handloom?", "Tell me about pottery", "What's popular?"];
-export const chatResponses: Record<string, string> = {
-  "gift recommendations": "For a memorable gift, try the Blue Glazed Terracotta Vase or the Banarasi Cotton Silk Stole. Both arrive with their artisan story.",
-  "how do i wash handloom?": "Hand wash separately in cold water with mild detergent. Do not soak, wring, or bleach. Dry in shade and iron on low from the reverse.",
-  "tell me about pottery": "Indian pottery carries regional stories in its clay, firing, and decoration. Jaipur blue pottery uses a quartz-based body and luminous glazed patterns shaped by Persian and local traditions.",
-  "what's popular?": "Top 3 popular products this week: Blue Glazed Terracotta Vase, Madhubani Fish Painting, and Kutch Leather Sling Bag. Each is handmade in small batches.",
-};
-
-
-
-

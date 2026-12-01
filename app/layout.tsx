@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_Devanagari, Noto_Sans_Telugu } from "next/font/google";
 import "./globals.css";
 import AuthGuard from "@/components/AuthGuard";
-import AiChatWidget from "@/components/AiChatWidget";
+import AssistantWidget from "@/components/assistant/AssistantWidget";
 import LanguageSync from "@/components/LanguageSync";
 import PageBackButton from "@/components/PageBackButton";
 import { AuthProvider } from "@/context/AuthContext";
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <AuthGuard>
             <PageBackButton />
             {children}
-            <AiChatWidget />
+            <AssistantWidget />
           </AuthGuard>
         </AuthProvider>
         </LanguageProvider>
