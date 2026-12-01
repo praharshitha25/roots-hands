@@ -27,7 +27,7 @@ const statIcons: Record<string, LucideIcon> = {
 
 export default function DashboardPage() {
   const { profile, myArtisanId, user } = useAuth();
-  const { t, rupees } = useT();
+  const { t, tx, rupees } = useT();
   const [voice, setVoice] = useState(false);
   const [response, setResponse] = useState(false);
   const [recentOrders, setRecentOrders] = useState<Order[] | null>(null);
@@ -121,10 +121,10 @@ export default function DashboardPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-sm font-bold text-black">{item.title}</p>
-                    <span className="shrink-0 rounded-full bg-brand-terracotta px-2 py-1 text-[10px] font-semibold text-white">{item.createdAt}</span>
+                    <p className="text-sm font-bold text-black">{tx(item.title)}</p>
+                    <span className="shrink-0 rounded-full bg-brand-terracotta px-2 py-1 text-[10px] font-semibold text-white">{tx(item.createdAt)}</span>
                   </div>
-                  <p className="mt-1 text-xs leading-5 text-textSecondary">{item.detail}</p>
+                  <p className="mt-1 text-xs leading-5 text-textSecondary">{tx(item.detail)}</p>
                 </div>
               </article>
             );
@@ -137,7 +137,7 @@ export default function DashboardPage() {
         <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
           {voiceCommandExamples.map((command) => (
             <button key={command} onClick={() => setVoice(true)} className="shrink-0 cursor-pointer rounded-full border border-brand-border bg-white px-3 py-2 text-xs font-semibold shadow-sm transition hover:border-primary hover:bg-primaryLight hover:text-primary">
-              {command}
+              {tx(command)}
             </button>
           ))}
         </div>

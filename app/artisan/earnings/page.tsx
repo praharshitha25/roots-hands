@@ -9,7 +9,7 @@ import { useT } from "@/context/LanguageContext";
 
 export default function EarningsPage() {
   const [toast, setToast] = useState("");
-  const { t, num, rupees } = useT();
+  const { t, num, rupees, dateText } = useT();
 
   return (
     <AppShell role="artisan">
@@ -29,7 +29,7 @@ export default function EarningsPage() {
               <div key={point.label} className="flex h-full flex-1 flex-col items-center justify-end">
                 <span className="mb-1 text-[9px] text-textSecondary">{"\u20B9"}{num(point.amount, { notation: "compact" })}</span>
                 <div className="w-full rounded-t bg-primary transition hover:bg-honeyBrown" style={{ height: `${point.height}%` }} />
-                <span className="mt-2 text-[9px] text-textSecondary">{point.label}</span>
+                <span className="mt-2 text-[9px] text-textSecondary">{dateText(point.label)}</span>
               </div>
             ))}
           </div>
@@ -43,7 +43,7 @@ export default function EarningsPage() {
               <div className="rounded-md bg-brand-terracotta p-2 text-white"><WalletCards className="h-5 w-5" /></div>
               <div className="flex-1">
                 <p className="font-bold">{rupees(payout.amount)}</p>
-                <p className="text-xs text-textSecondary">{payout.id} {"\u2022"} {payout.date}</p>
+                <p className="text-xs text-textSecondary">{payout.id} {"\u2022"} {dateText(payout.date)}</p>
               </div>
               <span className={`rounded-full px-2 py-1 text-[10px] font-bold bg-brand-terracotta text-white`}>{t(payout.status)}</span>
             </article>

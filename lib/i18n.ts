@@ -34,8 +34,29 @@ export function formatDate(lang: Lang, date: Date, options: Intl.DateTimeFormatO
   return new Intl.DateTimeFormat(LOCALES[lang], options).format(date);
 }
 
+/**
+ * Re-formats a stored English date label ("Jun 24, 2026", "Jul 03", "1 May") in the UI language.
+ * Labels without a year keep showing day + month only; anything that doesn't parse ("Upcoming") is returned as is.
+ */
+export function localizeDateText(lang: Lang, text: string): string {
+  if (lang === "en") return text;
+  const parsed = Date.parse(text);
+  if (!Number.isFinite(parsed)) return text;
+  const withYear = /\b\d{4}\b/.test(text);
+  return formatDate(lang, new Date(parsed), withYear ? undefined : { day: "numeric", month: "short" });
+}
+
+// Dev only: report each untranslated string once (it still renders in English).
+const reportedMissing = new Set<string>();
+function warnMissing(key: string) {
+  if (reportedMissing.has(key) || typeof window === "undefined") return;
+  reportedMissing.add(key);
+  console.warn(`[i18n] missing translation: ${JSON.stringify(key)}`);
+}
+
 export function translate(lang: Lang, key: string, vars?: Vars): string {
   const entry = (translations as Record<string, { te: string; hi: string }>)[key];
+  if (!entry && lang !== "en" && process.env.NODE_ENV !== "production") warnMissing(key);
   let text = lang === "en" || !entry ? key : entry[lang];
   if (vars) for (const [name, value] of Object.entries(vars)) text = text.replaceAll(`{${name}}`, String(value));
   return text;

@@ -10,7 +10,7 @@ import { useT } from "@/context/LanguageContext";
 import type { TKey } from "@/lib/i18n";
 import ToastNotification from "@/components/ToastNotification";
 import { loginTabs, roleOptions } from "@/lib/mockData";
-import { getDb, getFirebaseAuth } from "@/lib/firebase";
+import { getAuthErrorMessage, getDb, getFirebaseAuth } from "@/lib/firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut as firebaseSignOut } from "firebase/auth";
 import { doc, setDoc, getDoc, serverTimestamp } from "firebase/firestore";
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
           throw error;
         }
       } catch (error) {
-        setToast(error instanceof Error ? error.message : t("Authentication failed"));
+        setToast(getAuthErrorMessage(error));
       }
     })();
   };

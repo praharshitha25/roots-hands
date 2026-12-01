@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { formatDate, formatNumber, formatRupees, isLang, LOCALES, translate, type Lang, type TKey } from "@/lib/i18n";
+import { formatDate, formatNumber, formatRupees, isLang, localizeDateText, LOCALES, translate, type Lang, type TKey } from "@/lib/i18n";
 
 const STORAGE_KEY = "ac-lang";
 // Read once so people who picked a language before the key was renamed keep it.
@@ -68,5 +68,6 @@ export function useT() {
   const num = useCallback((value: number, options?: Intl.NumberFormatOptions) => formatNumber(lang, value, options), [lang]);
   const rupees = useCallback((value: number) => formatRupees(lang, value), [lang]);
   const date = useCallback((value: Date, options?: Intl.DateTimeFormatOptions) => formatDate(lang, value, options), [lang]);
-  return { t, tx, lang, setLang, ready, locale: LOCALES[lang], num, rupees, date };
+  const dateText = useCallback((text: string) => localizeDateText(lang, text), [lang]);
+  return { t, tx, lang, setLang, ready, locale: LOCALES[lang], num, rupees, date, dateText };
 }

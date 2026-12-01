@@ -1486,5 +1486,121 @@
   "{time} ago": {
     "te": "{time} క్రితం",
     "hi": "{time} पहले"
+  },
+  "Hi, I'm your {brand} assistant. Ask me about products, orders, voice input, delivery, or earnings.": {
+    "te": "నమస్తే, నేను మీ {brand} సహాయకుడిని. ఉత్పత్తులు, ఆర్డర్లు, వాయిస్, డెలివరీ లేదా సంపాదన గురించి అడగండి.",
+    "hi": "नमस्ते, मैं आपका {brand} सहायक हूँ। प्रोडक्ट, ऑर्डर, वॉइस, डिलीवरी या कमाई के बारे में पूछिए।"
+  },
+  "I can help with adding products, tracking orders, using voice input, or delivery options - try asking about one of those!": {
+    "te": "ఉత్పత్తి జోడించడం, ఆర్డర్ ట్రాక్ చేయడం, వాయిస్ వాడటం, డెలివరీ - వీటిలో దేని గురించైనా అడగండి, సహాయం చేస్తాను!",
+    "hi": "मैं प्रोडक्ट जोड़ने, ऑर्डर ट्रैक करने, वॉइस से बोलने या डिलीवरी में मदद कर सकता हूँ - इनमें से कुछ भी पूछिए!"
+  },
+  "To add a product, go to your Dashboard > Add Product, fill in the details, and upload a photo. It'll appear in your shop instantly.": {
+    "te": "ఉత్పత్తి జోడించడానికి డాష్‌బోర్డ్ > ఉత్పత్తి జోడించండి కి వెళ్లండి, వివరాలు నింపి ఫోటో అప్‌లోడ్ చేయండి. వెంటనే మీ దుకాణంలో కనిపిస్తుంది.",
+    "hi": "प्रोडक्ट जोड़ने के लिए डैशबोर्ड > प्रोडक्ट जोड़ें पर जाइए, जानकारी भरिए और फ़ोटो अपलोड कीजिए। यह तुरंत आपकी दुकान में दिखेगा।"
+  },
+  "Tap the microphone icon on your dashboard to describe your product by voice instead of typing - we'll convert it to a listing automatically.": {
+    "te": "టైప్ చేయకుండా, డాష్‌బోర్డ్‌లో మైక్ గుర్తు నొక్కి మీ ఉత్పత్తి గురించి మాట్లాడండి - మేమే దాన్ని లిస్టింగ్‌గా మారుస్తాం.",
+    "hi": "टाइप करने की जगह डैशबोर्ड पर माइक का निशान दबाइए और अपने प्रोडक्ट के बारे में बोलिए - हम उसे अपने-आप लिस्टिंग बना देंगे।"
+  },
+  "You can track all your orders under the Orders tab. Each order shows its current status: placed, packed, shipped, or delivered.": {
+    "te": "మీ ఆర్డర్లన్నీ ఆర్డర్లు ట్యాబ్‌లో చూడవచ్చు. ప్రతి ఆర్డర్ ఇప్పుడు ఏ దశలో ఉందో కనిపిస్తుంది: వచ్చింది, ప్యాక్ అయింది, పంపారు లేదా డెలివరీ అయింది.",
+    "hi": "अपने सारे ऑर्डर ऑर्डर टैब में देखिए। हर ऑर्डर की अभी की स्थिति दिखती है: आया, पैक हुआ, भेजा गया या डिलीवर हुआ।"
+  },
+  "You can choose 'Bring It to Me' for home delivery or 'I'll Pick It Up' for click-and-collect. Pickup orders are verified using a PIN code shown at checkout.": {
+    "te": "ఇంటికి డెలివరీ కావాలంటే 'నాకు తెచ్చివ్వండి', మీరే వెళ్లి తీసుకోవాలంటే 'నేనే తీసుకుంటాను' ఎంచుకోండి. పికప్ ఆర్డర్లను చెక్అవుట్‌లో కనిపించే PIN కోడ్‌తో చెక్ చేస్తారు.",
+    "hi": "घर पर डिलीवरी के लिए 'मेरे पास पहुँचाएँ' और खुद लेने के लिए 'मैं खुद ले लूँगा' चुनिए। पिकअप ऑर्डर चेकआउट पर दिखे PIN कोड से चेक होते हैं।"
+  },
+  "Your earnings from sales are shown on your Dashboard under Earnings. (Note: real payments are simulated in this version.)": {
+    "te": "మీ అమ్మకాల సంపాదన డాష్‌బోర్డ్‌లో సంపాదన దగ్గర కనిపిస్తుంది. (గమనిక: ఈ వెర్షన్‌లో అసలు డబ్బు చెల్లింపులు జరగవు, ఇది డెమో మాత్రమే.)",
+    "hi": "बिक्री से आपकी कमाई डैशबोर्ड पर कमाई में दिखती है। (ध्यान दें: इस वर्ज़न में असली पेमेंट नहीं होते, यह सिर्फ़ डेमो है।)"
+  },
+  "product": {
+    "te": "ఉత్పత్తి",
+    "hi": "प्रोडक्ट"
+  },
+  "voice": {
+    "te": "వాయిస్",
+    "hi": "वॉइस"
+  },
+  "order": {
+    "te": "ఆర్డర్",
+    "hi": "ऑर्डर"
+  },
+  "delivery": {
+    "te": "డెలివరీ",
+    "hi": "डिलीवरी"
+  },
+  "earnings": {
+    "te": "సంపాదన",
+    "hi": "कमाई"
+  },
+  "New workshop booking": {
+    "te": "కొత్త వర్క్‌షాప్ బుకింగ్",
+    "hi": "नई वर्कशॉप बुकिंग"
+  },
+  "Ananya booked 2 seats for Wheel Pottery Basics.": {
+    "te": "Ananya, Wheel Pottery Basics కోసం 2 సీట్లు బుక్ చేశారు.",
+    "hi": "Ananya ने Wheel Pottery Basics के लिए 2 सीटें बुक कीं।"
+  },
+  "Payout initiated": {
+    "te": "మీ డబ్బు పంపడం మొదలైంది",
+    "hi": "आपका पैसा भेजना शुरू हुआ"
+  },
+  "\u20B98,450 will reach your bank account by Monday.": {
+    "te": "\u20B98,450 సోమవారంలోగా మీ బ్యాంక్ ఖాతాలో పడుతుంది.",
+    "hi": "\u20B98,450 सोमवार तक आपके बैंक खाते में आ जाएँगे।"
+  },
+  "New customer message": {
+    "te": "కస్టమర్ నుండి కొత్త మెసేజ్",
+    "hi": "ग्राहक का नया मैसेज"
+  },
+  "Rohan asked about custom colors for a vase.": {
+    "te": "Rohan ఒక పూలకుండీకి తనకు నచ్చిన రంగుల గురించి అడిగారు.",
+    "hi": "Rohan ने एक फूलदान के लिए अपनी पसंद के रंगों के बारे में पूछा।"
+  },
+  "10 min": {
+    "te": "10 నిమి.",
+    "hi": "10 मिनट"
+  },
+  "2 hr": {
+    "te": "2 గం.",
+    "hi": "2 घंटे"
+  },
+  "4 hr": {
+    "te": "4 గం.",
+    "hi": "4 घंटे"
+  },
+  "Check my balance": {
+    "te": "నా బ్యాలెన్స్ చూపించు",
+    "hi": "मेरा बैलेंस दिखाओ"
+  },
+  "Show today's orders": {
+    "te": "ఈరోజు ఆర్డర్లు చూపించు",
+    "hi": "आज के ऑर्डर दिखाओ"
+  },
+  "Mark order as packed": {
+    "te": "ఆర్డర్ ప్యాక్ అయిందని మార్క్ చెయ్యి",
+    "hi": "ऑर्डर को पैक हुआ मार्क करो"
+  },
+  "How much I earned this week?": {
+    "te": "ఈ వారం నేను ఎంత సంపాదించాను?",
+    "hi": "इस हफ़्ते मैंने कितना कमाया?"
+  },
+  "Wrong email or password. Please try again.": {
+    "te": "ఈమెయిల్ లేదా పాస్‌వర్డ్ తప్పు. మళ్ళీ ప్రయత్నించండి.",
+    "hi": "ईमेल या पासवर्ड गलत है। फिर से कोशिश कीजिए।"
+  },
+  "An account with this email already exists. Try logging in.": {
+    "te": "ఈ ఈమెయిల్‌తో ఇప్పటికే అకౌంట్ ఉంది. లాగిన్ చేసి చూడండి.",
+    "hi": "इस ईमेल से पहले से अकाउंट बना है। लॉगिन करके देखिए।"
+  },
+  "Too many attempts. Please wait a moment and try again.": {
+    "te": "చాలాసార్లు ప్రయత్నించారు. కాసేపు ఆగి మళ్ళీ ప్రయత్నించండి.",
+    "hi": "बहुत बार कोशिश हो गई। थोड़ी देर रुककर फिर कोशिश कीजिए।"
+  },
+  "Can't reach the server. Check your internet connection.": {
+    "te": "సర్వర్ అందుబాటులో లేదు. మీ ఇంటర్నెట్ కనెక్షన్ చూడండి.",
+    "hi": "सर्वर से जुड़ नहीं पा रहे। अपना इंटरनेट कनेक्शन देखिए।"
   }
 }

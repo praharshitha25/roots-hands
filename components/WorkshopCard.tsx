@@ -15,7 +15,7 @@ export default function WorkshopCard({
   onAction,
   showProgress = false,
 }: WorkshopCardProps) {
-  const { t } = useT();
+  const { t, dateText } = useT();
   const left = workshop.totalSeats - workshop.bookedSeats;
   const percent = Math.round((workshop.bookedSeats / workshop.totalSeats) * 100);
   return (
@@ -29,7 +29,7 @@ export default function WorkshopCard({
           </span>
         </div>
         <p className="text-xs text-textSecondary">
-          {workshop.date} {"\u2022"} {workshop.time}
+          {dateText(workshop.date)} {"\u2022"} {workshop.time}
         </p>
         {showProgress ? (
           <>

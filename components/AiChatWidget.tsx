@@ -9,46 +9,58 @@ import { useT } from "@/context/LanguageContext";
 interface ChatMessage {
   id: string;
   role: "bot" | "user";
+  /** Bot messages hold the English dictionary key and are translated when rendered. */
   text: string;
 }
+
+const WELCOME = "Hi, I'm your {brand} assistant. Ask me about products, orders, voice input, delivery, or earnings.";
 
 const fallbackAnswer = "I can help with adding products, tracking orders, using voice input, or delivery options - try asking about one of those!";
 
 const faqAnswers = [
   {
     keywords: ["add product", "list product", "upload product"],
+    // One-word keyword matched in the UI language (Telugu / Hindi via the dictionary) when the UI is not English.
+    localKeyword: "product",
     answer: "To add a product, go to your Dashboard > Add Product, fill in the details, and upload a photo. It'll appear in your shop instantly.",
   },
   {
     keywords: ["voice", "speak", "record"],
+    localKeyword: "voice",
     answer: "Tap the microphone icon on your dashboard to describe your product by voice instead of typing - we'll convert it to a listing automatically.",
   },
   {
     keywords: ["order", "track order"],
+    localKeyword: "order",
     answer: "You can track all your orders under the Orders tab. Each order shows its current status: placed, packed, shipped, or delivered.",
   },
   {
     keywords: ["delivery", "pickup", "pin"],
+    localKeyword: "delivery",
     answer: "You can choose 'Bring It to Me' for home delivery or 'I'll Pick It Up' for click-and-collect. Pickup orders are verified using a PIN code shown at checkout.",
   },
   {
     keywords: ["payment", "earnings", "money"],
+    localKeyword: "earnings",
     answer: "Your earnings from sales are shown on your Dashboard under Earnings. (Note: real payments are simulated in this version.)",
   },
 ];
 
-export function getAiChatBotReply(input: string) {
+export function getAiChatBotReply(input: string, translateKeyword?: (keyword: string) => string) {
   const normalized = input.toLowerCase();
-  return faqAnswers.find((item) => item.keywords.some((keyword) => normalized.includes(keyword)))?.answer ?? fallbackAnswer;
+  const matches = (item: (typeof faqAnswers)[number]) =>
+    item.keywords.some((keyword) => normalized.includes(keyword)) ||
+    (!!translateKeyword && normalized.includes(translateKeyword(item.localKeyword).toLowerCase()));
+  return faqAnswers.find(matches)?.answer ?? fallbackAnswer;
 }
 
 export default function AiChatWidget() {
   const pathname = usePathname();
-  const { t } = useT();
+  const { t, tx, lang } = useT();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: "welcome", role: "bot", text: `Hi, I'm your ${BRAND.name} assistant. Ask me about products, orders, voice input, delivery, or earnings.` },
+    { id: "welcome", role: "bot", text: WELCOME },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -62,7 +74,7 @@ export default function AiChatWidget() {
     if (!trimmed) return;
 
     const userMessage: ChatMessage = { id: `user-${Date.now()}`, role: "user", text: trimmed };
-    const botMessage: ChatMessage = { id: `bot-${Date.now()}`, role: "bot", text: getAiChatBotReply(trimmed) };
+    const botMessage: ChatMessage = { id: `bot-${Date.now()}`, role: "bot", text: getAiChatBotReply(trimmed, lang === "en" ? undefined : tx) };
     setMessages((current) => [...current, userMessage, botMessage]);
     setInput("");
     window.setTimeout(() => inputRef.current?.focus(), 0);
@@ -91,7 +103,7 @@ export default function AiChatWidget() {
             {messages.map((message) => (
               <div key={message.id} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
                 <p className={`max-w-[82%] rounded-md px-3 py-2 text-sm leading-5 shadow-sm ${message.role === "user" ? "bg-primary text-white" : "bg-white text-textPrimary"}`}>
-                  {message.text}
+                  {message.role === "bot" ? tx(message.text, { brand: BRAND.name }) : message.text}
                 </p>
               </div>
             ))}
