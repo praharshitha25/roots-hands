@@ -26,7 +26,7 @@ export default function ArtisanProfilePage() {
     const [toast, setToast] = useState("");
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
     const { profile, signOut, user } = useAuth();
-    const { t, num } = useT();
+    const { t, tx, num } = useT();
     const profileName = profile?.name.trim() ?? "";
     const artisan = artisans[0];
 
@@ -51,7 +51,7 @@ export default function ArtisanProfilePage() {
                         <div>
                             <h2 className="text-lg font-bold">{artisan.shopName}</h2>
                             {profileName ? <p className="text-sm font-semibold text-textPrimary">{profileName}</p> : null}
-                            <p className="text-sm text-textSecondary">{artisan.craftType} {"\u2022"} {artisan.city}</p>
+                            <p className="text-sm text-textSecondary">{tx(artisan.craftType)} {"\u2022"} {artisan.city}</p>
                         </div>
                     </div>
                     <div className="mt-4 grid grid-cols-3 border-t border-border pt-4 text-center">
