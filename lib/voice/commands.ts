@@ -96,8 +96,9 @@ export function normalize(text: string): string {
 
 const isLatin = (keyword: string) => /^[a-z ]+$/.test(keyword);
 
-/** Latin keywords match at the start of a word ("orders" -> "order"); Indic ones anywhere, ignoring spaces. */
-function hits(text: string, keywords: string[]): number {
+/** Latin keywords match at the start of a word ("orders" -> "order"); Indic ones anywhere, ignoring spaces.
+ *  `text` must already be normalize()d. Also used by the help assistant (lib/assistant). */
+export function hits(text: string, keywords: string[]): number {
   const padded = ` ${text}`;
   const compact = text.split(" ").join("");
   let count = 0;

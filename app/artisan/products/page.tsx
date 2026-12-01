@@ -6,13 +6,13 @@ import PlaceholderMedia from "@/components/PlaceholderMedia";
 import ProductCard from "@/components/ProductCard";
 import ToastNotification from "@/components/ToastNotification";
 import { ADD_PRODUCT_EVENT } from "@/components/VoiceNav";
-import { artisanProductTabs, artisans, posts, type Product, addProduct, removeProduct, updateProduct } from "@/lib/mockData";
+import { artisanProductTabs, artisans, posts, productCategories, type Product, addProduct, removeProduct, updateProduct } from "@/lib/mockData";
 import { useProducts } from "@/lib/productStore";
 import { useAuth } from "@/context/AuthContext";
 import { hasDemoData } from "@/lib/demo";
 import { useT } from "@/context/LanguageContext";
 
-const categoryOptions = ["Pottery", "Handloom", "Painting", "Bamboo", "Leather", "Block Print", "Homeware", "Textiles"] as const;
+const categoryOptions = productCategories;
 
 export default function ArtisanProductsPage() {
     const [tab, setTab] = useState("My Products");

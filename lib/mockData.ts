@@ -870,6 +870,8 @@ export const navItems: NavItem[] = [
 ];
 
 export const feedTabs: TKey[] = ["For You", "Following", "Workshops", "New Arrivals"];
+/** Categories an artisan can pick when adding a product (also listed by the help assistant). */
+export const productCategories = ["Pottery", "Handloom", "Painting", "Bamboo", "Leather", "Block Print", "Homeware", "Textiles"] as const satisfies readonly TKey[];
 export const searchCategories: TKey[] = ["All", "Pottery", "Handloom", "Painting", "Bamboo", "Leather", "Block Print"];
 export const loginTabs: TKey[] = ["Login", "Sign Up"];
 export const roleOptions: TKey[] = ["Consumer", "Artisan"];
