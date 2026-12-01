@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, type CSSProperties } from "react";
+import { Fragment } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 import { noMiddlemen, RUPEE } from "@/lib/landingContent";
@@ -52,14 +52,8 @@ export default function MiddlemenDiagram() {
           <div className="flex flex-col items-center gap-2 md:flex-row md:gap-4">
             <Node label={noMiddlemen.direct[0]} strong />
             <div className="relative h-28 w-8 md:h-8 md:w-auto md:flex-1">
-              <svg className="absolute inset-0 hidden h-full w-full md:block" viewBox="0 0 100 8" preserveAspectRatio="none">
-                <line x1="0" y1="4" x2="100" y2="4" pathLength={100} strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke"
-                  className="lp-draw stroke-landing-saffron" style={{ "--len": 100, "--draw-dur": "800ms", "--draw-delay": "1100ms" } as CSSProperties} />
-              </svg>
-              <svg className="absolute inset-0 h-full w-full md:hidden" viewBox="0 0 8 100" preserveAspectRatio="none">
-                <line x1="4" y1="0" x2="4" y2="100" pathLength={100} strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke"
-                  className="lp-draw stroke-landing-saffron" style={{ "--len": 100, "--draw-dur": "800ms", "--draw-delay": "1100ms" } as CSSProperties} />
-              </svg>
+              {/* Line draws Maker to Buyer: left to right on desktop, top to bottom on mobile */}
+              <span className="lp-direct-line absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 rounded-full bg-landing-saffron md:left-0 md:top-1/2 md:h-[3px] md:w-full md:-translate-y-1/2 md:translate-x-0" />
               <span className="lp-coin absolute top-0 flex h-8 w-8 items-center justify-center rounded-full bg-landing-marigold text-sm font-extrabold text-landing-ink shadow-md">
                 {RUPEE}
               </span>

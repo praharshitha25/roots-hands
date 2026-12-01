@@ -189,7 +189,7 @@ export const forBuyers = {
     {
       title: "Experience the craft.",
       body: "Book a pottery day, a weaving demo or a block-print class with the artisans themselves.",
-      image: { src: "/images/workshops/w5-1.webp", alt: "A basket maker weaving a large bamboo basket by hand" },
+      image: { src: "/images/workshops/w5-1.webp", alt: "Large handwoven bamboo baskets outside a maker's workshop" },
     },
   ],
   quote: "“Every purchase keeps a tradition alive.”",

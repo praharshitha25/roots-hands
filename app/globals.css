@@ -261,6 +261,51 @@ html {
   animation: lp-strike 350ms ease-out 700ms both;
 }
 
+/* Direct Maker -> Buyer line: uses the independent `scale` property so Tailwind's translate stays intact. */
+.landing .lp-direct-line {
+  transform-origin: center top;
+}
+
+.landing [data-anim="armed"] .lp-direct-line {
+  scale: 1 0;
+}
+
+.landing [data-anim="in"] .lp-direct-line {
+  animation: lp-grow-y 800ms ease-out 1100ms both;
+}
+
+@media (min-width: 768px) {
+  .landing .lp-direct-line {
+    transform-origin: left center;
+  }
+
+  .landing [data-anim="armed"] .lp-direct-line {
+    scale: 0 1;
+  }
+
+  .landing [data-anim="in"] .lp-direct-line {
+    animation-name: lp-grow-x;
+  }
+}
+
+@keyframes lp-grow-x {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes lp-grow-y {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
 .landing .lp-coin {
   left: calc(100% - 2rem);
 }
@@ -575,6 +620,10 @@ html:has(.landing) {
 
   .landing .lp-connector {
     clip-path: none !important;
+  }
+
+  .landing .lp-direct-line {
+    scale: 1 1 !important;
   }
 
   .landing [data-anim] .lp-middle {
