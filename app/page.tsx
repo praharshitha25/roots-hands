@@ -1,6 +1,8 @@
 import AiGuide from "@/components/landing/AiGuide";
 import CraftRibbon from "@/components/landing/CraftRibbon";
 import FeaturedCrafts from "@/components/landing/FeaturedCrafts";
+import FinalCta from "@/components/landing/FinalCta";
+import Footer from "@/components/landing/Footer";
 import ForArtisans from "@/components/landing/ForArtisans";
 import ForBuyers from "@/components/landing/ForBuyers";
 import Heritage from "@/components/landing/Heritage";
@@ -27,7 +29,9 @@ export default function HomePage() {
         <ForBuyers />
         <HowItWorks />
         <FeaturedCrafts />
+        <FinalCta />
       </main>
+      <Footer />
     </div>
   );
 }
