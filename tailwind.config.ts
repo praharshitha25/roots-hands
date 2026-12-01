@@ -5,6 +5,7 @@ const config: Config = {
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
+    "./hooks/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -33,9 +34,28 @@ const config: Config = {
         border: "var(--sand-brown)",
         success: "#10B981",
         warning: "#F59E0B",
+        landing: {
+          saffron: "#C2410C",
+          orange: "#EA6A1F",
+          marigold: "#F5A524",
+          cream: "#FFFAF3",
+          white: "#FFFFFF",
+          ink: "#2A1A10",
+          muted: "#6B5446",
+          line: "#F1E2D0",
+          indigo: "#27346A",
+          leaf: "#2F6B4F",
+          clay: "#9A3F1F",
+        },
+      },
+      fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
         soft: "0 12px 30px rgba(26, 22, 20, 0.1)",
+        landing: "0 20px 40px -20px rgba(194,65,12,.25)",
+        "landing-glow": "0 20px 40px -20px rgba(194,65,12,.35), 0 0 0 4px rgba(194,65,12,.12)",
       },
     },
   },
