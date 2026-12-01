@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Apple, ChevronRight, Eye, EyeOff } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CraftLogo from "@/components/CraftLogo";
@@ -35,6 +35,17 @@ export default function LoginPage() {
     confirmPassword: "",
     shopName: "",
   });
+
+  // Landing CTAs link to ?mode=signup&role=artisan|consumer: open Sign Up with that role preselected.
+  // Read on mount (not useSearchParams) so the statically rendered /login keeps building without a Suspense boundary.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") !== "signup") return;
+    setActiveTab("Sign Up");
+    const requestedRole = params.get("role");
+    if (requestedRole === "artisan") setRole("Artisan");
+    else if (requestedRole === "consumer") setRole("Consumer");
+  }, []);
 
   const validate = (mode: AuthTab) => {
     const nextErrors: FieldErrors = {};

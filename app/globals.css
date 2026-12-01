@@ -88,3 +88,646 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ===================================================================
+   Landing page (/) - everything below is scoped to .landing
+   =================================================================== */
+.landing {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  color: #2a1a10;
+  background: #fffaf3;
+  overflow-x: clip;
+}
+
+.landing h1,
+.landing h2,
+.landing h3,
+.landing .font-display {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.landing [lang="te"] {
+  font-family: var(--font-te), "Noto Sans Telugu", sans-serif;
+  letter-spacing: 0;
+}
+
+.landing [lang="hi"] {
+  font-family: var(--font-hi), "Noto Sans Devanagari", sans-serif;
+  letter-spacing: 0;
+}
+
+.landing ::selection {
+  background: rgba(245, 165, 36, 0.35);
+  color: #2a1a10;
+}
+
+/* Block-print texture (inline SVG, < 1 KB each). Hero: clay at 5%. Final CTA: white at 8%. */
+.landing .lp-print,
+.landing .lp-print-light {
+  position: relative;
+  isolation: isolate;
+}
+
+.landing .lp-print::before,
+.landing .lp-print-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 88px 88px;
+}
+
+.landing .lp-print::before {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%239A3F1F' stroke-width='1.6'%3E%3Ccircle cx='44' cy='44' r='5'/%3E%3Ccircle cx='44' cy='44' r='15'/%3E%3Cpath d='M44 20c7 6 7 11 0 17-7-6-7-11 0-17zM44 68c7-6 7-11 0-17-7 6-7 11 0 17zM20 44c6-7 11-7 17 0-6 7-11 7-17 0zM68 44c-6-7-11-7-17 0 6 7 11 7 17 0z'/%3E%3Cpath d='M6 6c8 0 12 5 9 10-2 4-8 3-8-1 0-3 4-3 4 0M82 82c-8 0-12-5-9-10 2-4 8-3 8 1 0 3-4 3-4 0'/%3E%3C/g%3E%3Cg fill='%239A3F1F'%3E%3Ccircle cx='0' cy='44' r='2.2'/%3E%3Ccircle cx='88' cy='44' r='2.2'/%3E%3Ccircle cx='44' cy='0' r='2.2'/%3E%3Ccircle cx='44' cy='88' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.landing .lp-print-light::before {
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1.6'%3E%3Ccircle cx='44' cy='44' r='5'/%3E%3Ccircle cx='44' cy='44' r='15'/%3E%3Cpath d='M44 20c7 6 7 11 0 17-7-6-7-11 0-17zM44 68c7-6 7-11 0-17-7 6-7 11 0 17zM20 44c6-7 11-7 17 0-6 7-11 7-17 0zM68 44c-6-7-11-7-17 0 6 7 11 7 17 0z'/%3E%3Cpath d='M6 6c8 0 12 5 9 10-2 4-8 3-8-1 0-3 4-3 4 0M82 82c-8 0-12-5-9-10 2-4 8-3 8 1 0 3-4 3-4 0'/%3E%3C/g%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='0' cy='44' r='2.2'/%3E%3Ccircle cx='88' cy='44' r='2.2'/%3E%3Ccircle cx='44' cy='0' r='2.2'/%3E%3Ccircle cx='44' cy='88' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Scroll reveal (Reveal / Stagger) ---------- */
+.landing [data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.landing [data-reveal="in"] {
+  animation: lp-fade-up 500ms ease-out var(--reveal-delay, 0ms) both;
+}
+
+@keyframes lp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+.landing .lp-headline {
+  display: grid;
+}
+
+.landing .lp-headline > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 450ms ease-out,
+    transform 450ms ease-out;
+}
+
+.landing .lp-headline > span[data-active="false"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.landing .lp-bob {
+  animation: lp-bob 6s ease-in-out infinite;
+}
+
+.landing .lp-bob-delay {
+  animation-delay: -3s;
+}
+
+@keyframes lp-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.landing .lp-tilt {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 200ms ease-out;
+}
+
+.landing .lp-tilt:hover,
+.landing .lp-tilt:focus-visible {
+  --lift: -4px;
+}
+
+/* ---------- Craft ribbon marquee ---------- */
+.landing .lp-marquee {
+  display: flex;
+  width: max-content;
+  animation: lp-marquee 40s linear infinite;
+}
+
+.landing .lp-marquee-wrap:hover .lp-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes lp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Stroke drawing (checkmarks, connector lines) ---------- */
+.landing .lp-draw {
+  stroke-dasharray: var(--len, 24);
+  stroke-dashoffset: 0;
+}
+
+.landing [data-reveal="armed"] .lp-draw,
+.landing [data-anim="armed"] .lp-draw {
+  stroke-dashoffset: var(--len, 24);
+}
+
+.landing [data-reveal="in"] .lp-draw,
+.landing [data-anim="in"] .lp-draw {
+  animation: lp-draw var(--draw-dur, 450ms) ease-out calc(var(--reveal-delay, 0ms) + var(--draw-delay, 250ms)) both;
+}
+
+@keyframes lp-draw {
+  from {
+    stroke-dashoffset: var(--len, 24);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- No-middlemen diagram ---------- */
+.landing .lp-middle {
+  opacity: 0.4;
+}
+
+.landing .lp-strike {
+  transform-origin: left center;
+}
+
+.landing [data-anim="armed"] .lp-middle {
+  opacity: 1;
+}
+
+.landing [data-anim="armed"] .lp-strike {
+  transform: scaleX(0);
+}
+
+.landing [data-anim="in"] .lp-middle {
+  animation:
+    lp-shake 300ms ease-in-out 300ms,
+    lp-dim 400ms ease-out 650ms both;
+}
+
+.landing [data-anim="in"] .lp-strike {
+  animation: lp-strike 350ms ease-out 700ms both;
+}
+
+/* Direct Maker -> Buyer line: uses the independent `scale` property so Tailwind's translate stays intact. */
+.landing .lp-direct-line {
+  transform-origin: center top;
+}
+
+.landing [data-anim="armed"] .lp-direct-line {
+  scale: 1 0;
+}
+
+.landing [data-anim="in"] .lp-direct-line {
+  animation: lp-grow-y 800ms ease-out 1100ms both;
+}
+
+@media (min-width: 768px) {
+  .landing .lp-direct-line {
+    transform-origin: left center;
+  }
+
+  .landing [data-anim="armed"] .lp-direct-line {
+    scale: 0 1;
+  }
+
+  .landing [data-anim="in"] .lp-direct-line {
+    animation-name: lp-grow-x;
+  }
+}
+
+@keyframes lp-grow-x {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes lp-grow-y {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+.landing .lp-coin {
+  left: calc(100% - 2rem);
+}
+
+.landing [data-anim="armed"] .lp-coin {
+  opacity: 0;
+}
+
+.landing [data-anim="in"] .lp-coin {
+  animation: lp-coin 1400ms ease-in-out 2000ms both;
+}
+
+@media (max-width: 767px) {
+  .landing .lp-coin {
+    left: 50%;
+    top: calc(100% - 2rem);
+    margin-left: -1rem;
+  }
+
+  .landing [data-anim="in"] .lp-coin {
+    animation-name: lp-coin-y;
+  }
+}
+
+@keyframes lp-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes lp-dim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes lp-strike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lp-coin {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 2rem);
+    opacity: 1;
+  }
+}
+
+@keyframes lp-coin-y {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 2rem);
+    opacity: 1;
+  }
+}
+
+/* ---------- Heritage flip card ---------- */
+.landing .lp-flip {
+  perspective: 1400px;
+}
+
+.landing .lp-flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.landing .lp-flip-inner > .lp-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.landing .lp-flip-inner > .lp-back {
+  transform: rotateY(180deg);
+}
+
+.landing .lp-flip[data-flipped="true"] .lp-flip-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing .lp-flip:hover .lp-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+/* ---------- Crossfade (phone screen) ---------- */
+.landing .lp-fade-in {
+  animation: lp-fade 350ms ease-out both;
+}
+
+@keyframes lp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- AI guide ---------- */
+.landing .lp-dot {
+  animation: lp-dot 1s ease-in-out infinite;
+}
+
+.landing .lp-dot:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.landing .lp-dot:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes lp-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.landing .lp-pulse::before,
+.landing .lp-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(245, 165, 36, 0.6);
+  animation: lp-pulse 2.4s ease-out infinite;
+}
+
+.landing .lp-pulse::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes lp-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.landing .lp-wave {
+  transform-origin: center;
+  animation: lp-wave 1.1s ease-in-out infinite;
+}
+
+@keyframes lp-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.landing .lp-msg {
+  animation: lp-fade-up 300ms ease-out both;
+}
+
+/* ---------- Pull-quote underline ---------- */
+.landing .lp-underline {
+  background-image: linear-gradient(#f5a524, #f5a524);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 6px;
+  padding-bottom: 4px;
+}
+
+.landing [data-reveal="armed"] .lp-underline {
+  background-size: 0% 6px;
+}
+
+.landing [data-reveal="in"] .lp-underline {
+  animation: lp-underline 800ms ease-out 400ms both;
+}
+
+@keyframes lp-underline {
+  from {
+    background-size: 0% 6px;
+  }
+  to {
+    background-size: 100% 6px;
+  }
+}
+
+/* ---------- How-it-works steps ---------- */
+.landing [data-anim="armed"] .lp-step {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.landing [data-anim="in"] .lp-step {
+  animation: lp-pop-in 400ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(200ms + var(--i, 0) * 120ms) both;
+}
+
+.landing [data-anim="armed"] .lp-connector {
+  clip-path: inset(0 0 100% 0);
+}
+
+.landing [data-anim="in"] .lp-connector {
+  animation: lp-clip-down 900ms ease-out 150ms both;
+}
+
+@keyframes lp-clip-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes lp-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Featured crafts ---------- */
+.landing .lp-heart-pop {
+  animation: lp-heart 300ms ease-out;
+}
+
+@keyframes lp-heart {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+html:has(.landing) {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Reduced motion: animate nothing, show every final state ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-behavior: auto;
+  }
+
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .landing [data-reveal],
+  .landing [data-anim] .lp-step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .landing .lp-draw {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .landing .lp-connector {
+    clip-path: none !important;
+  }
+
+  .landing .lp-direct-line {
+    scale: 1 1 !important;
+  }
+
+  .landing [data-anim] .lp-middle {
+    opacity: 0.4 !important;
+  }
+
+  .landing [data-anim] .lp-strike {
+    transform: none !important;
+  }
+
+  .landing [data-anim] .lp-coin {
+    opacity: 1 !important;
+  }
+
+  .landing .lp-underline {
+    background-size: 100% 6px !important;
+  }
+
+  .landing .lp-headline > span:not(:first-child) {
+    display: none;
+  }
+
+  .landing .lp-headline > span:first-child {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .landing .lp-marquee {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: none !important;
+  }
+
+  .landing .lp-marquee [data-dup] {
+    display: none;
+  }
+
+  .landing .lp-tilt,
+  .landing .lp-parallax {
+    transform: none !important;
+  }
+
+  /* Flip becomes a crossfade */
+  .landing .lp-flip-inner,
+  .landing .lp-flip:hover .lp-flip-inner,
+  .landing .lp-flip[data-flipped="true"] .lp-flip-inner {
+    transform: none !important;
+  }
+
+  .landing .lp-flip-inner > .lp-face {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 250ms ease-out, visibility 250ms !important;
+  }
+
+  .landing .lp-flip-inner > .lp-back {
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .landing .lp-flip[data-flipped="true"] .lp-back {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .landing .lp-flip[data-flipped="true"] .lp-front {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+  .landing .lp-flip:hover .lp-back {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .landing .lp-flip:hover .lp-front {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
