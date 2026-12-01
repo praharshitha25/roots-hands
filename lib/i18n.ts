@@ -17,6 +17,23 @@ export function isLang(value: unknown): value is Lang {
   return LANGUAGES.some((language) => language.code === value);
 }
 
+// Number/date formatting per UI language. Digits stay Latin in all three (the default for te-IN / hi-IN).
+export const LOCALES: Record<Lang, string> = { en: "en-IN", te: "te-IN", hi: "hi-IN" };
+
+const RUPEE = String.fromCharCode(0x20b9);
+
+export function formatNumber(lang: Lang, value: number, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(LOCALES[lang], options).format(value);
+}
+
+export function formatRupees(lang: Lang, value: number): string {
+  return `${RUPEE}${formatNumber(lang, value)}`;
+}
+
+export function formatDate(lang: Lang, date: Date, options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }): string {
+  return new Intl.DateTimeFormat(LOCALES[lang], options).format(date);
+}
+
 export function translate(lang: Lang, key: string, vars?: Vars): string {
   const entry = (translations as Record<string, { te: string; hi: string }>)[key];
   let text = lang === "en" || !entry ? key : entry[lang];

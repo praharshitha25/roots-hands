@@ -5,7 +5,7 @@ import { onAuthStateChanged, signOut as firebaseSignOut, User } from "firebase/a
 import { doc, onSnapshot } from "firebase/firestore";
 import { firebaseConfigError, getDb, getFirebaseAuth, getFirestoreErrorMessage } from "@/lib/firebase";
 import { clearAuthSession } from "@/lib/auth";
-import type { TKey } from "@/lib/i18n";
+import { isLang, type Lang, type TKey } from "@/lib/i18n";
 
 type Role = "consumer" | "artisan";
 type ProfileStatus = "loading" | "ready" | "missing" | "error";
@@ -13,6 +13,8 @@ type ProfileStatus = "loading" | "ready" | "missing" | "error";
 interface AuthProfile {
     name: string;
     email: string;
+    /** UI language saved on users/{uid}, if any. */
+    language: Lang | null;
 }
 
 interface AuthContextValue {
@@ -83,10 +85,11 @@ function FirebaseAuthProvider({ children }: { children: React.ReactNode }) {
         const unsubscribe = onSnapshot(doc(getDb(), "users", uid), (snap) => {
             if (!snap.exists()) return;
             window.clearTimeout(timer);
-            const data = snap.data() as { role?: Role; name?: string; email?: string; linkedArtisanId?: string; artisanId?: string };
+            const data = snap.data() as { role?: Role; name?: string; email?: string; linkedArtisanId?: string; artisanId?: string; language?: unknown };
             setProfile({
                 name: typeof data.name === "string" ? data.name : "",
                 email: typeof data.email === "string" ? data.email : email,
+                language: isLang(data.language) ? data.language : null,
             });
             setRole(data.role === "artisan" || data.role === "consumer" ? data.role : null);
             // linkedArtisanId bridges to mock artisans (e.g. "a1") until products move to Firestore.

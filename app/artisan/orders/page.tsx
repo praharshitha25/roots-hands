@@ -25,7 +25,7 @@ export default function ArtisanOrdersPage() {
   const { myArtisanId, user } = useAuth();
   const showDemo = hasDemoData(user);
   const [demoItems, setDemoItems] = useState<Order[]>(demoOrders);
-  const { t, tx } = useT();
+  const { t, tx, lang, rupees } = useT();
 
   useEffect(() => {
     if (!myArtisanId) return;
@@ -104,9 +104,9 @@ export default function ArtisanOrdersPage() {
           <article key={order.id} className="rounded-md border border-brand-border bg-white p-4">
             <div className="flex justify-between gap-3">
               <div>
-                <p className="text-xs text-textSecondary">{order.id} {"\u2022"} {formatOrderDate(order.createdAt)}</p>
+                <p className="text-xs text-textSecondary">{order.id} {"\u2022"} {formatOrderDate(order.createdAt, lang)}</p>
                 <h2 className="font-bold text-textPrimary">{order.productName}</h2>
-                <p className="mt-1 text-sm">{t("Qty {count}", { count: order.quantity ?? 1 })} {"\u2022"} {"\u20B9"}{order.totalAmount.toLocaleString("en-IN")}</p>
+                <p className="mt-1 text-sm">{t("Qty {count}", { count: order.quantity ?? 1 })} {"\u2022"} {rupees(order.totalAmount)}</p>
               </div>
               <StatusBadge status={order.status} />
             </div>
@@ -143,7 +143,7 @@ export default function ArtisanOrdersPage() {
 }
 
 function LogisticsPanel({ order }: { order: Order }) {
-  const { t } = useT();
+  const { t, num, rupees } = useT();
   if (isPickupOrder(order)) {
     return (
       <div className="mt-3 rounded-md border border-brand-border bg-white p-3 text-sm">
@@ -158,7 +158,7 @@ function LogisticsPanel({ order }: { order: Order }) {
   return (
     <div className="mt-3 rounded-md border border-brand-border bg-white p-3 text-sm">
       <p className="flex items-center gap-2 font-bold text-textPrimary"><Truck className="h-4 w-4 text-primary" /> {t("Hyperlocal Delivery")}</p>
-      <p className="mt-2 text-textSecondary">{t("Distance: {km} km", { km: order.deliveryDistanceKm?.toFixed(1) ?? "--" })} {"\u2022"} {t("Fee")}: {"\u20B9"}{order.deliveryFee ?? 0}</p>
+      <p className="mt-2 text-textSecondary">{t("Distance: {km} km", { km: order.deliveryDistanceKm === undefined ? "--" : num(order.deliveryDistanceKm, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })} {"\u2022"} {t("Fee")}: {rupees(order.deliveryFee ?? 0)}</p>
       <p className="mt-1 text-textSecondary">{["packed", "out_for_delivery", "delivered"].includes(order.status) ? t("Partner Assigned: {name}", { name: getDeliveryPartner(order.id) }) : t("A local delivery partner will be assigned once this order is marked Packed.")}</p>
     </div>
   );

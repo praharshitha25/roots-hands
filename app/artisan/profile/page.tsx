@@ -26,7 +26,7 @@ export default function ArtisanProfilePage() {
     const [toast, setToast] = useState("");
     const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
     const { profile, signOut, user } = useAuth();
-    const { t } = useT();
+    const { t, num } = useT();
     const profileName = profile?.name.trim() ?? "";
     const artisan = artisans[0];
 
@@ -56,7 +56,7 @@ export default function ArtisanProfilePage() {
                     </div>
                     <div className="mt-4 grid grid-cols-3 border-t border-border pt-4 text-center">
                         <Stat value={hasDemoData(user) ? products.filter((product) => product.artisanId === artisan.id).length.toString() : "0"} label="Products" />
-                        <Stat value={artisan.followers.toLocaleString("en-IN")} label="Followers" />
+                        <Stat value={num(artisan.followers)} label="Followers" />
                         <Stat value="98%" label="Positive" />
                     </div>
                     <button onClick={() => router.push(`/shop/${artisan.id}`)} className="mt-4 w-full cursor-pointer rounded-md bg-brand-brown py-2.5 font-semibold text-white hover:bg-brand-brown-dark">

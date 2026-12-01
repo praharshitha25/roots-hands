@@ -34,6 +34,24 @@ h6,
   letter-spacing: 0;
 }
 
+/* Telugu / Hindi UI: the Noto script font comes first. Its @font-face only covers the script's Unicode
+   range, so Latin letters and digits still fall through to the usual fonts. */
+html[lang="te"] body {
+  font-family: var(--font-te), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html[lang="te"] :is(h1, h2, h3, h4, h5, h6, .font-heading) {
+  font-family: var(--font-te), Poppins, Outfit, Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="hi"] body {
+  font-family: var(--font-hi), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html[lang="hi"] :is(h1, h2, h3, h4, h5, h6, .font-heading) {
+  font-family: var(--font-hi), Poppins, Outfit, Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
 @media (min-width: 768px) {
   body {
     background:

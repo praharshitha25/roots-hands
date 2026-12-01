@@ -27,7 +27,7 @@ const statIcons: Record<string, LucideIcon> = {
 
 export default function DashboardPage() {
   const { profile, myArtisanId, user } = useAuth();
-  const { t } = useT();
+  const { t, rupees } = useT();
   const [voice, setVoice] = useState(false);
   const [response, setResponse] = useState(false);
   const [recentOrders, setRecentOrders] = useState<Order[] | null>(null);
@@ -150,7 +150,7 @@ export default function DashboardPage() {
           </div>
           <h3 className="mt-3 text-lg font-bold">{response ? t("Here's what I found") : t("Listening...")}</h3>
           <p className="mx-auto mt-2 max-w-72 text-sm leading-6 text-textSecondary">
-            {response ? t("Your available balance is {amount}. Your next payout is scheduled for Monday.", { amount: "\u20B912,400" }) : t("Say a command about orders, earnings, or products.")}
+            {response ? t("Your available balance is {amount}. Your next payout is scheduled for Monday.", { amount: rupees(12400) }) : t("Say a command about orders, earnings, or products.")}
           </p>
         </div>
       </BottomSheet>
