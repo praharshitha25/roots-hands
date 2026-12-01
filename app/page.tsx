@@ -1,6 +1,8 @@
 import CraftRibbon from "@/components/landing/CraftRibbon";
+import ForArtisans from "@/components/landing/ForArtisans";
 import Hero from "@/components/landing/Hero";
 import Navbar from "@/components/landing/Navbar";
+import NoMiddlemen from "@/components/landing/NoMiddlemen";
 import SignedInRedirect from "@/components/landing/SignedInRedirect";
 
 export default function HomePage() {
@@ -11,6 +13,8 @@ export default function HomePage() {
       <main id="main">
         <Hero />
         <CraftRibbon />
+        <ForArtisans />
+        <NoMiddlemen />
       </main>
     </div>
   );
