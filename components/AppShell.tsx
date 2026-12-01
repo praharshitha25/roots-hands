@@ -2,6 +2,7 @@
 
 import BottomNav, { type UserRole } from "@/components/BottomNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import VoiceNav from "@/components/VoiceNav";
 
 interface AppShellProps { children: React.ReactNode; role?: UserRole; hideNav?: boolean; }
 
@@ -18,6 +19,8 @@ export default function AppShell({ children, role = "consumer", hideNav = false 
         {children}
       </div>
       {hideNav ? null : <BottomNav role={role} />}
+      {/* Voice navigation: artisans only. */}
+      {role === "artisan" && !hideNav ? <VoiceNav /> : null}
     </main>
   );
 }

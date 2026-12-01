@@ -1,10 +1,11 @@
 "use client";
-import { ChangeEvent, FormEvent, KeyboardEvent, useMemo, useState } from "react";
+import { ChangeEvent, FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { ImagePlus, Plus, Sparkles, X } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
 import ProductCard from "@/components/ProductCard";
 import ToastNotification from "@/components/ToastNotification";
+import { ADD_PRODUCT_EVENT } from "@/components/VoiceNav";
 import { artisanProductTabs, artisans, posts, type Product, addProduct, removeProduct, updateProduct } from "@/lib/mockData";
 import { useProducts } from "@/lib/productStore";
 import { useAuth } from "@/context/AuthContext";
@@ -71,6 +72,17 @@ export default function ArtisanProductsPage() {
         resetForm();
         setTab("Add New Product");
     };
+
+    // Voice "add product": /artisan/products?new=1 opens the add form; when already on this page the
+    // voice sheet fires ADD_PRODUCT_EVENT instead (the page does not remount on a query change).
+    const startNewRef = useRef(startNewProduct);
+    startNewRef.current = startNewProduct;
+    useEffect(() => {
+        if (new URLSearchParams(window.location.search).get("new") === "1") startNewRef.current();
+        const onAdd = () => startNewRef.current();
+        window.addEventListener(ADD_PRODUCT_EVENT, onAdd);
+        return () => window.removeEventListener(ADD_PRODUCT_EVENT, onAdd);
+    }, []);
 
     const startEditProduct = (product: Product) => {
         setEditingId(product.id);

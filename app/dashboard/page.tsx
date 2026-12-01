@@ -4,16 +4,17 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, CalendarCheck, Clock3, IndianRupee, MessageCircle, PackageCheck, ShoppingBag, WalletCards, type LucideIcon } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import AvatarBubble from "@/components/AvatarBubble";
-import BottomSheet from "@/components/BottomSheet";
 import PlaceholderMedia from "@/components/PlaceholderMedia";
 import StatusBadge from "@/components/StatusBadge";
 import ToastNotification from "@/components/ToastNotification";
 import VoiceButton from "@/components/VoiceButton";
+import { openVoiceNav } from "@/components/VoiceNav";
 import { useAuth } from "@/context/AuthContext";
 import { demoOrders, hasDemoData } from "@/lib/demo";
 import { useT } from "@/context/LanguageContext";
 import type { TKey } from "@/lib/i18n";
-import { announcements, dashboardStats, products, type Order, voiceCommandExamples } from "@/lib/mockData";
+import { announcements, dashboardStats, products, type Order } from "@/lib/mockData";
+import { EXAMPLES } from "@/lib/voice/commands";
 import { getDeliveryPartner, isDeliveryOrder, isPickupOrder } from "@/lib/logistics";
 import { getFirestoreErrorMessage } from "@/lib/firebase";
 import { subscribeArtisanOrders } from "@/lib/orderStore";
@@ -27,9 +28,7 @@ const statIcons: Record<string, LucideIcon> = {
 
 export default function DashboardPage() {
   const { profile, myArtisanId, user } = useAuth();
-  const { t, tx, rupees } = useT();
-  const [voice, setVoice] = useState(false);
-  const [response, setResponse] = useState(false);
+  const { t, tx, lang } = useT();
   const [recentOrders, setRecentOrders] = useState<Order[] | null>(null);
   const shownOrders = recentOrders && hasDemoData(user) ? [...recentOrders, ...demoOrders] : recentOrders;
   const [toast, setToast] = useState("");
@@ -40,15 +39,6 @@ export default function DashboardPage() {
     if (!myArtisanId) return;
     return subscribeArtisanOrders(myArtisanId, setRecentOrders, (error) => setToast(getFirestoreErrorMessage(error, "Could not load recent orders.")));
   }, [myArtisanId]);
-
-  useEffect(() => {
-    if (!voice) {
-      setResponse(false);
-      return;
-    }
-    const t = window.setTimeout(() => setResponse(true), 2000);
-    return () => window.clearTimeout(t);
-  }, [voice]);
 
   return (
     <AppShell role="artisan">
@@ -61,7 +51,7 @@ export default function DashboardPage() {
               <h1 className="truncate text-lg font-bold text-black lg:text-2xl">{profileName ? t("Namaste, {name}!", { name: profileName }) : t("Namaste!")} {"\u{1F64F}"}</h1>
             </div>
           </div>
-          <VoiceButton onClick={() => setVoice(true)} />
+          <VoiceButton onClick={() => openVoiceNav()} />
         </div>
       </header>
 
@@ -135,25 +125,21 @@ export default function DashboardPage() {
       <section className="p-4 lg:px-6">
         <h2 className="font-bold text-black">{t("Try saying:")}</h2>
         <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
-          {voiceCommandExamples.map((command) => (
-            <button key={command} onClick={() => setVoice(true)} className="shrink-0 cursor-pointer rounded-full border border-brand-border bg-white px-3 py-2 text-xs font-semibold shadow-sm transition hover:border-primary hover:bg-primaryLight hover:text-primary">
-              {tx(command)}
+          {/* Real voice commands; tapping one runs it (same as saying it). */}
+          {EXAMPLES[lang].map((example) => (
+            <button
+              key={example.intent}
+              type="button"
+              lang={lang}
+              onClick={() => openVoiceNav(example.intent)}
+              className="shrink-0 cursor-pointer rounded-full border border-brand-border bg-white px-3 py-2 text-xs font-semibold shadow-sm transition hover:border-primary hover:bg-primaryLight hover:text-primary"
+            >
+              {example.phrase}
             </button>
           ))}
         </div>
       </section>
 
-      <BottomSheet open={voice} onClose={() => setVoice(false)} title="Voice Command">
-        <div className="py-8 text-center">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center">
-            <VoiceButton active={!response} onClick={() => setResponse(false)} compact />
-          </div>
-          <h3 className="mt-3 text-lg font-bold">{response ? t("Here's what I found") : t("Listening...")}</h3>
-          <p className="mx-auto mt-2 max-w-72 text-sm leading-6 text-textSecondary">
-            {response ? t("Your available balance is {amount}. Your next payout is scheduled for Monday.", { amount: rupees(12400) }) : t("Say a command about orders, earnings, or products.")}
-          </p>
-        </div>
-      </BottomSheet>
       {toast ? <ToastNotification message={toast} onDismiss={() => setToast("")} /> : null}
     </AppShell>
   );
