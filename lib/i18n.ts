@@ -2,9 +2,9 @@
 import translations from "@/lib/translations.json";
 
 export const LANGUAGES = [
-  { code: "en", label: "English" },
-  { code: "te", label: "తెలుగు" },
-  { code: "hi", label: "हिन्दी" },
+  { code: "en", label: "English", short: "EN" },
+  { code: "te", label: "తెలుగు", short: "తె" },
+  { code: "hi", label: "हिन्दी", short: "हि" },
 ] as const;
 
 export type Lang = (typeof LANGUAGES)[number]["code"];

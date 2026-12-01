@@ -1,26 +1,32 @@
 "use client";
 
-import { Languages } from "lucide-react";
 import { useT } from "@/context/LanguageContext";
-import { LANGUAGES, isLang } from "@/lib/i18n";
+import { LANGUAGES } from "@/lib/i18n";
 
-export default function LanguageSwitcher() {
+/** Compact EN | te | hi segmented switcher. Each option is labelled with the language's own name. */
+export default function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { t, lang, setLang } = useT();
   return (
-    <label className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-white px-3 py-1.5 text-sm font-semibold text-textPrimary">
-      <Languages className="h-4 w-4 text-primary" aria-hidden />
-      <span className="sr-only">{t("Language")}</span>
-      <select
-        value={lang}
-        onChange={(event) => isLang(event.target.value) && setLang(event.target.value)}
-        className="cursor-pointer bg-transparent outline-none"
-      >
-        {LANGUAGES.map((language) => (
-          <option key={language.code} value={language.code}>
-            {language.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div role="group" aria-label={t("Language")} className={`inline-flex shrink-0 rounded-full border border-brand-border bg-white p-0.5 shadow-sm ${className}`}>
+      {LANGUAGES.map((language) => {
+        const active = language.code === lang;
+        return (
+          <button
+            key={language.code}
+            type="button"
+            lang={language.code}
+            aria-pressed={active}
+            aria-label={language.label}
+            title={language.label}
+            onClick={() => setLang(language.code)}
+            className={`min-w-[2.5rem] cursor-pointer rounded-full px-2.5 py-1 text-sm font-bold leading-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
+              active ? "bg-brand-brown text-white" : "text-textPrimary hover:bg-primaryLight"
+            }`}
+          >
+            {language.short}
+          </button>
+        );
+      })}
+    </div>
   );
 }
