@@ -7,6 +7,7 @@ import OrderStatusStepper from "@/components/OrderStatusStepper";
 import ToastNotification from "@/components/ToastNotification";
 import StatusBadge from "@/components/StatusBadge";
 import VoiceButton from "@/components/VoiceButton";
+import { openVoiceNav } from "@/components/VoiceNav";
 import { artisanOrderFilters, type Order } from "@/lib/mockData";
 import { formatOrderDate, getOrderStatusLabel } from "@/lib/helpers";
 import { getFirestoreErrorMessage } from "@/lib/firebase";
@@ -89,7 +90,7 @@ export default function ArtisanOrdersPage() {
           <p className="text-xs font-bold uppercase text-honeyBrown">{t("Smart Logistics")}</p>
           <h1 className="text-xl font-bold text-textPrimary">{t("Orders & Management")}</h1>
         </div>
-        <VoiceButton compact onClick={() => setToast("Voice command ready")} />
+        <VoiceButton compact onClick={() => openVoiceNav()} />
       </header>
 
       <div className="no-scrollbar flex gap-5 overflow-x-auto border-b border-border px-4">
