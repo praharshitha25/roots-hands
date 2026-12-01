@@ -1,5 +1,7 @@
+import AiGuide from "@/components/landing/AiGuide";
 import CraftRibbon from "@/components/landing/CraftRibbon";
 import ForArtisans from "@/components/landing/ForArtisans";
+import ForBuyers from "@/components/landing/ForBuyers";
 import Heritage from "@/components/landing/Heritage";
 import Hero from "@/components/landing/Hero";
 import Languages from "@/components/landing/Languages";
@@ -19,6 +21,8 @@ export default function HomePage() {
         <NoMiddlemen />
         <Heritage />
         <Languages />
+        <AiGuide />
+        <ForBuyers />
       </main>
     </div>
   );

@@ -1,7 +1,7 @@
 // All landing-page copy lives here. Telugu and Hindi text is allowed ONLY in this file.
-// Saved as UTF-8 without BOM. Use ₹ for the rupee sign (never paste the glyph).
+// Saved as UTF-8 without BOM. Use \u20B9 for the rupee sign (never paste the glyph).
 
-export const RUPEE = "₹";
+export const RUPEE = "\u20B9";
 
 export type LangCode = "en" | "te" | "hi";
 
