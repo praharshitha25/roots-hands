@@ -501,6 +501,23 @@ html {
   animation: lp-pop-in 400ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(200ms + var(--i, 0) * 120ms) both;
 }
 
+.landing [data-anim="armed"] .lp-connector {
+  clip-path: inset(0 0 100% 0);
+}
+
+.landing [data-anim="in"] .lp-connector {
+  animation: lp-clip-down 900ms ease-out 150ms both;
+}
+
+@keyframes lp-clip-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 @keyframes lp-pop-in {
   from {
     opacity: 0;
@@ -554,6 +571,10 @@ html:has(.landing) {
 
   .landing .lp-draw {
     stroke-dashoffset: 0 !important;
+  }
+
+  .landing .lp-connector {
+    clip-path: none !important;
   }
 
   .landing [data-anim] .lp-middle {
